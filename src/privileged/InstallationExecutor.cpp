@@ -589,7 +589,7 @@ bool createPartitions(const InstallationPlan& plan, QString* error)
 
 bool copyNetworkProfiles(const InstallationPlan& plan, const QString& root, QString* error)
 {
-    const QString sourceDirectory = QStringLiteral("/etc/NetworkManager/system-connections");
+    const QString sourceDirectory = QStringLiteral("/var/lib/NetworkManager");
     const QString targetDirectory = root + sourceDirectory;
     if (!QFileInfo(sourceDirectory).isDir() || !QFileInfo(targetDirectory).isDir())
         return true;
