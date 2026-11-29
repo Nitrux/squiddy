@@ -1,4 +1,4 @@
-name: Onward Deb
+name: Squiddy Deb
 
 on:
   workflow_dispatch:
