@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(squiddy VERSION 0.1.0 LANGUAGES CXX)
+project(squiddy VERSION 0.0.1 LANGUAGES CXX)
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install path prefix" FORCE)

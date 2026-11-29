@@ -68,7 +68,7 @@ int main(int argc, char* argv[])
     parser.process(app);
     app.setOrganizationName(QStringLiteral("Nitrux"));
     app.setApplicationName(QStringLiteral("Squiddy"));
-    app.setApplicationVersion(QStringLiteral("0.1.0"));
+    app.setApplicationVersion(QStringLiteral("0.0.1"));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("squiddy"));
 
     const QIcon appIcon = QIcon::fromTheme(QStringLiteral("live-installer"));
@@ -76,7 +76,7 @@ int main(int argc, char* argv[])
 
     KAboutData about(QStringLiteral("squiddy"),
                      QStringLiteral("Squiddy"),
-                     QStringLiteral("0.1.0"),
+                     QStringLiteral("0.0.1"),
                      QStringLiteral("A Nitrux installer built with MauiKit."),
                      KAboutLicense::BSD_3_Clause,
                      QStringLiteral("© %1 Made by Nitrux | Built with MauiKit")
