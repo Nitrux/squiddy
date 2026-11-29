@@ -14,6 +14,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QVariantMap>
 
 #include <algorithm>
@@ -180,16 +181,19 @@ bool mountTmpfs(const QString& target, QList<MountRecord>* mounts, QString* erro
 
 bool unmountAll(QList<MountRecord>* mounts, QString* error)
 {
-    bool success = true;
-    for (auto it = mounts->crbegin(); it != mounts->crend(); ++it) {
-        QString unmountError;
-        if (!runPath(QStringLiteral("umount"), {it->target}, {}, nullptr, &unmountError)) {
-            success = false;
-            if (error && error->isEmpty()) *error = unmountError;
+    while (!mounts->isEmpty()) {
+        const QString path = mounts->constLast().target;
+        QString detail;
+        if (!runPath(QStringLiteral("umount"), {path}, {}, nullptr, &detail)) {
+            runPath(QStringLiteral("sync"), {}, {}, nullptr, nullptr);
+            if (!runPath(QStringLiteral("umount"), {path}, {}, nullptr, &detail)) {
+                *error += QObject::tr("\nCould not unmount %1. The installation directory was retained. %2").arg(path, detail);
+                return false;
+            }
         }
+        mounts->removeLast();
     }
-    mounts->clear();
-    return success;
+    return true;
 }
 
 QVariantMap rowForRole(const InstallationPlan& plan, const QString& role)
@@ -583,41 +587,45 @@ bool createPartitions(const InstallationPlan& plan, QString* error)
     return runPath(QStringLiteral("sfdisk"), arguments, table, nullptr, error);
 }
 
-void copyNetworkProfiles(const InstallationPlan& plan, const QString& root)
+bool copyNetworkProfiles(const InstallationPlan& plan, const QString& root, QString* error)
 {
-    if (plan.liveSessionUser.isEmpty())
-        return;
     const QString sourceDirectory = QStringLiteral("/etc/NetworkManager/system-connections");
     const QString targetDirectory = root + sourceDirectory;
     if (!QFileInfo(sourceDirectory).isDir() || !QFileInfo(targetDirectory).isDir())
-        return;
+        return true;
 
-    QDirIterator files(sourceDirectory, QDir::Files | QDir::NoDotAndDotDot);
+    QDirIterator files(sourceDirectory, QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);
     while (files.hasNext()) {
         const QString sourcePath = files.next();
         const QFileInfo sourceInfo = files.fileInfo();
         if (sourceInfo.isSymLink() || sourceInfo.fileName() == QStringLiteral("LTSP"))
             continue;
         const QString targetPath = targetDirectory + QLatin1Char('/') + sourceInfo.fileName();
-        if (QFileInfo::exists(targetPath))
+        if (QFileInfo::exists(targetPath) || QFileInfo(targetPath).isSymLink())
             continue;
         QFile source(sourcePath);
-        if (!source.open(QIODevice::ReadOnly))
-            continue;
+        if (!source.open(QIODevice::ReadOnly)) {
+            *error = source.errorString();
+            return false;
+        }
         QByteArray contents = source.readAll();
         const QByteArray oldPermission = "permissions=user:" + plan.liveSessionUser.toUtf8() + ":;";
         const QByteArray newPermission = "permissions=user:" + plan.username.toUtf8() + ":;";
-        contents.replace(oldPermission, newPermission);
-        QSaveFile target(targetPath);
-        if (!target.open(QIODevice::WriteOnly | QIODevice::Text))
-            continue;
-        target.setPermissions(sourceInfo.permissions());
-        if (target.write(contents) != contents.size()) {
-            target.cancelWriting();
-            continue;
+        if (source.error() != QFileDevice::NoError) {
+            *error = source.errorString();
+            return false;
         }
-        target.commit();
+        if (!plan.liveSessionUser.isEmpty())
+            contents.replace(oldPermission, newPermission);
+        QSaveFile target(targetPath);
+        if (!target.open(QIODevice::WriteOnly)
+            || !target.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner)
+            || target.write(contents) != contents.size() || !target.commit()) {
+            *error = QObject::tr("Could not save network profile %1: %2").arg(sourceInfo.fileName(), target.errorString());
+            return false;
+        }
     }
+    return true;
 }
 
 bool applyConfig(const InstallationPlan& plan, const QString& root, const QString& espDevice,
@@ -690,13 +698,46 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
     }
     if (!error->isEmpty() || !writeFile(root + QStringLiteral("/etc/fstab"), fstab, error)) return false;
 
+    QByteArray unlockKey = "none";
+    if (!rootLuks.isEmpty()) {
+        QTemporaryFile key(root + QStringLiteral("/crypto_keyfile.XXXXXX"));
+        QFile entropy(QStringLiteral("/dev/urandom"));
+        if (!key.open() || !entropy.open(QIODevice::ReadOnly)) {
+            *error = QObject::tr("Could not create the encrypted boot key.");
+            return false;
+        }
+        const QByteArray bytes = entropy.read(64);
+        if (bytes.size() != 64 || key.write(bytes) != bytes.size() || !key.flush()) {
+            *error = QObject::tr("Could not write the encrypted boot key.");
+            return false;
+        }
+        for (const QString& device : {rootLuks, homeLuks, varLuks, swapLuks}) {
+            if (!device.isEmpty() && !runPath(QStringLiteral("cryptsetup"),
+                    {QStringLiteral("luksAddKey"), QStringLiteral("--pbkdf"), QStringLiteral("argon2id"),
+                     QStringLiteral("--key-file"), QStringLiteral("-"), device, key.fileName()},
+                    plan.encryptionPassphrase.toUtf8(), nullptr, error))
+                return false;
+        }
+        unlockKey = '/' + QFileInfo(key.fileName()).fileName().toUtf8();
+        const QString hook = root + QStringLiteral("/etc/cryptsetup-initramfs/conf-hook");
+        QFile settings(hook);
+        if (!settings.open(QIODevice::ReadOnly)) {
+            *error = QObject::tr("The encrypted boot initramfs configuration is missing.");
+            return false;
+        }
+        const QByteArray config = settings.readAll();
+        settings.close();
+        if (!writeFile(hook, config + "\nKEYFILE_PATTERN=" + unlockKey + "\n", error))
+            return false;
+        key.setAutoRemove(false);
+    }
     QByteArray crypttab;
     if (!rootLuks.isEmpty())
-        crypttab += "nx_root UUID=" + rootLuksUuid.toLatin1() + " none luks,initramfs\n";
-    if (!homeLuks.isEmpty()) crypttab += "nx_home UUID=" + homeUuid.toLatin1() + " none luks\n";
-    if (!varLuks.isEmpty()) crypttab += "nx_var_lib UUID=" + varUuid.toLatin1() + " none luks\n";
+        crypttab += "nx_root UUID=" + rootLuksUuid.toLatin1() + " " + unlockKey + " luks,initramfs\n";
+    if (!homeLuks.isEmpty()) crypttab += "nx_home UUID=" + homeUuid.toLatin1() + " " + unlockKey + " luks\n";
+    if (!varLuks.isEmpty()) crypttab += "nx_var_lib UUID=" + varUuid.toLatin1() + " " + unlockKey + " luks\n";
     if (!swapLuks.isEmpty())
-        crypttab += "nx_swap UUID=" + swapLuksUuid.toLatin1() + " none luks,initramfs\n";
+        crypttab += "nx_swap UUID=" + swapLuksUuid.toLatin1() + " " + unlockKey + " luks,initramfs\n";
     if (!writeFile(root + QStringLiteral("/etc/crypttab"), crypttab, error)) return false;
 
     QByteArray dmcrypt;
@@ -769,7 +810,12 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
         *error = QObject::tr("Could not set the selected time zone.");
         return false;
     }
-    copyNetworkProfiles(plan, root);
+    if (!copyNetworkProfiles(plan, root, error)) return false;
+    const QString resolver = QStringLiteral("/etc/resolv.conf");
+    if (QFileInfo::exists(resolver)
+        && !runPath(QStringLiteral("cp"), {QStringLiteral("-P"), QStringLiteral("--remove-destination"),
+                    resolver, root + resolver}, {}, nullptr, error))
+        return false;
     if (!writeFile(root + QStringLiteral("/etc/hostname"), plan.hostname.toUtf8() + '\n', error)
         || !writeFile(root + QStringLiteral("/etc/adjtime"), "0.0 0 0.0\n0\nUTC\n", error)
         || !writeFile(root + QStringLiteral("/etc/hosts"),
@@ -1109,7 +1155,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         if (!chrootRun(root, {QStringLiteral("/usr/bin/linker")}, {}, error)
             || !chrootRun(root, {QStringLiteral("/usr/bin/select-kernel")}, {}, error)
             || !writeFile(root + QStringLiteral("/etc/initramfs-tools/conf.d/nitrux-initramfs.conf"),
-                          "MODULES=dep\n", error)
+                          encryptRoot ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/update-initramfs"), QStringLiteral("-u"), QStringLiteral("-k"), QStringLiteral("all")}, {}, error)) break;
         if (QFileInfo::exists(root + QStringLiteral("/etc/init.d/gpu-vendor-check"))
             && QFileInfo::exists(root + QStringLiteral("/etc/runlevels/default/gpu-vendor-check"))) {

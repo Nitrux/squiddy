@@ -588,6 +588,10 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
 {
     Q_UNUSED(partitionSizesMiB);
     StoragePreflightResult result;
+    if (ramBytes() < 4 * GiB) {
+        result.errors.append(QObject::tr("Installation requires at least 4 GiB of RAM."));
+        return result;
+    }
     QString imageError;
     if (!imageUsage(imagePath, imageFormat, &result.imageRootBytes,
                     &result.imageHomeBytes, &result.imageVarLibBytes, &imageError)) {
@@ -681,10 +685,14 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     if (!result.errors.isEmpty())
         return result;
 
-    const quint64 configuredRootMinimum = quint64(15) * GiB + quint64(21) * (GiB / 100);
+    const quint64 configuredDiskMinimum = quint64(15) * GiB + quint64(21) * (GiB / 100);
     const quint64 imageRootMinimum = result.imageRootBytes > std::numeric_limits<quint64>::max() - 600 * MiB
         ? std::numeric_limits<quint64>::max() : result.imageRootBytes + 600 * MiB;
-    const quint64 rootRequired = std::max(configuredRootMinimum, imageRootMinimum);
+    if (result.diskBytes < configuredDiskMinimum) {
+        result.errors.append(QObject::tr("Installation requires at least 15.21 GiB of disk space."));
+        return result;
+    }
+    const quint64 rootRequired = imageRootMinimum;
     const quint64 homeRequired = result.imageHomeBytes > std::numeric_limits<quint64>::max() - GiB
         ? std::numeric_limits<quint64>::max() : result.imageHomeBytes + GiB;
     const quint64 varLibRequired = result.imageVarLibBytes > std::numeric_limits<quint64>::max() - GiB
@@ -1232,10 +1240,11 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     const NitruxPartitionTarget rootTarget = targetForRole(QStringLiteral("/"));
     const NitruxPartitionTarget homeTarget = targetForRole(QStringLiteral("/home"));
     const NitruxPartitionTarget varLibTarget = targetForRole(QStringLiteral("/var/lib"));
-    const quint64 rootSize = alignDown((dataBytes / 100) * rootTarget.percent
-        + (dataBytes % 100) * rootTarget.percent / 100, Alignment);
-    const quint64 homeSize = alignDown((dataBytes / 100) * homeTarget.percent
-        + (dataBytes % 100) * homeTarget.percent / 100, Alignment);
+    const auto percentageSize = [dataBytes](quint64 percent) {
+        return alignDown((dataBytes / 100) * percent + (dataBytes % 100) * percent / 100, Alignment);
+    };
+    const quint64 rootSize = percentageSize(rootTarget.percent);
+    const quint64 homeSize = percentageSize(homeTarget.percent);
     const quint64 varLibSize = dataBytes - rootSize - homeSize;
     if (rootSize < rootRequired)
         result.errors.append(QObject::tr("The proposed root partition is smaller than the image's estimated requirement (%1 GiB needed).")

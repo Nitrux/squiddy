@@ -518,12 +518,13 @@ Maui.ApplicationWindow {
 
         footBar.rightContent: Button {
             visible: root.showingIntro || !root.simulationActive
-            text: root.showingIntro || introToWelcomeAnimation.running ? qsTr("Install Nitrux")
+            text: privilegedInstaller.installationSucceeded ? qsTr("Restart Now")
+                : root.showingIntro || introToWelcomeAnimation.running ? qsTr("Install Nitrux")
                 : (root.footerStep < root.steps.length - 1
                     ? qsTr("Continue")
                     : (installationPlan.debugMode ? qsTr("Simulate installation")
                         : (privilegedInstaller.busy ? qsTr("Installing…") : qsTr("Install"))))
-            enabled: root.showingIntro ? !introAnimation.running
+            enabled: privilegedInstaller.installationSucceeded ? true : root.showingIntro ? !introAnimation.running
                 : ((root.footerStep < root.steps.length - 1
                     && (root.footerStep !== 2 || partitioningPage.readyToContinue))
                     || (installationPlan.debugMode && installationPlan.planValid)
@@ -535,7 +536,9 @@ Maui.ApplicationWindow {
             onClicked: {
                 if (introToWelcomeAnimation.running || stepStack.busy || privilegedInstaller.busy)
                     return
-                if (root.showingIntro) {
+                if (privilegedInstaller.installationSucceeded) {
+                    privilegedInstaller.restartAfterInstallation()
+                } else if (root.showingIntro) {
                     introToWelcomeAnimation.start()
                     root.showingIntro = false
                 } else if (root.currentStep < root.steps.length - 1)

@@ -35,6 +35,7 @@ public:
     bool installationSucceeded() const;
 
     Q_INVOKABLE void beginInstall();
+    Q_INVOKABLE void restartAfterInstallation();
 
 Q_SIGNALS:
     void statusChanged();

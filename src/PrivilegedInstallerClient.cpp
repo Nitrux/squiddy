@@ -5,6 +5,7 @@
 
 #include "InstallationPlan.h"
 
+#include <QProcess>
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusPendingCallWatcher>
@@ -39,6 +40,25 @@ QString PrivilegedInstallerClient::progressDetail() const { return m_progressDet
 QStringList PrivilegedInstallerClient::progressLog() const { return m_progressLog; }
 bool PrivilegedInstallerClient::installationFinished() const { return m_installationFinished; }
 bool PrivilegedInstallerClient::installationSucceeded() const { return m_installationSucceeded; }
+
+void PrivilegedInstallerClient::restartAfterInstallation()
+{
+    if (!m_installationFinished || !m_installationSucceeded || m_busy)
+        return;
+    auto* process = new QProcess(this);
+    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) {
+            setStatusMessage(tr("Could not start restart authorization."));
+            process->deleteLater();
+        }
+    });
+    connect(process, &QProcess::finished, this, [this, process](int code, QProcess::ExitStatus status) {
+        if (code != 0 || status != QProcess::NormalExit)
+            setStatusMessage(tr("The restart request did not complete."));
+        process->deleteLater();
+    });
+    process->start(QStringLiteral("/usr/bin/pkexec"), {QStringLiteral("/sbin/reboot")});
+}
 
 void PrivilegedInstallerClient::beginInstall()
 {
