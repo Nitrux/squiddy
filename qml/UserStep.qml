@@ -98,7 +98,7 @@ ColumnLayout {
             Maui.SectionHeader {
                 Layout.fillWidth: true
                 text1: qsTr("Password")
-                text2: qsTr("Use 12–64 characters.")
+                text2: installationPlan.accountPasswordError || qsTr("Use 12–64 characters.")
             }
 
             Maui.FlexSectionItem {

@@ -526,6 +526,7 @@ Maui.ApplicationWindow {
                         : (privilegedInstaller.busy ? qsTr("Installing…") : qsTr("Install"))))
             enabled: privilegedInstaller.installationSucceeded ? true : root.showingIntro ? !introAnimation.running
                 : ((root.footerStep < root.steps.length - 1
+                    && (root.footerStep !== 1 || !installationPlan.accountPasswordError.length)
                     && (root.footerStep !== 2 || partitioningPage.readyToContinue))
                     || (installationPlan.debugMode && installationPlan.planValid)
                     || (!installationPlan.debugMode && installationPlan.planValid

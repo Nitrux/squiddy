@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QDBusContext>
+#include <QDBusUnixFileDescriptor>
 #include <QDateTime>
 #include <QHash>
 #include <QObject>
@@ -19,6 +20,7 @@ public:
     explicit InstallerHelper(QObject* parent = nullptr);
 
 public Q_SLOTS:
+    QDBusUnixFileDescriptor OpenLiveImage();
     QString AuthorizeInstall();
     QString SubmitPlan(const QString& token, const QVariantMap& payload);
 

@@ -452,6 +452,20 @@ InstallerHelper::InstallerHelper(QObject* parent)
 {
 }
 
+QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage()
+{
+    QFile image(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
+    const QFileInfo info(image);
+    struct stat attributes {};
+    if (info.canonicalFilePath() != image.fileName() || !info.isFile()
+        || !image.open(QIODevice::ReadOnly) || ::fstat(image.handle(), &attributes) != 0
+        || !S_ISREG(attributes.st_mode) || attributes.st_uid != 0 || !(attributes.st_mode & S_IROTH)) {
+        sendErrorReply(QDBusError::Failed, tr("The live installation image is unavailable."));
+        return {};
+    }
+    return QDBusUnixFileDescriptor(image.handle());
+}
+
 QString InstallerHelper::AuthorizeInstall()
 {
     if (!calledFromDBus())

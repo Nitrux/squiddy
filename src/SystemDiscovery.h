@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <QDBusUnixFileDescriptor>
 #include <QString>
 #include <QStringList>
 #include <QVariantList>
@@ -42,6 +43,8 @@ class SystemDiscovery final
 {
 public:
     static SystemDiscoveryResults discover();
+    static QDBusUnixFileDescriptor restrictedImage(const QString& path);
+    static bool imageReadable(const QString& path);
     static bool isSuitableTargetDisk(const QString& devicePath, const QString& imagePath = {});
     static QVariantMap inspectTargetDisk(const QString& devicePath, const QString& imagePath = {});
     static StoragePreflightResult preflightStorage(const QString& devicePath,

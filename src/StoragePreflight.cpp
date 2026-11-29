@@ -117,6 +117,16 @@ bool imageUsage(const QString& path, const QString& format,
     environment.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
     process.setProcessEnvironment(environment);
     process.setProgram(executable);
+    QDBusUnixFileDescriptor imageDescriptor;
+    if (!QFileInfo(path).isReadable()) {
+        imageDescriptor = SystemDiscovery::restrictedImage(path);
+        if (!imageDescriptor.isValid()) {
+            *error = QObject::tr("The installation image could not be opened.");
+            return false;
+        }
+        process.setStandardInputFile(QStringLiteral("/proc/self/fd/%1").arg(imageDescriptor.fileDescriptor()));
+        arguments.last() = QStringLiteral("/proc/self/fd/0");
+    }
     process.setArguments(arguments);
     process.start();
     if (!process.waitForStarted()) {
@@ -168,8 +178,8 @@ quint64 ramBytes()
     if (!meminfo.open(QIODevice::ReadOnly | QIODevice::Text))
         return 0;
     QTextStream stream(&meminfo);
-    while (!stream.atEnd()) {
-        const QString line = stream.readLine();
+    QString line;
+    while (stream.readLineInto(&line)) {
         if (!line.startsWith(QStringLiteral("MemTotal:")))
             continue;
         const QStringList fields = line.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
@@ -588,7 +598,12 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
 {
     Q_UNUSED(partitionSizesMiB);
     StoragePreflightResult result;
-    if (ramBytes() < 4 * GiB) {
+    const quint64 totalRam = ramBytes();
+    if (totalRam == 0) {
+        result.errors.append(QObject::tr("Could not read total RAM from /proc/meminfo."));
+        return result;
+    }
+    if (totalRam < 4 * GiB) {
         result.errors.append(QObject::tr("Installation requires at least 4 GiB of RAM."));
         return result;
     }

@@ -134,6 +134,7 @@ class InstallationPlanController final : public QObject
     Q_PROPERTY(bool encryptInstallation READ encryptInstallation WRITE setEncryptInstallation NOTIFY planChanged)
     Q_PROPERTY(bool acknowledgeDiskErasure READ acknowledgeDiskErasure WRITE setAcknowledgeDiskErasure NOTIFY planChanged)
 
+    Q_PROPERTY(QString accountPasswordError READ accountPasswordError NOTIFY planChanged)
     Q_PROPERTY(bool planValid READ planValid NOTIFY planChanged)
     Q_PROPERTY(QStringList validationErrors READ validationErrors NOTIFY planChanged)
     Q_PROPERTY(bool validatedPlanAvailable READ validatedPlanAvailable NOTIFY planChanged)
@@ -239,6 +240,7 @@ public:
     bool acknowledgeDiskErasure() const;
     void setAcknowledgeDiskErasure(bool value);
 
+    QString accountPasswordError() const;
     bool planValid() const;
     QStringList validationErrors() const;
     bool validatedPlanAvailable() const;

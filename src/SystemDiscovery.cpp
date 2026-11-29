@@ -4,6 +4,10 @@
 #include "SystemDiscovery.h"
 
 #include <QByteArray>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusReply>
+#include <unistd.h>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -307,7 +311,7 @@ QString detectedImagePath(QString* format)
     }
 
     const QString configuredSquashFs = QStringLiteral("/cdrom/casper/filesystem.squashfs");
-    if (QFileInfo(configuredSquashFs).isFile()) {
+    if (SystemDiscovery::imageReadable(configuredSquashFs)) {
         *format = QStringLiteral("SquashFS");
         return configuredSquashFs;
     }
@@ -448,6 +452,12 @@ bool isSuitableTargetDiskPath(const QString& devicePath, const QString& imagePat
     const QFileInfo imageInfo(imagePath);
     if (imageInfo.isFile() && imageInfo.size() >= 0)
         requiredBytes += static_cast<quint64>(imageInfo.size());
+    else if (!imagePath.isEmpty()) {
+        const auto descriptor = SystemDiscovery::restrictedImage(imagePath);
+        struct stat attributes {};
+        if (descriptor.isValid() && ::fstat(descriptor.fileDescriptor(), &attributes) == 0)
+            requiredBytes += static_cast<quint64>(attributes.st_size);
+    }
     if (capacityBytes < requiredBytes)
         return false;
     if (readTextFile(blockPath + QStringLiteral("/ro")) != QStringLiteral("0"))
@@ -459,6 +469,23 @@ bool isSuitableTargetDiskPath(const QString& devicePath, const QString& imagePat
 }
 
 } // namespace
+
+QDBusUnixFileDescriptor SystemDiscovery::restrictedImage(const QString& path)
+{
+    if (geteuid() == 0 || path != QStringLiteral("/cdrom/casper/filesystem.squashfs"))
+        return {};
+    const auto request = QDBusMessage::createMethodCall(QStringLiteral("org.nitrux.Squiddy"),
+        QStringLiteral("/org/nitrux/Squiddy"), QStringLiteral("org.nitrux.Squiddy1"),
+        QStringLiteral("OpenLiveImage"));
+    const QDBusReply<QDBusUnixFileDescriptor> reply = QDBusConnection::systemBus().call(request);
+    return reply.isValid() ? reply.value() : QDBusUnixFileDescriptor();
+}
+
+bool SystemDiscovery::imageReadable(const QString& path)
+{
+    const QFileInfo info(path);
+    return (info.isFile() && info.isReadable()) || restrictedImage(path).isValid();
+}
 
 SystemDiscoveryResults SystemDiscovery::discover()
 {

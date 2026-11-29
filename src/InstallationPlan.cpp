@@ -319,8 +319,7 @@ QString InstallationPlanController::imageFormat() const { return m_imageFormat; 
 void InstallationPlanController::setDetectedImage(const QString& path, const QString& format)
 {
     if (m_debugMode) return;
-    const QFileInfo imageInfo(path);
-    const bool imageVerified = imageInfo.isFile() && imageInfo.isReadable()
+    const bool imageVerified = SystemDiscovery::imageReadable(path)
         && (format == QStringLiteral("DwarFS") || format == QStringLiteral("SquashFS"));
     if (m_imagePath == path && m_imageFormat == format && m_imageVerified == imageVerified) return;
     m_imagePath = path;
@@ -918,8 +917,7 @@ bool InstallationPlanController::validateAndBuildPlan()
 {
     m_validatedPlan.reset();
     if (!m_debugMode) {
-        const QFileInfo imageInfo(m_imagePath);
-        m_imageVerified = imageInfo.isFile() && imageInfo.isReadable()
+        m_imageVerified = SystemDiscovery::imageReadable(m_imagePath)
             && (m_imageFormat == QStringLiteral("DwarFS")
                 || m_imageFormat == QStringLiteral("SquashFS"));
     }
@@ -1112,6 +1110,19 @@ void InstallationPlanController::invalidatePlan()
     Q_EMIT planChanged();
 }
 
+QString InstallationPlanController::accountPasswordError() const
+{
+    if (m_userPassword.size() < 12 || m_userPassword.size() > 64)
+        return tr("Password must be 12–64 characters.");
+    else if (m_userPassword.contains(QRegularExpression(QStringLiteral("[\\x00-\\x1F\\x7F]"))))
+        return tr("Password cannot contain control characters.");
+    else if (m_userPassword != m_passwordConfirmation)
+        return tr("Passwords do not match.");
+    if (!m_allowWeakPassword)
+        return passwordQualityError(m_userPassword, m_username);
+    return {};
+}
+
 void InstallationPlanController::updateValidation()
 {
     QStringList errors;
@@ -1160,17 +1171,9 @@ void InstallationPlanController::updateValidation()
     else if (m_hostname.compare(QStringLiteral("localhost"), Qt::CaseInsensitive) == 0)
         errors.append(tr("localhost cannot be used as the computer name."));
 
-    if (m_userPassword.size() < 12 || m_userPassword.size() > 64)
-        errors.append(tr("Password must be 12–64 characters."));
-    else if (m_userPassword.contains(QRegularExpression(QStringLiteral("[\\x00-\\x1F\\x7F]"))))
-        errors.append(tr("Password cannot contain control characters."));
-    else if (m_userPassword != m_passwordConfirmation)
-        errors.append(tr("Passwords do not match."));
-    else if (!m_allowWeakPassword) {
-        const QString qualityError = passwordQualityError(m_userPassword, m_username);
-        if (!qualityError.isEmpty())
-            errors.append(qualityError);
-    }
+    const QString passwordError = accountPasswordError();
+    if (!passwordError.isEmpty())
+        errors.append(passwordError);
 
     if (!m_debugMode) {
         if (!m_acknowledgeDiskErasure)
