@@ -10,6 +10,8 @@
 #include <QDBusError>
 #include <QDBusConnectionInterface>
 #include <QDBusReply>
+#include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QMetaType>
 #include <QPointer>
@@ -30,6 +32,24 @@
 namespace {
 
 constexpr char actionId[] = "org.nitrux.squiddy.install";
+const QString installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
+
+bool appendInstallerLog(const QString& message)
+{
+    const QFileInfo logInfo(installerLogPath);
+    if (!QDir().mkpath(logInfo.absolutePath()))
+        return false;
+
+    QFile log(installerLogPath);
+    if (!log.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text))
+        return false;
+    if (!logInfo.exists())
+        log.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner
+                           | QFileDevice::ReadGroup);
+    const QByteArray line = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs).toUtf8()
+        + " " + message.toUtf8() + '\n';
+    return log.write(line) == line.size();
+}
 
 bool hasType(const QVariantMap& map, const QString& key, QMetaType::Type type)
 {
@@ -518,8 +538,10 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
     QThreadPool::globalInstance()->start(QRunnable::create([self, plan = std::move(plan)] {
         if (!self)
             return;
+        appendInstallerLog(QObject::tr("Installation started for %1.").arg(plan.targetDevice));
         QString error;
         const bool success = InstallationExecutor::execute(plan, [self](const InstallationProgressUpdate& update) {
+            appendInstallerLog(update.phase + QStringLiteral(": ") + update.detail);
             if (!self)
                 return;
             QMetaObject::invokeMethod(self.data(), [self, update] {
@@ -527,6 +549,9 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
                     Q_EMIT self->InstallationProgressChanged(update.percent, update.phase, update.detail, false, false);
             }, Qt::QueuedConnection);
         }, &error);
+        appendInstallerLog(success
+            ? QObject::tr("Installation completed successfully.")
+            : QObject::tr("Installation failed: %1").arg(error));
         if (!self)
             return;
         QMetaObject::invokeMethod(self.data(), [self, success, error] {

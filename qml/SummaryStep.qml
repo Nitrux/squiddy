@@ -299,6 +299,13 @@ StepCard {
         value: privilegedInstaller.progressPercent
     }
 
+    Label {
+        Layout.fillWidth: true
+        visible: privilegedInstaller.busy || privilegedInstaller.installationFinished
+        text: qsTr("Installer log: /var/log/squiddy/installer.log")
+        wrapMode: Text.Wrap
+    }
+
     Repeater {
         model: privilegedInstaller.progressLog
 
