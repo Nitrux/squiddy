@@ -323,12 +323,11 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
                      {QStringLiteral("sectorSize"), QVariant::fromValue<qulonglong>(sector)},
                      {QStringLiteral("gpt"), false}};
     QVariantList sysfsPartitions;
-    QDirIterator blockDevices(QStringLiteral("/sys/class/block"),
-                              QDir::Dirs | QDir::NoDotAndDotDot);
+    QDirIterator blockDevices(sysfs, QDir::Dirs | QDir::NoDotAndDotDot);
     while (blockDevices.hasNext()) {
         const QString partitionSysfs = blockDevices.next();
         const QString partitionName = QFileInfo(partitionSysfs).fileName();
-        if (!partitionName.startsWith(name))
+        if (!QFileInfo::exists(partitionSysfs + QStringLiteral("/partition")))
             continue;
         bool numberOk = false;
         bool startOk = false;

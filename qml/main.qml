@@ -276,9 +276,9 @@ Maui.ApplicationWindow {
                     id: introHeader
                     Layout.fillWidth: true
                     text1: nitruxVersion.length > 0
-                        ? qsTr("Welcome to Nitrux %1").arg(nitruxVersion)
-                        : qsTr("Welcome to Nitrux")
-                    text2: qsTr("You can use this live media to install Nitrux or use it as a temporary system. You can start the installation anytime by launching the installer.")
+                        ? qsTr("Installer for Nitrux %1").arg(nitruxVersion)
+                        : qsTr("Installer for Nitrux")
+                    text2: qsTr("This is the Squiddy installer. Let's begin the installation process of Nitrux.")
                     label1.font.weight: Font.Normal
                     label1.font.pointSize: Maui.Style.fontSizes.enormous * 2
                     label1.wrapMode: Text.WordWrap

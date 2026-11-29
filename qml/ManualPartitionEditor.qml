@@ -273,7 +273,8 @@ Maui.PopupPage {
             }
             Button {
                 text: qsTr("Revert All Changes")
-                enabled: dialog.draft.some(partition => partition.action !== "keep")
+                enabled: dialog.newPartitionTableConfirmed
+                    || dialog.draft.some(partition => partition.action !== "keep")
                     || dialog.draft.some(partition => !!partition.mountPoint)
                 onClicked: dialog.resetDraft(true)
             }
