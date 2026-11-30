@@ -12,9 +12,9 @@ Item {
         id: card
         anchors.left: parent.left
         anchors.right: parent.right
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         border.width: 1
         implicitHeight: contentColumn.implicitHeight + Maui.Style.contentMargins * 2
 

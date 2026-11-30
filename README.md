@@ -8,6 +8,10 @@ Squiddy is the graphical installer for Nitrux. It guides users through system se
 
 Squiddy is built with **[MauiKit](https://mauikit.org/)**.
 
+## Preview the installer
+
+Run `squiddy --mock` to walk through setup with simulated disks. On the Summary page, choose **Simulate installation** to watch the simulated phases advance automatically. This mode does not partition disks or install Nitrux.
+
 ## Features
 
 - Guided setup:

@@ -33,6 +33,7 @@ Maui.PopupPage {
         },
         Action {
             text: qsTr("Apply")
+            enabled: !dialog.draft.some(row => row.action !== "delete" && row.mountPoint === "/etc")
             Maui.Controls.status: Maui.Controls.Positive
             onTriggered: {
                 dialog.partitionLayoutAccepted(dialog.draft)

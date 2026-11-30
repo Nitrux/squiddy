@@ -1153,7 +1153,9 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 QStringLiteral("--utc"), QStringLiteral("--directisa")}, {}, &hwclockError);
         report(61, QObject::tr("Configuring Nitrux"), QObject::tr("Selecting the kernel and generating initramfs images…"));
         if (!chrootRun(root, {QStringLiteral("/usr/bin/linker")}, {}, error)
+            || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/linker")}, {}, nullptr, error)
             || !chrootRun(root, {QStringLiteral("/usr/bin/select-kernel")}, {}, error)
+            || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/select-kernel")}, {}, nullptr, error)
             || !writeFile(root + QStringLiteral("/etc/initramfs-tools/conf.d/nitrux-initramfs.conf"),
                           encryptRoot ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/update-initramfs"), QStringLiteral("-u"), QStringLiteral("-k"), QStringLiteral("all")}, {}, error)) break;
@@ -1165,7 +1167,6 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         }
 
         report(72, QObject::tr("Configuring UEFI boot"), QObject::tr("Installing Nitrux signed boot files…"));
-        if (!chrootRun(root, {QStringLiteral("/usr/bin/install-nitrux-secure-boot")}, {}, error)) break;
         const QString grubDefaults = root + QStringLiteral("/etc/default/grub");
         QFile grubFile(grubDefaults);
         if (!grubFile.open(QIODevice::ReadOnly | QIODevice::Text)) { *error = QObject::tr("Could not read GRUB defaults."); break; }
@@ -1188,8 +1189,70 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         setGrubValue(QStringLiteral("GRUB_TIMEOUT_STYLE"), QStringLiteral("\"countdown\""));
         setGrubValue(QStringLiteral("GRUB_CMDLINE_LINUX_DEFAULT"), QStringLiteral("\"amd_prefcore=enabled amd_pstate=active amdgpu.cik_support=1 amdgpu.ppfeaturemask=0xffffffff amdgpu.si_support=1 amdgpu.vm_update_mode=3 apparmor=1 audit=0 fsck.mode=skip hardened_usercopy=1 init_on_free=1 intel_iommu=on intel_pstate=enable kfence=off libahci.ignore_sss=1 lsm=capability,yama,bpf,apparmor,landlock modprobe.blacklist=iTCO_wdt,sp5100_tco nosgx nvidia_drm.modeset=1 nvme_core.default_ps_max_latency_us=0 nvme_core.multipath=Y overlayroot=tmpfs:swap=1,recurse=0 page_alloc.shuffle=1 pti=on quiet radeon.cik_support=0 radeon.si_support=0 randomize_kstack_offset=1 rcu_nocbs=all rcupdate.rcu_expedited=1 slab_nomerge usbcore.autosuspend=-1 vdso32=0 vsyscall=none vt.global_cursor_default=0 xhci_hcd.quirks=270336 zswap.compressor=zstd zswap.enabled=1 zswap.max_pool_percent=20 zswap.zpool=zsmalloc\""));
         if (!writeFile(grubDefaults, grub.toUtf8(), error)
+            || !chrootRun(root, {QStringLiteral("/usr/sbin/grub-install"), QStringLiteral("--target=x86_64-efi"),
+                QStringLiteral("--efi-directory=/boot/efi"), QStringLiteral("--bootloader-id=Nitrux"),
+                QStringLiteral("--uefi-secure-boot"), QStringLiteral("--no-nvram")}, {}, error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/grub-mkconfig"), QStringLiteral("-o"),
-                QStringLiteral("/boot/efi/EFI/Nitrux/grub.cfg")}, {}, error)) break;
+                QStringLiteral("/boot/grub/grub.cfg")}, {}, error)) break;
+
+        const QString vendor = root + QStringLiteral("/boot/efi/EFI/Nitrux/");
+        if (!QFileInfo(vendor + QStringLiteral("shimx64.efi")).isFile()
+            || !QFileInfo(vendor + QStringLiteral("mmx64.efi")).isFile()) {
+            *error = QObject::tr("The EFI partition is missing shim or MokManager.");
+            break;
+        }
+        const QString grubCert = root + QStringLiteral("/usr/share/grub/nitrux-secure-boot.cer");
+        const QString kernelCert = root + QStringLiteral("/usr/share/nitrux/secure-boot/kernel.cer");
+        QTemporaryDir verification;
+        auto verifySignature = [&](const QString& certificate, const QString& image) {
+            const QString pem = verification.filePath(QStringLiteral("certificate.pem"));
+            return runPath(QStringLiteral("openssl"), {QStringLiteral("x509"), QStringLiteral("-inform"),
+                QStringLiteral("DER"), QStringLiteral("-in"), certificate, QStringLiteral("-out"), pem}, {}, nullptr, error)
+                && runPath(QStringLiteral("sbverify"), {QStringLiteral("--cert"), pem, image}, {}, nullptr, error);
+        };
+        if (!verification.isValid()) {
+            *error = QObject::tr("Could not prepare Secure Boot verification.");
+            break;
+        }
+        if (!verifySignature(grubCert, vendor + QStringLiteral("grubx64.efi"))) break;
+        const QDir boot(root + QStringLiteral("/boot"));
+        const QStringList kernels = boot.entryList({QStringLiteral("vmlinuz-*")}, QDir::Files);
+        if (kernels.isEmpty()) {
+            *error = QObject::tr("The installed kernel is missing.");
+            break;
+        }
+        if (!std::all_of(kernels.cbegin(), kernels.cend(), [&](const QString& kernel) {
+                return verifySignature(kernelCert, boot.filePath(kernel));
+            })) break;
+
+        QFile secureBoot(QStringLiteral("/sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c"));
+        if (!secureBoot.open(QIODevice::ReadOnly)) {
+            *error = QObject::tr("Could not read the firmware Secure Boot state.");
+            break;
+        }
+        const QByteArray state = secureBoot.readAll();
+        if (state.size() != 5 || (state.at(4) != 0 && state.at(4) != 1)) {
+            *error = QObject::tr("Invalid firmware Secure Boot state.");
+            break;
+        }
+        if (state.at(4) == 1) {
+            QStringList missing;
+            for (const QString& cert : {grubCert, kernelCert}) {
+                if (!runPath(QStringLiteral("mokutil"), {QStringLiteral("--test-key"), cert}, {}, nullptr, nullptr))
+                    missing.append(cert);
+            }
+            if (!missing.isEmpty()) {
+                QString hash;
+                if (!runPath(QStringLiteral("openssl"), {QStringLiteral("passwd"), QStringLiteral("-6"),
+                        QStringLiteral("-stdin")}, plan.userPassword.toUtf8() + '\n', &hash, error)) break;
+                const QString hashFile = verification.filePath(QStringLiteral("approval.hash"));
+                if (!writeFile(hashFile, hash.toLatin1(), error)) break;
+                QStringList args{QStringLiteral("--hash-file"), hashFile, QStringLiteral("--import")};
+                args.append(missing);
+                if (!runPath(QStringLiteral("mokutil"), args, {}, nullptr, error)) break;
+                report(74, QObject::tr("Secure Boot"), QObject::tr("Approve the Nitrux certificates in MokManager at reboot using your account password."));
+            }
+        }
         if (!runPath(QStringLiteral("efibootmgr"), {QStringLiteral("--create"), QStringLiteral("--write-signature"),
                 QStringLiteral("--disk"), disk, QStringLiteral("--part"),
                 QString::number(rowForRole(plan, QStringLiteral("/boot/efi"))
@@ -1198,10 +1261,34 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 QStringLiteral("\\EFI\\Nitrux\\shimx64.efi")}, {}, nullptr, error)) break;
 
         report(85, QObject::tr("Finalizing"), QObject::tr("Removing live installer packages…"));
-        if (!chrootRun(root, {QStringLiteral("/usr/bin/apt-get"), QStringLiteral("purge"), QStringLiteral("-y"),
-                QStringLiteral("calamares"), QStringLiteral("calamares-settings-nitrux"), QStringLiteral("casper"),
-                QStringLiteral("nitrux-live-user"), QStringLiteral("rsync"), QStringLiteral("python3-toml")}, {}, error)) break;
-        if (!chrootRun(root, {QStringLiteral("/usr/bin/undebianize")}, {}, error)) break;
+        const QStringList livePackages{
+            QStringLiteral("calamares"),
+            QStringLiteral("calamares-settings-nitrux"),
+            QStringLiteral("squiddy"),
+            QStringLiteral("casper"),
+            QStringLiteral("nitrux-live-user"),
+            QStringLiteral("rsync"),
+            QStringLiteral("python3-toml")};
+        QString packageStatus;
+        if (!chrootRun(root, {QStringLiteral("/usr/bin/dpkg-query"), QStringLiteral("-W"),
+                QStringLiteral("-f=${binary:Package}\\t${db:Status-Status}\\n")}, {}, error, &packageStatus)) break;
+        QStringList installedLivePackages;
+        for (const QString& line : packageStatus.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+            const QStringList fields = line.split(QLatin1Char('\t'));
+            if (fields.size() != 2 || (fields.at(1) != QLatin1String("installed")
+                    && fields.at(1) != QLatin1String("config-files")))
+                continue;
+            const QString packageName = fields.at(0).section(QLatin1Char(':'), 0, 0);
+            if (livePackages.contains(packageName) && !installedLivePackages.contains(packageName))
+                installedLivePackages.append(packageName);
+        }
+        if (!installedLivePackages.isEmpty()) {
+            QStringList purgeCommand{QStringLiteral("/usr/bin/apt-get"), QStringLiteral("purge"), QStringLiteral("-y")};
+            purgeCommand.append(installedLivePackages);
+            if (!chrootRun(root, purgeCommand, {}, error)) break;
+        }
+        if (!chrootRun(root, {QStringLiteral("/usr/bin/undebianize")}, {}, error)
+            || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/undebianize")}, {}, nullptr, error)) break;
         success = true;
     } while (false);
 

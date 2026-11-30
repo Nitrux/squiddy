@@ -1,0 +1,114 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import org.mauikit.controls as Maui
+
+StepCard {
+    id: root
+
+    readonly property var phases: [
+        qsTr("Prepare storage"),
+        qsTr("Install the base system"),
+        qsTr("Configure locale, keyboard, and storage"),
+        qsTr("Configure the installed system"),
+        qsTr("Configure the kernel and initramfs"),
+        qsTr("Configure UEFI boot"),
+        qsTr("Finalize"),
+        qsTr("Finish and report success")
+    ]
+    property int completedPhases: 0
+    readonly property bool mockFinished: completedPhases === phases.length
+    readonly property int percent: installationPlan.debugMode
+        ? Math.round(100 * completedPhases / phases.length) : privilegedInstaller.progressPercent
+
+    function resetOutput() {
+        outputSwitch.checked = false
+    }
+
+    function startPreview() {
+        resetOutput()
+        completedPhases = 0
+        previewTimer.restart()
+    }
+
+    Timer {
+        id: previewTimer
+        interval: 1200
+        repeat: true
+        onTriggered: {
+            root.completedPhases++
+            if (root.mockFinished) stop()
+        }
+    }
+
+    Maui.Icon {
+        Layout.alignment: Qt.AlignHCenter
+        Layout.preferredWidth: Maui.Style.iconSizes.large
+        Layout.preferredHeight: Layout.preferredWidth
+        source: "live-installer"
+    }
+
+    Label {
+        Layout.fillWidth: true
+        horizontalAlignment: Text.AlignHCenter
+        font: Maui.Style.h2Font
+        wrapMode: Text.Wrap
+        textFormat: Text.PlainText
+        text: installationPlan.debugMode
+            ? (root.mockFinished ? qsTr("Simulation complete") : root.phases[root.completedPhases])
+            : (privilegedInstaller.busy && privilegedInstaller.progressPhase.length
+                ? privilegedInstaller.progressPhase : privilegedInstaller.statusMessage)
+    }
+
+    ProgressBar {
+        Layout.fillWidth: true
+        from: 0
+        to: 100
+        value: root.percent
+    }
+
+    Label {
+        Layout.alignment: Qt.AlignHCenter
+        text: qsTr("%1%").arg(root.percent)
+    }
+
+    Label {
+        Layout.fillWidth: true
+        readonly property string notice: qsTr("Approve the Nitrux certificates in MokManager at reboot using your account password.")
+        visible: !installationPlan.debugMode && privilegedInstaller.progressLog.some(line => line.includes(notice))
+        text: notice
+        wrapMode: Text.Wrap
+    }
+
+    Maui.FlexSectionItem {
+        Layout.fillWidth: true
+        flat: true
+        label1.text: qsTr("Show debug output")
+        label2.text: qsTr("View messages from each installation phase.")
+        label2.wrapMode: Text.WordWrap
+        Switch {
+            id: outputSwitch
+            Accessible.name: qsTr("Show debug output")
+        }
+    }
+
+    TextArea {
+        Layout.fillWidth: true
+        visible: outputSwitch.checked
+        readOnly: true
+        selectByMouse: true
+        textFormat: TextEdit.PlainText
+        font: Maui.Style.monospacedFont
+        wrapMode: TextEdit.WrapAnywhere
+        text: installationPlan.debugMode
+            ? root.phases.slice(0, root.completedPhases).join("\n")
+            : privilegedInstaller.progressLog.join("\n")
+    }
+
+    Label {
+        Layout.fillWidth: true
+        visible: outputSwitch.checked && !installationPlan.debugMode
+        text: qsTr("Installer log: /var/log/squiddy/installer.log")
+        wrapMode: Text.Wrap
+    }
+}

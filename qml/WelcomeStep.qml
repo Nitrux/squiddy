@@ -142,8 +142,8 @@ ColumnLayout {
 
                 background: Rectangle {
                     radius: Maui.Style.radiusV
-                    color: languageChoice.checked ? Maui.Theme.backgroundColor : Maui.Theme.alternateBackgroundColor
-                    border.color: languageChoice.checked ? Maui.Theme.highlightColor : "transparent"
+                    color: cardPalette.fill
+                    border.color: cardPalette.outline
                 }
             }
         }
@@ -151,9 +151,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: moreLanguagesCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -212,9 +212,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: localeCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -246,9 +246,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: timeZoneCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -340,9 +340,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: keyboardCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -360,10 +360,10 @@ ColumnLayout {
             ComboBox {
                 id: keyboardLayoutCombo
                 Layout.fillWidth: true
-                model: installationPlan.keyboardLayoutOptions
+                model: installationPlan.keyboardLayoutOptions.slice().sort((a, b) => a.text.localeCompare(b.text))
                 textRole: "text"
                 valueRole: "value"
-                currentIndex: installationPlan.availableKeyboardLayouts.indexOf(installationPlan.keyboardLayout)
+                currentIndex: model.findIndex(choice => choice.value === installationPlan.keyboardLayout)
                 displayText: currentIndex >= 0 ? currentText : qsTr("No keyboard layouts were found on the live system.")
                 onActivated: {
                     installationPlan.markRegionalSettingsChanged()
@@ -373,7 +373,7 @@ ColumnLayout {
                 popupScrollBar: true
                 delegate: MenuItem {
                     width: ListView.view.width
-                    text: installationPlan.keyboardLayoutOptions[index].text
+                    text: keyboardLayoutCombo.model[index].text
                     highlighted: keyboardLayoutCombo.highlightedIndex === index
                 }
             }

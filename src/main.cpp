@@ -61,10 +61,10 @@ int main(int argc, char* argv[])
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Nitrux installer"));
     parser.addHelpOption();
-    const QCommandLineOption debugOption(
-        QStringList{QStringLiteral("debug")},
+    const QCommandLineOption mockOption(
+        QStringLiteral("mock"),
         QStringLiteral("Enable safe simulated installation steps."));
-    parser.addOption(debugOption);
+    parser.addOption(mockOption);
     parser.process(app);
     app.setOrganizationName(QStringLiteral("Nitrux"));
     app.setApplicationName(QStringLiteral("Squiddy"));
@@ -95,7 +95,7 @@ int main(int argc, char* argv[])
 
     MauiApp::instance()->setIconName(QStringLiteral("live-installer"));
 
-    InstallationPlanController installationPlan(parser.isSet(debugOption));
+    InstallationPlanController installationPlan(parser.isSet(mockOption));
     if (!installationPlan.debugMode()) {
         const SystemDiscoveryResults discoveredSystem = SystemDiscovery::discover();
         installationPlan.setUefiEnvironmentDetected(discoveredSystem.uefiEnvironmentDetected);

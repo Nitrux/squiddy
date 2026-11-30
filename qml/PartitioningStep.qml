@@ -32,7 +32,9 @@ ColumnLayout {
                 .arg((extent.sizeBytes / 1073741824).toFixed(2))
                 .arg((extent.startSector * info.sectorSize / 1073741824).toFixed(2)),
             startSector: extent.startSector,
-            resizeDevice: ""
+            resizeDevice: "",
+            freeMiB: Math.floor(extent.sizeBytes / 1048576),
+            maximumMiB: Math.floor(extent.sizeBytes / 1048576)
         }))
         for (const partition of info.partitions || []) {
             if (!partition.shrinkable)
@@ -42,7 +44,9 @@ ColumnLayout {
                     .arg(partition.device).arg(partition.filesystem)
                     .arg((partition.followingFreeBytes / 1073741824).toFixed(2)),
                 startSector: partition.followingFreeStartSector,
-                resizeDevice: partition.device
+                resizeDevice: partition.device,
+                freeMiB: Math.floor(partition.followingFreeBytes / 1048576),
+                maximumMiB: Math.floor((partition.followingFreeBytes + partition.sizeBytes - 2147483648) / 1048576)
             })
         }
         return options
@@ -106,9 +110,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: diskCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -168,8 +172,8 @@ ColumnLayout {
 
                     background: Rectangle {
                         radius: Maui.Style.radiusV
-                        color: targetDiskChoice.checked ? Maui.Theme.backgroundColor : Maui.Theme.alternateBackgroundColor
-                        border.color: targetDiskChoice.checked ? Maui.Theme.highlightColor : "transparent"
+                        color: cardPalette.fill
+                        border.color: cardPalette.outline
                     }
                 }
             }
@@ -186,9 +190,9 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         enabled: installationPlan.targetDisk.length > 0
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: modeCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -288,9 +292,9 @@ ColumnLayout {
         Layout.fillWidth: true
         enabled: installationPlan.targetDisk.length > 0
         visible: installationPlan.partitioningMode === "share"
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: shareCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -307,9 +311,20 @@ ColumnLayout {
                 label2.wrapMode: Text.WordWrap
 
                 ComboBox {
+                    id: shareAreaCombo
                     Layout.fillWidth: true
                     textRole: "text"
                     model: partitioningStep.shareAreaOptions()
+                    displayText: currentIndex >= 0 ? model[currentIndex].text : ""
+                    contentItem: Text {
+                        leftPadding: Maui.Style.contentMargins
+                        rightPadding: shareAreaCombo.indicator.width + Maui.Style.contentMargins
+                        text: shareAreaCombo.displayText
+                        font: shareAreaCombo.font
+                        color: shareAreaCombo.palette.buttonText
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
                     currentIndex: Math.max(0, model.findIndex(choice =>
                         choice.startSector === (installationPlan.sharedSpaceStartSector
                             || installationPlan.targetDiskInfo.freeStartSector)
@@ -318,9 +333,15 @@ ColumnLayout {
                         const choice = model[currentIndex]
                         installationPlan.sharedSpaceStartSector = choice.startSector
                         installationPlan.sharedResizeDevice = choice.resizeDevice
+                        installationPlan.sharedSpaceMiB = choice.freeMiB
                     }
                     popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
                     popupScrollBar: true
+                    delegate: MenuItem {
+                        width: ListView.view.width
+                        text: shareAreaCombo.model[index].text
+                        highlighted: shareAreaCombo.highlightedIndex === index
+                    }
                 }
             }
 
@@ -328,20 +349,18 @@ ColumnLayout {
                 Layout.fillWidth: true
                 flat: true
                 label1.text: qsTr("Space for Nitrux (MiB)")
-                label2.text: installationPlan.sharedResizeDevice.length > 0
-                    ? qsTr("Set the total size; only needed space is reclaimed.")
-                    : qsTr("Leave blank to use all free space.")
+                label2.text: qsTr("%1 MiB selected.").arg(spaceSizeSlider.value)
                 label2.wrapMode: Text.WordWrap
 
-                Maui.TextField {
+                Slider {
+                    id: spaceSizeSlider
                     Layout.fillWidth: true
-                    text: installationPlan.sharedSpaceMiB > 0
-                        ? String(installationPlan.sharedSpaceMiB) : ""
-                    inputMethodHints: Qt.ImhDigitsOnly
-                    validator: RegularExpressionValidator { regularExpression: /^[0-9]{0,12}$/ }
-                    placeholderText: installationPlan.sharedResizeDevice.length > 0
-                        ? qsTr("Enter total installation size") : qsTr("All available space")
-                    onEditingFinished: installationPlan.sharedSpaceMiB = Number(text) || 0
+                    from: 100
+                    to: shareAreaCombo.currentIndex >= 0 ? shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB : 100
+                    stepSize: Math.max(1, Math.floor(to / 100))
+                    value: installationPlan.sharedSpaceMiB > 0 ? installationPlan.sharedSpaceMiB
+                        : (shareAreaCombo.currentIndex >= 0 ? shareAreaCombo.model[shareAreaCombo.currentIndex].freeMiB : 100)
+                    onMoved: installationPlan.sharedSpaceMiB = Math.round(value)
                 }
             }
         }
@@ -351,9 +370,9 @@ ColumnLayout {
         Layout.fillWidth: true
         enabled: installationPlan.targetDisk.length > 0
         visible: installationPlan.partitioningMode !== "manual"
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: optionsCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {

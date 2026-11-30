@@ -649,6 +649,8 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     addMissingTool(&result.errors, QStringLiteral("udevadm"), QObject::tr("partition device discovery"));
     addMissingTool(&result.errors, QStringLiteral("blkid"), QObject::tr("filesystem identification"));
     addMissingTool(&result.errors, QStringLiteral("efibootmgr"), QObject::tr("UEFI boot entry creation"));
+    for (const QString& tool : {QStringLiteral("openssl"), QStringLiteral("sbverify"), QStringLiteral("mokutil")})
+        addMissingTool(&result.errors, tool, QObject::tr("Secure Boot setup"));
     if (imageFormat == QStringLiteral("DwarFS"))
         addMissingTool(&result.errors, QStringLiteral("dwarfsextract"), QObject::tr("DwarFS image installation"));
     else
@@ -759,6 +761,10 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 || row.value(QStringLiteral("encrypted")).metaType().id() != QMetaType::Bool
                 || row.value(QStringLiteral("format")).metaType().id() != QMetaType::Bool) {
                 result.errors.append(QObject::tr("A manual partition contains malformed properties."));
+                return result;
+            }
+            if (action != QStringLiteral("delete") && row.value(QStringLiteral("mountPoint")).toString() == QStringLiteral("/etc")) {
+                result.errors.append(QObject::tr("/etc must be part of the root filesystem."));
                 return result;
             }
             if (action != QStringLiteral("keep") && action != QStringLiteral("resize")

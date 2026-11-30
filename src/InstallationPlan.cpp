@@ -111,14 +111,7 @@ InstallationPlanController::InstallationPlanController(bool debugMode, QObject* 
         m_fullName = tr("Debug User");
         m_username = QStringLiteral("debuguser");
         m_hostname = QStringLiteral("debuguser-nitrux");
-        m_targetDisk = m_availableTargetDisks.first();
-        m_storagePreflightComplete = true;
-        m_storageLayout = {
-            QVariantMap{{QStringLiteral("label"), QStringLiteral("ESP")}, {QStringLiteral("mountPoint"), QStringLiteral("/boot/efi")}, {QStringLiteral("filesystem"), QStringLiteral("vfat (100 MiB)")}},
-            QVariantMap{{QStringLiteral("label"), QStringLiteral("NX_ROOT")}, {QStringLiteral("mountPoint"), QStringLiteral("/")}, {QStringLiteral("filesystem"), QStringLiteral("xfs (23%)")}},
-            QVariantMap{{QStringLiteral("label"), QStringLiteral("NX_HOME")}, {QStringLiteral("mountPoint"), QStringLiteral("/home")}, {QStringLiteral("filesystem"), QStringLiteral("LUKS2 + F2FS (67%)")}},
-            QVariantMap{{QStringLiteral("label"), QStringLiteral("NX_VAR_LIB")}, {QStringLiteral("mountPoint"), QStringLiteral("/var/lib")}, {QStringLiteral("filesystem"), QStringLiteral("LUKS2 + F2FS (10%)")}}
-        };
+        setTargetDisk(m_availableTargetDisks.first());
     }
 
     updateValidation();
@@ -221,6 +214,7 @@ QVariantList InstallationPlanController::keyboardOptionOptions() const { return 
 QStringList InstallationPlanController::availableTargetDisks() const { return m_availableTargetDisks; }
 QString InstallationPlanController::diskDisplayName(const QString& devicePath) const
 {
+    if (m_debugMode) return devicePath;
     const QString diskName = QFileInfo(devicePath).fileName();
     const QString basePath = QStringLiteral("/sys/class/block/") + diskName + QStringLiteral("/device/");
     const auto readName = [](const QString& path) {
@@ -565,7 +559,21 @@ void InstallationPlanController::setTargetDisk(const QString& value)
     if (m_targetDisk == value) return;
     m_targetDisk = value;
     m_acknowledgeDiskErasure = false;
-    m_targetDiskInfo = SystemDiscovery::inspectTargetDisk(value, m_imagePath);
+    if (m_debugMode) {
+        m_targetDiskInfo.clear();
+        const int index = m_availableTargetDisks.indexOf(value);
+        if (index >= 0) {
+            const quint64 bytes = (index == 0 ? 64ULL : 128ULL) << 30;
+            const quint64 sectors = bytes / 512 - 2048 - 33;
+            const QVariantMap extent{{QStringLiteral("startSector"), 2048},
+                {QStringLiteral("sectorCount"), sectors}, {QStringLiteral("sizeBytes"), sectors * 512}};
+            m_targetDiskInfo = {{QStringLiteral("gpt"), true}, {QStringLiteral("sectorSize"), 512},
+                {QStringLiteral("sizeBytes"), bytes}, {QStringLiteral("freeStartSector"), 2048},
+                {QStringLiteral("partitions"), QVariantList{}}, {QStringLiteral("freeExtents"), QVariantList{extent}}};
+        }
+    } else {
+        m_targetDiskInfo = SystemDiscovery::inspectTargetDisk(value, m_imagePath);
+    }
     m_manualAssignments.clear();
     m_manualPartitionLayout.clear();
     m_sharedSpaceMiB = 0;
@@ -1028,6 +1036,33 @@ void InstallationPlanController::invalidateStoragePreflight()
     m_storageLayout.clear();
     m_targetDiskBytes = 0;
     m_logicalBlockSize = 0;
+    if (!m_debugMode || m_targetDiskInfo.isEmpty()) return;
+    m_logicalBlockSize = 512;
+    m_targetDiskBytes = m_targetDiskInfo.value(QStringLiteral("sizeBytes")).toULongLong();
+    if (m_partitioningMode == QStringLiteral("manual")) {
+        m_storageLayout = m_manualPartitionLayout;
+        return;
+    }
+    const QStringList mounts{QStringLiteral("/boot/efi"), QStringLiteral("/"), QStringLiteral("/home"),
+        QStringLiteral("/var/lib"), QStringLiteral("swap")};
+    const QStringList filesystems{QStringLiteral("vfat"), QStringLiteral("xfs"), QStringLiteral("f2fs"),
+        QStringLiteral("f2fs"), QStringLiteral("swap")};
+    // Give the simulated partitions geometry for the Summary preview.
+    const quint64 mib = 1024 * 1024;
+    const quint64 areaMiB = m_partitioningMode == QStringLiteral("share") && m_sharedSpaceMiB
+        ? m_sharedSpaceMiB : m_targetDiskBytes / mib;
+    const quint64 swapMiB = m_swapChoice == QStringLiteral("Suspend") ? 8192 : areaMiB / 10;
+    if (areaMiB <= 102 + swapMiB) return;
+    const quint64 dataMiB = areaMiB - 102 - swapMiB;
+    const quint64 rootMiB = dataMiB * 23 / 100;
+    const quint64 homeMiB = dataMiB * 67 / 100;
+    const QList<quint64> sizesMiB{100, rootMiB, homeMiB, dataMiB - rootMiB - homeMiB, swapMiB};
+    for (int i = 0; i < mounts.size(); ++i) {
+        m_storageLayout.append(QVariantMap{{QStringLiteral("partitionNumber"), i + 1},
+            {QStringLiteral("sizeBytes"), sizesMiB.at(i) * mib},
+            {QStringLiteral("mountPoint"), mounts.at(i)}, {QStringLiteral("filesystem"), filesystems.at(i)},
+            {QStringLiteral("label"), m_partitionLabels.value(mounts.at(i))}});
+    }
 }
 
 void InstallationPlanController::runStoragePreflight()
@@ -1112,7 +1147,9 @@ void InstallationPlanController::invalidatePlan()
 
 QString InstallationPlanController::accountPasswordError() const
 {
-    if (m_userPassword.size() < 12 || m_userPassword.size() > 64)
+    if (m_allowWeakPassword && (m_userPassword.isEmpty() || m_userPassword.size() > 64))
+        return tr("Password must be 1–64 characters.");
+    if (!m_allowWeakPassword && (m_userPassword.size() < 12 || m_userPassword.size() > 64))
         return tr("Password must be 12–64 characters.");
     else if (m_userPassword.contains(QRegularExpression(QStringLiteral("[\\x00-\\x1F\\x7F]"))))
         return tr("Password cannot contain control characters.");
@@ -1152,7 +1189,7 @@ void InstallationPlanController::updateValidation()
     requireChoice(m_availableTimeZones, m_timeZone, tr("Time zone"));
     requireChoice(m_availableKeyboardLayouts, m_keyboardLayout, tr("Keyboard layout"));
     requireChoice(m_availableTargetDisks, m_targetDisk, tr("Target disk"));
-    if (containsValue(m_availableTargetDisks, m_targetDisk)
+    if (!m_debugMode && containsValue(m_availableTargetDisks, m_targetDisk)
         && !SystemDiscovery::isSuitableTargetDisk(m_targetDisk, m_imagePath))
         errors.append(tr("The selected disk is no longer suitable: it must be writable, unmounted, large enough for the image and EFI partition, and a whole disk."));
 

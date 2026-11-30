@@ -11,6 +11,14 @@ Maui.ApplicationWindow {
     background: null
     Maui.Theme.colorSet: Maui.Theme.Window
 
+    QtObject {
+        id: cardPalette
+        Maui.Theme.inherit: false
+        Maui.Theme.colorSet: Maui.Theme.View
+        readonly property color fill: Maui.Theme.alternateBackgroundColor
+        readonly property color outline: Maui.Theme.backgroundColor
+    }
+
     readonly property var steps: [
         qsTr("Welcome"),
         qsTr("User"),
@@ -26,7 +34,7 @@ Maui.ApplicationWindow {
 
     property int currentStep: 0
     property int footerStep: 0
-    property bool simulationActive: false
+    property bool installationActive: false
     property bool showingIntro: true
     onCurrentStepChanged: {
         if (currentStep === 3)
@@ -62,11 +70,11 @@ Maui.ApplicationWindow {
         }
     }
 
-    onSimulationActiveChanged: {
+    onInstallationActiveChanged: {
         if (stepStack) {
-            if (simulationActive)
-                stepStack.pushItem(debugPage)
-            else if (stepStack.currentItem === debugPage)
+            if (installationActive)
+                stepStack.pushItem(installationPage)
+            else if (stepStack.currentItem === installationPage)
                 stepStack.popCurrentItem()
         }
     }
@@ -112,6 +120,9 @@ Maui.ApplicationWindow {
                 Layout.fillWidth: true
                 text1: root.steps[3]
                 text2: root.stepDescriptions[3]
+                label1.font.weight: Font.Normal
+                label1.font.pointSize: Maui.Style.fontSizes.enormous * 2
+                label1.wrapMode: Text.WordWrap
                 label2.wrapMode: Text.Wrap
             }
 
@@ -121,21 +132,24 @@ Maui.ApplicationWindow {
         }
 
         ColumnLayout {
-            id: debugPage
+            id: installationPage
             width: stepStack.width
             spacing: Maui.Style.space.big
 
             Maui.SectionHeader {
                 Layout.fillWidth: true
-                text1: qsTr("Debug Simulation")
-                text2: qsTr("Preview the installer without making changes.")
+                text1: qsTr("Installation")
+                label1.font.weight: Font.Normal
+                label1.font.pointSize: Maui.Style.fontSizes.enormous * 2
+                label1.wrapMode: Text.WordWrap
+                text2: installationPlan.debugMode ? qsTr("Preview the installation with simulated storage.")
+                    : qsTr("Follow the installation of Nitrux.")
                 label2.wrapMode: Text.Wrap
             }
 
-            DebugSimulationStep {
-                id: debugSimulationStep
+            InstallationStep {
+                id: installationStep
                 Layout.fillWidth: true
-                onReturnToSummary: if (!stepStack.busy) root.simulationActive = false
             }
         }
     }
@@ -169,12 +183,13 @@ Maui.ApplicationWindow {
                 RowLayout {
                     id: bodyLayout
                     anchors.centerIn: parent
-                    width: Math.min(parent.width, Maui.Style.units.gridUnit * 36)
+                    readonly property real pageLimit: Maui.Style.units.gridUnit * (stepStack.currentItem === summaryPage ? 60 : 36)
+                    width: Math.min(parent.width, pageLimit)
                     spacing: Maui.Style.space.big
 
                     ColumnLayout {
                         Layout.fillWidth: true
-                        Layout.maximumWidth: Maui.Style.units.gridUnit * 36
+                        Layout.maximumWidth: bodyLayout.pageLimit
                         Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
                         spacing: Maui.Style.space.big
 
@@ -465,7 +480,7 @@ Maui.ApplicationWindow {
                 id: quitInstallerButton
                 text: qsTr("Quit Installer")
                 visible: !root.showingIntro && !introToWelcomeAnimation.running
-                    && !privilegedInstaller.busy && !privilegedInstaller.installationFinished
+                    && !privilegedInstaller.busy && !privilegedInstaller.installationSucceeded
                 Maui.Controls.status: Maui.Controls.Negative
                 onClicked: Qt.quit()
             },
@@ -479,7 +494,7 @@ Maui.ApplicationWindow {
         footBar.leftContent: Button {
             id: introBackButton
             readonly property bool shown: root.showingIntro || introToWelcomeAnimation.running
-                || (!root.simulationActive && root.footerStep > 0)
+                || (!root.installationActive && root.footerStep > 0)
             text: root.showingIntro || introToWelcomeAnimation.running ? qsTr("Not Now") : qsTr("Previous Step")
             visible: shown
             enabled: shown && (root.showingIntro || introToWelcomeAnimation.running
@@ -502,7 +517,7 @@ Maui.ApplicationWindow {
             Layout.alignment: Qt.AlignHCenter
             count: root.steps.length
             currentIndex: root.footerStep
-            visible: !root.showingIntro && !root.simulationActive
+            visible: !root.showingIntro && !root.installationActive
             opacity: 0
 
             delegate: Rectangle {
@@ -517,14 +532,15 @@ Maui.ApplicationWindow {
         }
 
         footBar.rightContent: Button {
-            visible: root.showingIntro || !root.simulationActive
-            text: privilegedInstaller.installationSucceeded ? qsTr("Restart Now")
+            visible: !root.installationActive || (installationPlan.debugMode ? installationStep.mockFinished : !privilegedInstaller.busy)
+            text: root.installationActive && (installationPlan.debugMode || !privilegedInstaller.installationSucceeded)
+                ? qsTr("Return to Summary") : privilegedInstaller.installationSucceeded ? qsTr("Restart Now")
                 : root.showingIntro || introToWelcomeAnimation.running ? qsTr("Install Nitrux")
                 : (root.footerStep < root.steps.length - 1
                     ? qsTr("Continue")
                     : (installationPlan.debugMode ? qsTr("Simulate installation")
                         : (privilegedInstaller.busy ? qsTr("Installing…") : qsTr("Install"))))
-            enabled: privilegedInstaller.installationSucceeded ? true : root.showingIntro ? !introAnimation.running
+            enabled: root.installationActive ? !privilegedInstaller.busy : privilegedInstaller.installationSucceeded ? true : root.showingIntro ? !introAnimation.running
                 : ((root.footerStep < root.steps.length - 1
                     && (root.footerStep !== 1 || !installationPlan.accountPasswordError.length)
                     && (root.footerStep !== 2 || partitioningPage.readyToContinue))
@@ -537,7 +553,9 @@ Maui.ApplicationWindow {
             onClicked: {
                 if (introToWelcomeAnimation.running || stepStack.busy || privilegedInstaller.busy)
                     return
-                if (privilegedInstaller.installationSucceeded) {
+                if (root.installationActive && (installationPlan.debugMode || !privilegedInstaller.installationSucceeded)) {
+                    root.installationActive = false
+                } else if (privilegedInstaller.installationSucceeded) {
                     privilegedInstaller.restartAfterInstallation()
                 } else if (root.showingIntro) {
                     introToWelcomeAnimation.start()
@@ -545,9 +563,11 @@ Maui.ApplicationWindow {
                 } else if (root.currentStep < root.steps.length - 1)
                     root.goNext()
                 else if (installationPlan.debugMode && installationPlan.validateAndBuildPlan()) {
-                    debugSimulationStep.reset()
-                    root.simulationActive = true
+                    installationStep.startPreview()
+                    root.installationActive = true
                 } else if (!installationPlan.debugMode) {
+                    installationStep.resetOutput()
+                    root.installationActive = true
                     privilegedInstaller.beginInstall()
                 }
             }

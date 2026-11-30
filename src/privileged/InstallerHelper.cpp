@@ -7,6 +7,7 @@
 #include "../SystemDiscovery.h"
 #include "InstallationExecutor.h"
 
+#include <QDBusArgument>
 #include <QDBusError>
 #include <QDBusConnectionInterface>
 #include <QDBusReply>
@@ -95,6 +96,34 @@ bool isWholeBlockDevice(const QString& devicePath)
     const QString sysfsPath = QStringLiteral("/sys/class/block/%1/partition")
         .arg(QFileInfo(canonicalPath).fileName());
     return !QFileInfo::exists(sysfsPath);
+}
+
+QVariant decodePlanValue(QVariant value)
+{
+    if (value.metaType() == QMetaType::fromType<QDBusArgument>()) {
+        const auto argument = value.value<QDBusArgument>();
+        const QString signature = argument.currentSignature();
+        if (signature == QStringLiteral("a{sv}"))
+            value = qdbus_cast<QVariantMap>(argument);
+        else if (signature == QStringLiteral("av"))
+            value = qdbus_cast<QVariantList>(argument);
+        else
+            return value;
+    }
+
+    if (value.typeId() == QMetaType::QVariantMap) {
+        auto map = value.toMap();
+        for (auto it = map.begin(); it != map.end(); ++it)
+            it.value() = decodePlanValue(it.value());
+        return map;
+    }
+    if (value.typeId() == QMetaType::QVariantList) {
+        auto list = value.toList();
+        for (auto& item : list)
+            item = decodePlanValue(item);
+        return list;
+    }
+    return value;
 }
 
 QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan)
@@ -534,7 +563,7 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
     }
 
     InstallationPlan plan;
-    const QString validationError = validatePayload(payload, &plan);
+    const QString validationError = validatePayload(decodePlanValue(payload).toMap(), &plan);
     if (!validationError.isEmpty()) {
         sendErrorReply(QDBusError::InvalidArgs, validationError);
         return {};

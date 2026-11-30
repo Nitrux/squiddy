@@ -6,6 +6,20 @@ import org.mauikit.controls as Maui
 ColumnLayout {
     spacing: Maui.Style.space.big
 
+    function accountNameWarning() {
+        if (installationPlan.username.length > 0
+                && !/^[a-z_][a-z0-9_-]{0,30}(\\$)?$/.test(installationPlan.username))
+            return qsTr("Username must start with a lowercase letter or underscore and use only lowercase letters, digits, underscores, or hyphens.")
+        if (installationPlan.username === "root" || installationPlan.username === "nitrux")
+            return qsTr("That username is reserved. Choose another username.")
+        if (installationPlan.hostname.length > 0
+                && !/^[A-Za-z0-9](?:[A-Za-z0-9_-]{0,61}[A-Za-z0-9])?$/.test(installationPlan.hostname))
+            return qsTr("Computer name must use 1–63 letters, digits, hyphens, or underscores, and begin and end with a letter or digit.")
+        if (installationPlan.hostname.toLowerCase() === "localhost")
+            return qsTr("localhost cannot be used as the computer name.")
+        return ""
+    }
+
     Maui.SectionHeader {
         Layout.fillWidth: true
         text1: qsTr("Create a User")
@@ -18,9 +32,9 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: accountCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -79,14 +93,24 @@ ColumnLayout {
                     onTextChanged: installationPlan.hostname = text
                 }
             }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                visible: accountNameWarning().length > 0
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: qsTr("Unsupported account name")
+                label2.text: accountNameWarning()
+                label2.wrapMode: Text.Wrap
+            }
         }
     }
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: passwordCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
@@ -98,7 +122,8 @@ ColumnLayout {
             Maui.SectionHeader {
                 Layout.fillWidth: true
                 text1: qsTr("Password")
-                text2: installationPlan.accountPasswordError || qsTr("Use 12–64 characters.")
+                text2: installationPlan.accountPasswordError || (installationPlan.allowWeakPassword
+                    ? qsTr("Use 1–64 characters.") : qsTr("Use 12–64 characters."))
             }
 
             Maui.FlexSectionItem {
@@ -135,7 +160,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 flat: true
                 label1.text: qsTr("Allow a weak password")
-                label2.text: qsTr("Allow passwords that fail quality checks.")
+                label2.text: qsTr("Allow shorter passwords and skip quality checks.")
                 label2.wrapMode: Text.Wrap
 
                 Switch {
@@ -143,14 +168,24 @@ ColumnLayout {
                     onToggled: installationPlan.allowWeakPassword = checked
                 }
             }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                visible: installationPlan.allowWeakPassword
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: qsTr("Security risk")
+                label2.text: qsTr("A weaker password is easier to guess or compromise.")
+                label2.wrapMode: Text.Wrap
+            }
         }
     }
 
     Rectangle {
         Layout.fillWidth: true
-        color: Maui.Theme.alternateBackgroundColor
+        color: cardPalette.fill
         radius: Maui.Style.radiusV
-        border.color: Maui.Theme.backgroundColor
+        border.color: cardPalette.outline
         implicitHeight: signInCardLayout.implicitHeight + Maui.Style.contentMargins * 2
 
         ColumnLayout {
