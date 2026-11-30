@@ -270,15 +270,14 @@ struct NitruxPartitionTarget {
     QString label;
     QString mountPoint;
     QString filesystem;
-    quint64 percent = 0;
 };
 
 QList<NitruxPartitionTarget> nitruxPartitionTargets()
 {
     return {
-        {QStringLiteral("NX_ROOT"), QStringLiteral("/"), QStringLiteral("xfs"), 23},
-        {QStringLiteral("NX_HOME"), QStringLiteral("/home"), QStringLiteral("f2fs"), 67},
-        {QStringLiteral("NX_VAR_LIB"), QStringLiteral("/var/lib"), QStringLiteral("f2fs"), 10}
+        {QStringLiteral("NX_ROOT"), QStringLiteral("/"), QStringLiteral("xfs")},
+        {QStringLiteral("NX_HOME"), QStringLiteral("/home"), QStringLiteral("f2fs")},
+        {QStringLiteral("NX_VAR_LIB"), QStringLiteral("/var/lib"), QStringLiteral("f2fs")}
     };
 }
 
@@ -1264,9 +1263,24 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     const auto percentageSize = [dataBytes](quint64 percent) {
         return alignDown((dataBytes / 100) * percent + (dataBytes % 100) * percent / 100, Alignment);
     };
-    const quint64 rootSize = percentageSize(rootTarget.percent);
-    const quint64 homeSize = percentageSize(homeTarget.percent);
-    const quint64 varLibSize = dataBytes - rootSize - homeSize;
+    constexpr quint64 minimumRootSize = 14000 * MiB;
+    constexpr quint64 minimumVarLibSize = 6 * GiB;
+    constexpr quint64 preferredMaximumVarLibSize = 20000 * MiB;
+    const auto alignedRequirement = [](quint64 bytes) {
+        return bytes > std::numeric_limits<quint64>::max() - (Alignment - 1)
+            ? std::numeric_limits<quint64>::max() : alignUp(bytes, Alignment);
+    };
+    const quint64 rootSize = std::max(alignUp(minimumRootSize, Alignment),
+                                     alignedRequirement(rootRequired));
+    constexpr quint64 preferredVarLibPercent = 10;
+    const quint64 percentageVarLibSize = percentageSize(preferredVarLibPercent);
+    const quint64 preferredVarLibSize = std::clamp(percentageVarLibSize,
+                                                   minimumVarLibSize,
+                                                   preferredMaximumVarLibSize);
+    const quint64 varLibSize = std::max(alignUp(preferredVarLibSize, Alignment),
+                                        alignedRequirement(varLibRequired));
+    const quint64 homeSize = rootSize <= dataBytes && varLibSize <= dataBytes - rootSize
+        ? dataBytes - rootSize - varLibSize : 0;
     if (rootSize < rootRequired)
         result.errors.append(QObject::tr("The proposed root partition is smaller than the image's estimated requirement (%1 GiB needed).")
                                  .arg(double(rootRequired) / GiB, 0, 'f', 2));

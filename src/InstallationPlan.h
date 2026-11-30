@@ -121,10 +121,12 @@ class InstallationPlanController final : public QObject
     Q_PROPERTY(QVariantMap partitionLabels READ partitionLabels NOTIFY planChanged)
     Q_PROPERTY(QVariantMap partitionSizesMiB READ partitionSizesMiB NOTIFY planChanged)
     Q_PROPERTY(qulonglong sharedSpaceMiB READ sharedSpaceMiB WRITE setSharedSpaceMiB NOTIFY planChanged)
+    Q_PROPERTY(qulonglong minimumSharedSpaceMiB READ minimumSharedSpaceMiB NOTIFY planChanged)
     Q_PROPERTY(qulonglong sharedSpaceStartSector READ sharedSpaceStartSector WRITE setSharedSpaceStartSector NOTIFY planChanged)
     Q_PROPERTY(QString sharedResizeDevice READ sharedResizeDevice WRITE setSharedResizeDevice NOTIFY planChanged)
     Q_PROPERTY(QString partitioningMode READ partitioningMode WRITE setPartitioningMode NOTIFY planChanged)
     Q_PROPERTY(QString swapChoice READ swapChoice WRITE setSwapChoice NOTIFY planChanged)
+    Q_PROPERTY(bool hibernationAvailable READ hibernationAvailable NOTIFY planChanged)
     Q_PROPERTY(bool automaticLogin READ automaticLogin WRITE setAutomaticLogin NOTIFY planChanged)
     Q_PROPERTY(bool allowWeakPassword READ allowWeakPassword WRITE setAllowWeakPassword NOTIFY planChanged)
     Q_PROPERTY(bool encryptHome READ encryptHome WRITE setEncryptHome NOTIFY planChanged)
@@ -132,6 +134,8 @@ class InstallationPlanController final : public QObject
     Q_PROPERTY(bool encryptRoot READ encryptRoot WRITE setEncryptRoot NOTIFY planChanged)
     Q_PROPERTY(bool encryptSwap READ encryptSwap WRITE setEncryptSwap NOTIFY planChanged)
     Q_PROPERTY(bool encryptInstallation READ encryptInstallation WRITE setEncryptInstallation NOTIFY planChanged)
+    Q_PROPERTY(QString encryptionPassphrase READ encryptionPassphrase NOTIFY planChanged)
+    Q_PROPERTY(QString encryptionPassphraseConfirmation READ encryptionPassphraseConfirmation NOTIFY planChanged)
     Q_PROPERTY(bool acknowledgeDiskErasure READ acknowledgeDiskErasure WRITE setAcknowledgeDiskErasure NOTIFY planChanged)
 
     Q_PROPERTY(QString accountPasswordError READ accountPasswordError NOTIFY planChanged)
@@ -212,6 +216,7 @@ public:
     QVariantMap partitionSizesMiB() const;
     qulonglong sharedSpaceMiB() const;
     void setSharedSpaceMiB(qulonglong value);
+    qulonglong minimumSharedSpaceMiB() const;
     qulonglong sharedSpaceStartSector() const;
     void setSharedSpaceStartSector(qulonglong value);
     QString sharedResizeDevice() const;
@@ -223,6 +228,7 @@ public:
     void setPartitioningMode(const QString& value);
     QString swapChoice() const;
     void setSwapChoice(const QString& value);
+    bool hibernationAvailable() const;
     bool automaticLogin() const;
     void setAutomaticLogin(bool value);
     bool allowWeakPassword() const;
@@ -237,6 +243,8 @@ public:
     void setEncryptSwap(bool value);
     bool encryptInstallation() const;
     void setEncryptInstallation(bool value);
+    QString encryptionPassphrase() const;
+    QString encryptionPassphraseConfirmation() const;
     bool acknowledgeDiskErasure() const;
     void setAcknowledgeDiskErasure(bool value);
 

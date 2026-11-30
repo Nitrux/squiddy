@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <array>
 #include <memory>
+#include <limits>
 #include <utility>
 
 namespace {
@@ -98,7 +99,8 @@ InstallationPlanController::InstallationPlanController(bool debugMode, QObject* 
         m_keyboardOptionOptions = {
             QVariantMap{{QStringLiteral("text"), tr("Right Alt as Compose")}, {QStringLiteral("value"), QStringLiteral("compose:ralt")}}
         };
-        m_availableTargetDisks = {tr("Debug virtual disk (64 GiB)"), tr("Debug virtual disk (128 GiB)")};
+        m_availableTargetDisks = {tr("Debug virtual disk (64 GiB)"), tr("Debug virtual disk (128 GiB)"),
+                                  tr("Debug virtual disk (64 GiB, existing partitions)")};
         m_imagePath = QStringLiteral("debug://nitrux-base.squashfs");
         m_imageFormat = QStringLiteral("SquashFS");
         m_imageVerified = true;
@@ -563,13 +565,76 @@ void InstallationPlanController::setTargetDisk(const QString& value)
         m_targetDiskInfo.clear();
         const int index = m_availableTargetDisks.indexOf(value);
         if (index >= 0) {
-            const quint64 bytes = (index == 0 ? 64ULL : 128ULL) << 30;
-            const quint64 sectors = bytes / 512 - 2048 - 33;
-            const QVariantMap extent{{QStringLiteral("startSector"), 2048},
-                {QStringLiteral("sectorCount"), sectors}, {QStringLiteral("sizeBytes"), sectors * 512}};
-            m_targetDiskInfo = {{QStringLiteral("gpt"), true}, {QStringLiteral("sectorSize"), 512},
-                {QStringLiteral("sizeBytes"), bytes}, {QStringLiteral("freeStartSector"), 2048},
-                {QStringLiteral("partitions"), QVariantList{}}, {QStringLiteral("freeExtents"), QVariantList{extent}}};
+            constexpr quint64 sectorSize = 512;
+            constexpr quint64 sectorsPerMiB = 2048;
+            const quint64 bytes = (index == 1 ? 128ULL : 64ULL) << 30;
+            const quint64 lastUsableEnd = bytes / sectorSize - 33;
+            if (index != 2) {
+                const quint64 sectors = lastUsableEnd - 2048;
+                const QVariantMap extent{{QStringLiteral("startSector"), 2048},
+                    {QStringLiteral("sectorCount"), sectors}, {QStringLiteral("sizeBytes"), sectors * sectorSize}};
+                m_targetDiskInfo = {{QStringLiteral("gpt"), true}, {QStringLiteral("sectorSize"), sectorSize},
+                    {QStringLiteral("sizeBytes"), bytes}, {QStringLiteral("freeStartSector"), 2048},
+                    {QStringLiteral("freeSectorCount"), sectors}, {QStringLiteral("freeBytes"), sectors * sectorSize},
+                    {QStringLiteral("partitions"), QVariantList{}}, {QStringLiteral("freeExtents"), QVariantList{extent}}};
+            } else {
+                const quint64 espStart = 2048;
+                const quint64 espSectors = 512 * sectorsPerMiB;
+                const quint64 linuxStart = espStart + espSectors;
+                const quint64 linuxSectors = 32 * 1024 * sectorsPerMiB;
+                const quint64 dataStart = linuxStart + linuxSectors + 1024 * sectorsPerMiB;
+                const quint64 dataSectors = 16 * 1024 * sectorsPerMiB;
+                const quint64 linuxEnd = linuxStart + linuxSectors;
+                const quint64 dataEnd = dataStart + dataSectors;
+                const quint64 tailSectors = lastUsableEnd - dataEnd;
+                const auto partition = [](const QString& device, int number, const QString& filesystem,
+                                          const QString& label, const QString& typeGuid, bool shrinkable,
+                                          quint64 start, quint64 count, quint64 nextStart) {
+                    const quint64 followingStart = start + count;
+                    const quint64 followingEnd = std::max(followingStart, nextStart);
+                    const quint64 followingCount = followingEnd - followingStart;
+                    return QVariantMap{
+                        {QStringLiteral("device"), device},
+                        {QStringLiteral("partitionNumber"), number},
+                        {QStringLiteral("filesystem"), filesystem},
+                        {QStringLiteral("shrinkable"), shrinkable},
+                        {QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(start)},
+                        {QStringLiteral("sectorCount"), QVariant::fromValue<qulonglong>(count)},
+                        {QStringLiteral("sizeBytes"), QVariant::fromValue<qulonglong>(count * sectorSize)},
+                        {QStringLiteral("typeGuid"), typeGuid},
+                        {QStringLiteral("uuid"), QStringLiteral("debug-partition-%1").arg(number)},
+                        {QStringLiteral("attributes"), QString()},
+                        {QStringLiteral("label"), label},
+                        {QStringLiteral("followingFreeStartSector"), QVariant::fromValue<qulonglong>(followingStart)},
+                        {QStringLiteral("followingFreeEndSector"), QVariant::fromValue<qulonglong>(followingEnd)},
+                        {QStringLiteral("followingFreeBytes"), QVariant::fromValue<qulonglong>(followingCount * sectorSize)}
+                    };
+                };
+                QVariantList partitions{
+                    partition(QStringLiteral("/dev/mockdiskp1"), 1, QStringLiteral("vfat"), QStringLiteral("ESP"),
+                              QStringLiteral("c12a7328-f81f-11d2-ba4b-00a0c93ec93b"), false,
+                              espStart, espSectors, linuxStart),
+                    partition(QStringLiteral("/dev/mockdiskp2"), 2, QStringLiteral("ext4"), QStringLiteral("Linux"),
+                              QStringLiteral("0fc63daf-8483-4772-8e79-3d69d8477de4"), true,
+                              linuxStart, linuxSectors, dataStart),
+                    partition(QStringLiteral("/dev/mockdiskp3"), 3, QStringLiteral("ntfs"), QStringLiteral("Data"),
+                              QStringLiteral("ebd0a0a2-b9e5-4433-87c0-68b6b72699c7"), true,
+                              dataStart, dataSectors, lastUsableEnd)
+                };
+                QVariantList freeExtents{
+                    QVariantMap{{QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(linuxEnd)},
+                                {QStringLiteral("sectorCount"), QVariant::fromValue<qulonglong>(dataStart - linuxEnd)},
+                                {QStringLiteral("sizeBytes"), QVariant::fromValue<qulonglong>((dataStart - linuxEnd) * sectorSize)}},
+                    QVariantMap{{QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(dataEnd)},
+                                {QStringLiteral("sectorCount"), QVariant::fromValue<qulonglong>(tailSectors)},
+                                {QStringLiteral("sizeBytes"), QVariant::fromValue<qulonglong>(tailSectors * sectorSize)}}
+                };
+                m_targetDiskInfo = {{QStringLiteral("gpt"), true}, {QStringLiteral("sectorSize"), sectorSize},
+                    {QStringLiteral("sizeBytes"), bytes}, {QStringLiteral("freeStartSector"), dataEnd},
+                    {QStringLiteral("freeSectorCount"), tailSectors},
+                    {QStringLiteral("freeBytes"), QVariant::fromValue<qulonglong>(tailSectors * sectorSize)},
+                    {QStringLiteral("partitions"), partitions}, {QStringLiteral("freeExtents"), freeExtents}};
+            }
         }
     } else {
         m_targetDiskInfo = SystemDiscovery::inspectTargetDisk(value, m_imagePath);
@@ -583,6 +648,8 @@ void InstallationPlanController::setTargetDisk(const QString& value)
         && !m_targetDiskInfo.value(QStringLiteral("gpt")).toBool())
         m_partitioningMode = QStringLiteral("automated");
     if (m_partitioningMode == QStringLiteral("automated") && m_swapChoice == QStringLiteral("None"))
+        m_swapChoice = QStringLiteral("Small");
+    if (m_swapChoice == QStringLiteral("Suspend") && !hibernationAvailable())
         m_swapChoice = QStringLiteral("Small");
     invalidateStoragePreflight();
     invalidatePlan();
@@ -620,10 +687,63 @@ void InstallationPlanController::setManualPartitionLayout(const QVariantList& la
 QVariantMap InstallationPlanController::partitionLabels() const { return m_partitionLabels; }
 QVariantMap InstallationPlanController::partitionSizesMiB() const { return m_partitionSizesMiB; }
 qulonglong InstallationPlanController::sharedSpaceMiB() const { return m_sharedSpaceMiB; }
+qulonglong InstallationPlanController::minimumSharedSpaceMiB() const
+{
+    constexpr quint64 MiB = 1024ULL * 1024;
+    quint64 rootMiB = 14000;
+    quint64 homeMiB = 1024;
+    quint64 varLibMiB = 6 * 1024;
+    for (const QVariant& value : m_storageLayout) {
+        const QVariantMap row = value.toMap();
+        const QString mountPoint = row.value(QStringLiteral("mountPoint")).toString();
+        const quint64 requiredMiB = row.value(QStringLiteral("minimumBytes")).toULongLong() / MiB
+            + (row.value(QStringLiteral("minimumBytes")).toULongLong() % MiB != 0);
+        if (mountPoint == QStringLiteral("/")) rootMiB = std::max(rootMiB, requiredMiB);
+        else if (mountPoint == QStringLiteral("/home")) homeMiB = std::max(homeMiB, requiredMiB);
+        else if (mountPoint == QStringLiteral("/var/lib")) varLibMiB = std::max(varLibMiB, requiredMiB);
+    }
+
+    quint64 dataMiB = rootMiB + homeMiB + varLibMiB;
+    for (int iteration = 0; iteration < 8; ++iteration) {
+        const quint64 percentageVarLibMiB = std::clamp(dataMiB / 10, quint64(6 * 1024), quint64(20000));
+        const quint64 next = rootMiB + homeMiB + std::max(varLibMiB, percentageVarLibMiB);
+        if (next <= dataMiB) break;
+        dataMiB = next;
+    }
+
+    quint64 memoryMiB = 0;
+    if (m_debugMode) {
+        memoryMiB = 8192;
+    } else {
+        QFile meminfo(QStringLiteral("/proc/meminfo"));
+        if (meminfo.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            static const QRegularExpression memoryPattern(QStringLiteral("^MemTotal:\\s+(\\d+)\\s+kB"));
+            const auto match = memoryPattern.match(QString::fromUtf8(meminfo.readLine()));
+            if (match.hasMatch())
+                memoryMiB = match.captured(1).toULongLong() / 1024;
+        }
+    }
+
+    quint64 areaMiB = 102 + dataMiB;
+    if (m_swapChoice == QStringLiteral("Suspend")) {
+        if (memoryMiB == 0) return 0;
+        areaMiB += memoryMiB + memoryMiB / 10;
+    } else {
+        const quint64 suggestedSwapMiB = memoryMiB <= 4096
+            ? memoryMiB * 2 : (memoryMiB <= 8192 ? 8192 : memoryMiB);
+        const quint64 fixedSwapMiB = std::min<quint64>(suggestedSwapMiB, 8192);
+        const quint64 percentageLimitedAreaMiB = (dataMiB * 10 + 8) / 9;
+        areaMiB += std::min(percentageLimitedAreaMiB, dataMiB + fixedSwapMiB);
+    }
+    return areaMiB;
+}
+
 void InstallationPlanController::setSharedSpaceMiB(qulonglong value)
 {
     if (m_sharedSpaceMiB == value) return;
     m_sharedSpaceMiB = value;
+    if (m_swapChoice == QStringLiteral("Suspend") && !hibernationAvailable())
+        m_swapChoice = QStringLiteral("Small");
     m_acknowledgeDiskErasure = false;
     invalidateStoragePreflight();
     invalidatePlan();
@@ -685,14 +805,96 @@ void InstallationPlanController::setPartitioningMode(const QString& value)
         m_swapChoice = QStringLiteral("None");
     else if (m_swapChoice == QStringLiteral("None"))
         m_swapChoice = QStringLiteral("Small");
+    if (m_swapChoice == QStringLiteral("Suspend") && !hibernationAvailable())
+        m_swapChoice = QStringLiteral("Small");
     m_acknowledgeDiskErasure = false;
     invalidateStoragePreflight();
     invalidatePlan();
 }
 
 QString InstallationPlanController::swapChoice() const { return m_swapChoice; }
+bool InstallationPlanController::hibernationAvailable() const
+{
+    constexpr quint64 MiB = 1024ULL * 1024;
+    constexpr quint64 GiB = 1024ULL * MiB;
+    quint64 areaBytes = 0;
+    if (m_partitioningMode == QStringLiteral("automated")) {
+        areaBytes = m_targetDiskInfo.value(QStringLiteral("sizeBytes")).toULongLong();
+    } else if (m_partitioningMode == QStringLiteral("share")) {
+        if (m_sharedSpaceMiB > 0 && m_sharedSpaceMiB <= std::numeric_limits<quint64>::max() / MiB) {
+            areaBytes = m_sharedSpaceMiB * MiB;
+        } else {
+            const QVariantList extents = m_targetDiskInfo.value(QStringLiteral("freeExtents")).toList();
+            const quint64 requestedStart = m_sharedSpaceStartSector != 0
+                ? m_sharedSpaceStartSector
+                : m_targetDiskInfo.value(QStringLiteral("freeStartSector")).toULongLong();
+            for (const QVariant& value : extents) {
+                const QVariantMap extent = value.toMap();
+                if (extent.value(QStringLiteral("startSector")).toULongLong() == requestedStart) {
+                    areaBytes = extent.value(QStringLiteral("sizeBytes")).toULongLong();
+                    break;
+                }
+            }
+            if (areaBytes == 0 && !m_sharedResizeDevice.isEmpty()) {
+                for (const QVariant& value : m_targetDiskInfo.value(QStringLiteral("partitions")).toList()) {
+                    const QVariantMap partition = value.toMap();
+                    if (partition.value(QStringLiteral("device")).toString() != m_sharedResizeDevice)
+                        continue;
+                    const quint64 size = partition.value(QStringLiteral("sizeBytes")).toULongLong();
+                    const quint64 following = partition.value(QStringLiteral("followingFreeBytes")).toULongLong();
+                    const quint64 combined = size <= std::numeric_limits<quint64>::max() - following
+                        ? size + following : std::numeric_limits<quint64>::max();
+                    areaBytes = combined > 2 * GiB ? combined - 2 * GiB : 0;
+                    break;
+                }
+            }
+        }
+    }
+    if (areaBytes == 0)
+        return false;
+
+    quint64 memoryBytes = 0;
+    if (m_debugMode) {
+        memoryBytes = 8 * GiB;
+    } else {
+        QFile meminfo(QStringLiteral("/proc/meminfo"));
+        if (meminfo.open(QIODevice::ReadOnly | QIODevice::Text)) {
+            static const QRegularExpression memoryPattern(QStringLiteral("^MemTotal:\\s+(\\d+)\\s+kB"));
+            const auto match = memoryPattern.match(QString::fromUtf8(meminfo.readLine()));
+            if (match.hasMatch()) {
+                bool ok = false;
+                const quint64 kibibytes = match.captured(1).toULongLong(&ok);
+                if (ok && kibibytes <= std::numeric_limits<quint64>::max() / 1024)
+                    memoryBytes = kibibytes * 1024;
+            }
+        }
+    }
+    if (memoryBytes == 0)
+        return false;
+    const quint64 hibernationSwapBytes = memoryBytes > std::numeric_limits<quint64>::max() / 11 * 10
+        ? std::numeric_limits<quint64>::max() : memoryBytes + memoryBytes / 10;
+
+    quint64 rootRequired = 14000 * MiB;
+    quint64 homeRequired = GiB;
+    quint64 varLibRequired = 6 * GiB;
+    for (const QVariant& value : m_storageLayout) {
+        const QVariantMap row = value.toMap();
+        const QString mountPoint = row.value(QStringLiteral("mountPoint")).toString();
+        const quint64 required = row.value(QStringLiteral("minimumBytes")).toULongLong();
+        if (mountPoint == QStringLiteral("/")) rootRequired = std::max(rootRequired, required);
+        else if (mountPoint == QStringLiteral("/home")) homeRequired = std::max(homeRequired, required);
+        else if (mountPoint == QStringLiteral("/var/lib")) {
+            varLibRequired = std::max(varLibRequired, required);
+            varLibRequired = std::max(varLibRequired, row.value(QStringLiteral("sizeBytes")).toULongLong());
+        }
+    }
+    const quint64 requiredBytes = 100 * MiB + rootRequired + homeRequired + varLibRequired
+        + hibernationSwapBytes + 3 * MiB;
+    return areaBytes >= requiredBytes;
+}
 void InstallationPlanController::setSwapChoice(const QString& value)
 {
+    if (value == QStringLiteral("Suspend") && !hibernationAvailable()) return;
     if (m_swapChoice == value) return;
     m_swapChoice = value;
     m_acknowledgeDiskErasure = false;
@@ -914,11 +1116,18 @@ void InstallationPlanController::setEncryptionPassphrase(const QString& value)
     invalidatePlan();
 }
 
+QString InstallationPlanController::encryptionPassphrase() const { return m_encryptionPassphrase; }
+
 void InstallationPlanController::setEncryptionPassphraseConfirmation(const QString& value)
 {
     if (m_encryptionPassphraseConfirmation == value) return;
     m_encryptionPassphraseConfirmation = value;
     invalidatePlan();
+}
+
+QString InstallationPlanController::encryptionPassphraseConfirmation() const
+{
+    return m_encryptionPassphraseConfirmation;
 }
 
 bool InstallationPlanController::validateAndBuildPlan()
@@ -1051,12 +1260,26 @@ void InstallationPlanController::invalidateStoragePreflight()
     const quint64 mib = 1024 * 1024;
     const quint64 areaMiB = m_partitioningMode == QStringLiteral("share") && m_sharedSpaceMiB
         ? m_sharedSpaceMiB : m_targetDiskBytes / mib;
-    const quint64 swapMiB = m_swapChoice == QStringLiteral("Suspend") ? 8192 : areaMiB / 10;
+    constexpr quint64 memoryMiB = 8192;
+    if (areaMiB <= 102) return;
+    const quint64 suggestedSuspensionSwapMiB = memoryMiB <= 4096
+        ? memoryMiB * 2 : (memoryMiB <= 8192 ? 8192 : memoryMiB);
+    const quint64 suspensionSwapMiB = std::min({suggestedSuspensionSwapMiB, quint64(8192),
+                                                (areaMiB - 102) / 10});
+    const quint64 hibernationSwapMiB = memoryMiB + memoryMiB / 10;
+    const quint64 swapMiB = m_swapChoice == QStringLiteral("Suspend")
+        ? hibernationSwapMiB : suspensionSwapMiB;
     if (areaMiB <= 102 + swapMiB) return;
     const quint64 dataMiB = areaMiB - 102 - swapMiB;
-    const quint64 rootMiB = dataMiB * 23 / 100;
-    const quint64 homeMiB = dataMiB * 67 / 100;
-    const QList<quint64> sizesMiB{100, rootMiB, homeMiB, dataMiB - rootMiB - homeMiB, swapMiB};
+    constexpr quint64 minimumRootMiB = 14000;
+    constexpr quint64 minimumVarLibMiB = 6 * 1024;
+    constexpr quint64 preferredMaximumVarLibMiB = 20000;
+    const quint64 rootMiB = minimumRootMiB;
+    const quint64 varLibMiB = std::clamp(dataMiB / 10, minimumVarLibMiB,
+                                         preferredMaximumVarLibMiB);
+    const quint64 homeMiB = dataMiB > rootMiB + varLibMiB
+        ? dataMiB - rootMiB - varLibMiB : 0;
+    const QList<quint64> sizesMiB{100, rootMiB, homeMiB, varLibMiB, swapMiB};
     for (int i = 0; i < mounts.size(); ++i) {
         m_storageLayout.append(QVariantMap{{QStringLiteral("partitionNumber"), i + 1},
             {QStringLiteral("sizeBytes"), sizesMiB.at(i) * mib},
@@ -1118,6 +1341,11 @@ void InstallationPlanController::runStoragePreflight()
                 guard->m_storageLayout = result.layout;
                 guard->m_targetDiskBytes = result.diskBytes;
                 guard->m_logicalBlockSize = result.logicalBlockSize;
+                if (guard->m_swapChoice == QStringLiteral("Suspend") && !guard->hibernationAvailable()) {
+                    guard->setSwapChoice(QStringLiteral("Small"));
+                    guard->runStoragePreflight();
+                    return;
+                }
                 guard->updateValidation();
                 Q_EMIT guard->planChanged();
             }, Qt::QueuedConnection);
@@ -1235,6 +1463,21 @@ void InstallationPlanController::updateValidation()
         && m_partitioningMode != QStringLiteral("share")
         && m_partitioningMode != QStringLiteral("manual"))
         errors.append(tr("Select a valid partitioning method."));
+
+    if (m_debugMode && m_partitioningMode == QStringLiteral("manual")) {
+        const auto hasManualRole = [this](const QString& role) {
+            return std::any_of(m_manualPartitionLayout.cbegin(), m_manualPartitionLayout.cend(),
+                [&role](const QVariant& value) {
+                    const QVariantMap partition = value.toMap();
+                    return partition.value(QStringLiteral("action")).toString() != QStringLiteral("delete")
+                        && partition.value(QStringLiteral("mountPoint")).toString() == role;
+                });
+        };
+        if (!hasManualRole(QStringLiteral("/boot/efi")))
+            errors.append(tr("Assign an EFI System Partition to /boot/efi."));
+        if (!hasManualRole(QStringLiteral("/")))
+            errors.append(tr("Assign a partition to /."));
+    }
 
     static const QStringList swapChoices = {
         QStringLiteral("None"), QStringLiteral("Small"),

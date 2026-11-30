@@ -250,6 +250,111 @@ ColumnLayout {
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
                 flat: true
+                visible: installationPlan.partitioningMode === "share"
+                label1.text: qsTr("Installation location")
+                label2.text: qsTr("Choose unallocated space or a partition to shrink.")
+                label2.wrapMode: Text.WordWrap
+
+                ComboBox {
+                    id: shareAreaCombo
+                    Layout.fillWidth: true
+                    textRole: "text"
+                    model: partitioningStep.shareAreaOptions()
+                    displayText: currentIndex >= 0 ? model[currentIndex].text : ""
+                    contentItem: Text {
+                        leftPadding: Maui.Style.contentMargins
+                        rightPadding: shareAreaCombo.indicator.width + Maui.Style.contentMargins
+                        text: shareAreaCombo.displayText
+                        font: shareAreaCombo.font
+                        color: shareAreaCombo.palette.buttonText
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
+                    currentIndex: model.findIndex(choice =>
+                        choice.startSector === (installationPlan.sharedSpaceStartSector
+                            || installationPlan.targetDiskInfo.freeStartSector)
+                        && choice.resizeDevice === installationPlan.sharedResizeDevice)
+                    onActivated: {
+                        const choice = model[currentIndex]
+                        installationPlan.sharedSpaceStartSector = choice.startSector
+                        installationPlan.sharedResizeDevice = choice.resizeDevice
+                        installationPlan.sharedSpaceMiB = choice.maximumMiB >= installationPlan.minimumSharedSpaceMiB
+                            ? Math.max(choice.freeMiB, installationPlan.minimumSharedSpaceMiB) : choice.freeMiB
+                    }
+                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
+                    popupScrollBar: true
+                    delegate: MenuItem {
+                        width: ListView.view.width
+                        text: shareAreaCombo.model[index].text
+                        highlighted: shareAreaCombo.highlightedIndex === index
+                    }
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
+                visible: installationPlan.partitioningMode === "share"
+                label1.text: qsTr("Space allocated to Nitrux")
+                label2.text: qsTr("%1 MiB selected.").arg(spaceSizeSlider.value)
+                label2.wrapMode: Text.WordWrap
+
+                Slider {
+                    id: spaceSizeSlider
+                    Layout.fillWidth: true
+                    readonly property int maximumSpaceMiB: shareAreaCombo.currentIndex >= 0
+                            && shareAreaCombo.currentIndex < shareAreaCombo.model.length
+                        ? shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB : 100
+                    from: maximumSpaceMiB >= installationPlan.minimumSharedSpaceMiB
+                        ? installationPlan.minimumSharedSpaceMiB : maximumSpaceMiB
+                    to: maximumSpaceMiB
+                    stepSize: Math.max(1, Math.floor((to - from) / 100))
+                    value: maximumSpaceMiB >= installationPlan.minimumSharedSpaceMiB
+                        ? Math.min(maximumSpaceMiB, Math.max(installationPlan.minimumSharedSpaceMiB,
+                            installationPlan.sharedSpaceMiB > 0 ? installationPlan.sharedSpaceMiB
+                                : shareAreaCombo.currentIndex >= 0
+                                    ? shareAreaCombo.model[shareAreaCombo.currentIndex].freeMiB : maximumSpaceMiB))
+                        : maximumSpaceMiB
+                    enabled: maximumSpaceMiB >= installationPlan.minimumSharedSpaceMiB
+                    onMoved: installationPlan.sharedSpaceMiB = Math.max(
+                        installationPlan.minimumSharedSpaceMiB, Math.round(value))
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                visible: installationPlan.partitioningMode === "share"
+                    && (shareAreaCombo.currentIndex < 0
+                        || shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB
+                            < installationPlan.minimumSharedSpaceMiB
+                        || (installationPlan.sharedSpaceMiB > 0
+                            && installationPlan.sharedSpaceMiB < installationPlan.minimumSharedSpaceMiB)
+                        || (shareAreaCombo.currentIndex >= 0
+                            && spaceSizeSlider.value >= spaceSizeSlider.maximumSpaceMiB))
+                flat: false
+                iconSource: "emblem-warning"
+                label1.text: shareAreaCombo.currentIndex < 0
+                    || shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB
+                        < installationPlan.minimumSharedSpaceMiB
+                    || (installationPlan.sharedSpaceMiB > 0
+                        && installationPlan.sharedSpaceMiB < installationPlan.minimumSharedSpaceMiB)
+                    ? qsTr("Not enough space") : qsTr("Maximum space selected")
+                label2.text: shareAreaCombo.currentIndex < 0
+                    ? qsTr("No unallocated space or supported partition can provide the required installation area.")
+                    : (shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB
+                        < installationPlan.minimumSharedSpaceMiB
+                        ? qsTr("Choose a larger free area or a partition with more space to reclaim.")
+                        : (installationPlan.sharedSpaceMiB > 0
+                            && installationPlan.sharedSpaceMiB < installationPlan.minimumSharedSpaceMiB
+                            ? qsTr("Allocate at least %1 MiB for the Nitrux partition layout.")
+                                .arg(installationPlan.minimumSharedSpaceMiB)
+                            : qsTr("This location has no more space available for Nitrux.")))
+                label2.wrapMode: Text.WordWrap
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                flat: true
                 visible: installationPlan.partitioningMode !== "manual"
                 label1.text: qsTr("Suspend mode")
                 label2.text: qsTr("Choose swap space for suspension or hibernation.")
@@ -258,10 +363,12 @@ ColumnLayout {
                 ComboBox {
                     id: suspendModeCombo
                     Layout.fillWidth: true
-                    model: [
-                        { text: qsTr("Suspension"), value: "Small" },
-                        { text: qsTr("Hibernation"), value: "Suspend" }
-                    ]
+                    model: installationPlan.hibernationAvailable
+                        ? [
+                            { text: qsTr("Suspension"), value: "Small" },
+                            { text: qsTr("Hibernation"), value: "Suspend" }
+                        ]
+                        : [{ text: qsTr("Suspension"), value: "Small" }]
                     textRole: "text"
                     valueRole: "value"
                     currentIndex: installationPlan.swapChoice === "Suspend" ? 1 : 0
@@ -286,84 +393,6 @@ ColumnLayout {
         labels: installationPlan.partitionLabels
         stagedLayout: installationPlan.manualPartitionLayout
         onPartitionLayoutAccepted: installationPlan.setManualPartitionLayout(layout)
-    }
-
-    Rectangle {
-        Layout.fillWidth: true
-        enabled: installationPlan.targetDisk.length > 0
-        visible: installationPlan.partitioningMode === "share"
-        color: cardPalette.fill
-        radius: Maui.Style.radiusV
-        border.color: cardPalette.outline
-        implicitHeight: shareCardLayout.implicitHeight + Maui.Style.contentMargins * 2
-
-        ColumnLayout {
-            id: shareCardLayout
-            anchors.fill: parent
-            anchors.margins: Maui.Style.contentMargins
-            spacing: Maui.Style.space.small
-
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: qsTr("Space source")
-                label2.text: qsTr("Choose where to reclaim installation space.")
-                label2.wrapMode: Text.WordWrap
-
-                ComboBox {
-                    id: shareAreaCombo
-                    Layout.fillWidth: true
-                    textRole: "text"
-                    model: partitioningStep.shareAreaOptions()
-                    displayText: currentIndex >= 0 ? model[currentIndex].text : ""
-                    contentItem: Text {
-                        leftPadding: Maui.Style.contentMargins
-                        rightPadding: shareAreaCombo.indicator.width + Maui.Style.contentMargins
-                        text: shareAreaCombo.displayText
-                        font: shareAreaCombo.font
-                        color: shareAreaCombo.palette.buttonText
-                        verticalAlignment: Text.AlignVCenter
-                        elide: Text.ElideRight
-                    }
-                    currentIndex: Math.max(0, model.findIndex(choice =>
-                        choice.startSector === (installationPlan.sharedSpaceStartSector
-                            || installationPlan.targetDiskInfo.freeStartSector)
-                        && choice.resizeDevice === installationPlan.sharedResizeDevice))
-                    onActivated: {
-                        const choice = model[currentIndex]
-                        installationPlan.sharedSpaceStartSector = choice.startSector
-                        installationPlan.sharedResizeDevice = choice.resizeDevice
-                        installationPlan.sharedSpaceMiB = choice.freeMiB
-                    }
-                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
-                    popupScrollBar: true
-                    delegate: MenuItem {
-                        width: ListView.view.width
-                        text: shareAreaCombo.model[index].text
-                        highlighted: shareAreaCombo.highlightedIndex === index
-                    }
-                }
-            }
-
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                flat: true
-                label1.text: qsTr("Space for Nitrux (MiB)")
-                label2.text: qsTr("%1 MiB selected.").arg(spaceSizeSlider.value)
-                label2.wrapMode: Text.WordWrap
-
-                Slider {
-                    id: spaceSizeSlider
-                    Layout.fillWidth: true
-                    from: 100
-                    to: shareAreaCombo.currentIndex >= 0 ? shareAreaCombo.model[shareAreaCombo.currentIndex].maximumMiB : 100
-                    stepSize: Math.max(1, Math.floor(to / 100))
-                    value: installationPlan.sharedSpaceMiB > 0 ? installationPlan.sharedSpaceMiB
-                        : (shareAreaCombo.currentIndex >= 0 ? shareAreaCombo.model[shareAreaCombo.currentIndex].freeMiB : 100)
-                    onMoved: installationPlan.sharedSpaceMiB = Math.round(value)
-                }
-            }
-        }
     }
 
     Rectangle {

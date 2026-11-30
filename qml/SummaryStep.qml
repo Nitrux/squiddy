@@ -201,33 +201,6 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
-                visible: installationPlan.partitioningMode === "manual"
-                Layout.columnSpan: reviewGrid.columns
-                label1.text: qsTr("Manual partition changes")
-                label2.text: installationPlan.manualPartitionLayout.map(partition => {
-                    const action = partition.action === "delete" ? qsTr("Remove")
-                        : partition.action === "create" ? qsTr("Create")
-                        : partition.action === "resize" ? qsTr("Resize") : qsTr("Keep")
-                    const size = partition.action === "delete" ? ""
-                        : partition.action === "resize"
-                            ? qsTr(" · %1 → %2 GiB")
-                                .arg((partition.originalSectorCount * installationPlan.logicalBlockSize / 1073741824).toFixed(2))
-                                .arg((partition.sizeBytes / 1073741824).toFixed(2))
-                            : qsTr(" · %1 GiB").arg((partition.sizeBytes / 1073741824).toFixed(2))
-                    const role = partition.mountPoint ? qsTr(" · %1").arg(partition.mountPoint) : ""
-                    const label = partition.filesystemLabel
-                        ? qsTr(" · Label: %1").arg(partition.filesystemLabel) : ""
-                    const format = partition.format && partition.action !== "create" ? qsTr(" · Format") : ""
-                    const encrypted = partition.encrypted ? qsTr(" · Encrypted") : ""
-                    return qsTr("%1: %2%3%4%5%6%7")
-                        .arg(partition.device).arg(action).arg(size).arg(role).arg(label).arg(format).arg(encrypted)
-                }).join("; ") || qsTr("No staged partition changes.")
-                label2.wrapMode: Text.Wrap
-            }
-            Maui.SectionItem {
-                Layout.fillWidth: true
-                Layout.preferredWidth: Maui.Style.units.gridUnit * 16
-                flat: true
                 visible: installationPlan.partitioningMode === "share"
                     && installationPlan.storageLayout.some(partition =>
                         partition.action === "resize" && partition.reclaimBytes > 0)
@@ -266,12 +239,14 @@ ColumnLayout {
                     flat: true
                     leftPadding: 0
                     rightPadding: 0
-                    label1.text: qsTr("Planned Partitions")
+                    label1.text: qsTr("Partition layout")
                     label2.text: !partitionMap.totalBytes
-                        ? qsTr("The filesystem layout is not available.")
+                        ? (installationPlan.partitioningMode === "manual"
+                            ? qsTr("Assign /boot/efi and / in the partition editor.")
+                            : qsTr("The filesystem layout is not available."))
                         : installationPlan.partitioningMode === "manual"
                             ? qsTr("Your configured partitions.")
-                            : qsTr("After reserving space for EFI and swap, Nitrux allocates 23% to root, 67% to home, and 10% to system data.")
+                            : qsTr("Partition sizes follow Nitrux’s recommended layout.")
                     label2.wrapMode: Text.Wrap
                 }
 

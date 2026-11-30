@@ -15,8 +15,12 @@ Maui.PopupPage {
     property var stagedLayout: []
     property int selectedIndex: -1
     property bool newPartitionTableConfirmed: false
+    property bool creatingPartition: false
 
     title: qsTr("Manual Partitioning")
+    page.headerMargins: Maui.Style.defaultPadding
+    page.footerMargins: Maui.Style.defaultPadding
+    page.floatingHeader: false
     headBar.topPadding: Maui.Style.space.medium
     headBar.bottomPadding: Maui.Style.space.medium
     maxWidth: parent ? Math.min(parent.width - Maui.Style.contentMargins * 2,
@@ -296,6 +300,7 @@ Maui.PopupPage {
                     Math.floor(Number(dialog.diskInfo.sizeBytes) / Number(dialog.diskInfo.sectorSize)))
 
                 Rectangle {
+                    id: partitionMapBackground
                     anchors.fill: parent
                     radius: Maui.Style.radiusV
                     color: Qt.rgba(Maui.Theme.textColor.r, Maui.Theme.textColor.g,
@@ -312,9 +317,12 @@ Maui.PopupPage {
                         readonly property real segmentHue: (index * 0.19 + 0.54) % 1
                         readonly property color segmentColor: Qt.hsla(segmentHue, 0.52, 0.48, 1)
                         readonly property color segmentBorderColor: Qt.hsla(segmentHue, 0.52, 0.40, 1)
-                        x: Math.max(0, Number(modelData.startSector) / partitionMap.totalSectors * partitionMap.width)
-                        width: Math.max(0, Number(modelData.sectorCount) / partitionMap.totalSectors * partitionMap.width)
-                        height: partitionMap.height
+                        readonly property real barBorder: partitionMapBackground.border.width
+                        readonly property real barWidth: Math.max(0, partitionMap.width - barBorder * 2)
+                        x: barBorder + Number(modelData.startSector) / partitionMap.totalSectors * barWidth
+                        y: barBorder
+                        width: Math.max(0, Number(modelData.sectorCount) / partitionMap.totalSectors * barWidth)
+                        height: Math.max(0, partitionMap.height - barBorder * 2)
                         color: segmentColor
                         border.color: segmentBorderColor
                         border.width: 1
@@ -343,7 +351,7 @@ Maui.PopupPage {
                                 color: Qt.hsla((index * 0.19 + 0.54) % 1, 0.52, 0.48, 1)
                             }
                             Label {
-                                text: qsTr("%1 · %2")
+                                text: qsTr("%1 • %2")
                                     .arg(dialog.partitionDisplayName(modelData.device))
                                     .arg(dialog.sizeDisplay(modelData.sizeBytes))
                                 color: Maui.Theme.textColor
@@ -576,7 +584,7 @@ Maui.PopupPage {
             Layout.leftMargin: Maui.Style.contentMargins
             Layout.rightMargin: Maui.Style.contentMargins
             Layout.topMargin: Maui.Style.space.medium
-            Layout.bottomMargin: Maui.Style.space.medium
+            Layout.bottomMargin: Maui.Style.units.gridUnit
             Button {
                 text: qsTr("New Partition Table")
                 enabled: !dialog.diskInfo.gpt || dialog.draft.some(partition => partition.action !== "delete")
@@ -592,7 +600,10 @@ Maui.PopupPage {
                     text: qsTr("Create")
                     icon.name: "list-add"
                     enabled: dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed
-                    onTriggered: addDialog.open()
+                    onTriggered: {
+                        addDialog.refreshExtentOptions()
+                        addDialog.open()
+                    }
                 }
                 Action {
                     text: qsTr("Edit")
@@ -600,7 +611,10 @@ Maui.PopupPage {
                     enabled: dialog.selectedIndex >= 0
                         && dialog.draft[dialog.selectedIndex].action !== "delete"
                         && (dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed)
-                    onTriggered: editPartitionDialog.open()
+                    onTriggered: {
+                        dialog.creatingPartition = false
+                        editPartitionDialog.open()
+                    }
                 }
                 Action {
                     text: qsTr("Delete")
@@ -630,23 +644,40 @@ Maui.PopupPage {
         return qsTr("Other")
     }
 
-    Dialog {
+    Maui.InfoDialog {
         id: editPartitionDialog
-        title: dialog.selectedIndex >= 0 && dialog.selectedIndex < dialog.draft.length
-            && dialog.draft[dialog.selectedIndex].action === "create"
-            ? qsTr("Create Partition") : qsTr("Edit Existing Partition")
+        title: dialog.creatingPartition ? qsTr("Create Partition") : qsTr("Edit Partition")
         modal: true
+        leftPadding: 0
+        rightPadding: 0
+        Binding {
+            target: editPartitionDialog.contentItem
+            property: "rightPadding"
+            value: editPartitionDialog.padding + editPartitionDialog.contentItem.effectiveScrollBarWidth
+        }
         standardButtons: Dialog.Cancel | Dialog.Apply
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         property string contentValue: "keep"
         property string mountPointValue: ""
         property string sizeText: ""
         property string labelText: ""
         property bool encryptedValue: false
+        readonly property bool validEncryptionPassphrase: installationPlan.encryptionPassphrase.length >= 12
+            && installationPlan.encryptionPassphrase.length <= 128
+            && !/[\x00-\x1F\x7F]/.test(installationPlan.encryptionPassphrase)
+            && installationPlan.encryptionPassphrase === installationPlan.encryptionPassphraseConfirmation
+        readonly property bool canApply: Number(sizeText) > 0
+            && (contentValue !== "format"
+                || (mountPointValue.length > 0 && labelText.trim().length > 0))
+            && (!encryptedValue || validEncryptionPassphrase)
 
         onOpened: {
             if (dialog.selectedIndex < 0 || dialog.selectedIndex >= dialog.draft.length)
                 return
             const row = dialog.draft[dialog.selectedIndex]
+            standardButton(Dialog.Apply).text = dialog.creatingPartition ? qsTr("Create") : qsTr("Apply")
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => editPartitionDialog.canApply)
             contentValue = row.format || row.action === "create" ? "format" : "keep"
             mountPointValue = row.mountPoint || ""
             sizeText = String(Math.floor(Number(row.sectorCount) * Number(dialog.diskInfo.sectorSize) / 1048576))
@@ -654,7 +685,7 @@ Maui.PopupPage {
             encryptedValue = !!row.encrypted
         }
         onApplied: {
-            if (dialog.selectedIndex < 0 || dialog.selectedIndex >= dialog.draft.length)
+            if (!canApply || dialog.selectedIndex < 0 || dialog.selectedIndex >= dialog.draft.length)
                 return
             const row = dialog.draft[dialog.selectedIndex]
             const sizeMiB = Number(sizeText)
@@ -678,129 +709,209 @@ Maui.PopupPage {
                 format: formatPartition && !!role,
                 plannedTypeGuid: role ? dialog.typeForRole(role, encrypted) : row.typeGuid
             })
+            dialog.creatingPartition = false
         }
 
-        contentItem: ColumnLayout {
-            spacing: Maui.Style.space.small
+        message: dialog.selectedIndex >= 0 && dialog.selectedIndex < dialog.draft.length
+            ? qsTr("%1 • %2").arg(dialog.partitionDisplayName(dialog.draft[dialog.selectedIndex].device))
+                .arg(dialog.sizeDisplay(dialog.draft[dialog.selectedIndex].sizeBytes)) : ""
 
-            Maui.SectionHeader {
-                Layout.fillWidth: true
-                text1: dialog.selectedIndex >= 0 && dialog.selectedIndex < dialog.draft.length
-                    ? dialog.partitionDisplayName(dialog.draft[dialog.selectedIndex].device) : qsTr("Partition")
-                text2: dialog.selectedIndex >= 0 && dialog.selectedIndex < dialog.draft.length
-                    ? dialog.sizeDisplay(dialog.draft[dialog.selectedIndex].sizeBytes) : ""
-            }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: qsTr("Size (MiB)")
+            label2.text: qsTr("Space to allocate to this partition.")
+            label2.wrapMode: Text.Wrap
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                label1.text: qsTr("Size")
-                Maui.TextField {
-                    Layout.fillWidth: true
-                    text: editPartitionDialog.sizeText
-                    inputMethodHints: Qt.ImhDigitsOnly
-                    validator: RegularExpressionValidator { regularExpression: /^[0-9]{1,12}$/ }
-                    onTextChanged: editPartitionDialog.sizeText = text
-                    placeholderText: qsTr("MiB")
-                }
-            }
+        Maui.TextField {
+            Layout.fillWidth: true
+            text: editPartitionDialog.sizeText
+            inputMethodHints: Qt.ImhDigitsOnly
+            validator: RegularExpressionValidator { regularExpression: /^[0-9]{1,12}$/ }
+            onTextChanged: editPartitionDialog.sizeText = text
+            placeholderText: qsTr("MiB")
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                label1.text: qsTr("Content")
-                template.content: RowLayout {
-                    ButtonGroup { id: contentButtonGroup }
-                    RadioButton {
-                        text: qsTr("Keep")
-                        checked: editPartitionDialog.contentValue === "keep"
-                        ButtonGroup.group: contentButtonGroup
-                        onToggled: if (checked) editPartitionDialog.contentValue = "keep"
-                    }
-                    RadioButton {
-                        text: qsTr("Format")
-                        checked: editPartitionDialog.contentValue === "format"
-                        ButtonGroup.group: contentButtonGroup
-                        enabled: dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed
-                        onToggled: if (checked) editPartitionDialog.contentValue = "format"
-                    }
-                }
-            }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: qsTr("Content")
+            label2.text: qsTr("Keep existing data or erase it by formatting.")
+            label2.wrapMode: Text.Wrap
+        }
 
-            Maui.SectionHeader {
-                Layout.fillWidth: true
-                visible: editPartitionDialog.contentValue === "format"
-                text2: qsTr("Formatting erases all data on this partition.")
-                label2.wrapMode: Text.WordWrap
+        RowLayout {
+            Layout.fillWidth: true
+            ButtonGroup { id: contentButtonGroup }
+            RadioButton {
+                text: qsTr("Keep")
+                checked: editPartitionDialog.contentValue === "keep"
+                ButtonGroup.group: contentButtonGroup
+                onToggled: if (checked) editPartitionDialog.contentValue = "keep"
             }
+            RadioButton {
+                text: qsTr("Format")
+                checked: editPartitionDialog.contentValue === "format"
+                ButtonGroup.group: contentButtonGroup
+                enabled: dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed
+                onToggled: if (checked) editPartitionDialog.contentValue = "format"
+            }
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                visible: editPartitionDialog.contentValue === "format"
-                label1.text: qsTr("File System")
-                ComboBox {
-                    Layout.fillWidth: true
-                    textRole: "text"
-                    valueRole: "value"
-                    model: [{
-                        text: editPartitionDialog.mountPointValue.length > 0
-                            ? dialog.partitionFilesystem({mountPoint: editPartitionDialog.mountPointValue})
-                            : qsTr("Choose a mount point first"),
-                        value: editPartitionDialog.mountPointValue
-                    }]
-                    currentIndex: 0
-                    enabled: false
-                }
-            }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format"
+            label1.text: qsTr("File System")
+            label2.text: qsTr("Nitrux uses FAT32 for EFI, XFS for root, F2FS for data, and Linuxswap for swap.")
+            label2.wrapMode: Text.Wrap
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                visible: editPartitionDialog.contentValue === "format"
-                label1.text: qsTr("Mount Point")
-                ComboBox {
-                    Layout.fillWidth: true
-                    textRole: "text"
-                    valueRole: "value"
-                    model: [
-                        {text: qsTr("Not used"), value: ""},
-                        {text: qsTr("EFI System Partition"), value: "/boot/efi"},
-                        {text: qsTr("Root"), value: "/"},
-                        {text: qsTr("Home"), value: "/home"},
-                        {text: qsTr("System data"), value: "/var/lib"},
-                        {text: qsTr("Linux swap"), value: "swap"}
-                    ]
-                    currentIndex: Math.max(0, model.findIndex(item => item.value === editPartitionDialog.mountPointValue))
-                    onActivated: editPartitionDialog.mountPointValue = currentValue
-                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 7)
-                    popupScrollBar: true
-                }
+        ComboBox {
+            visible: editPartitionDialog.contentValue === "format"
+            Layout.fillWidth: true
+            model: ["FAT32", "XFS", "F2FS", "Linuxswap"]
+            currentIndex: ["vfat", "xfs", "f2fs", "swap"].indexOf(dialog.filesystemForRole(editPartitionDialog.mountPointValue))
+            displayText: currentIndex < 0 ? qsTr("Choose a file system") : currentText
+            onActivated: {
+                if (currentIndex === 2 && editPartitionDialog.mountPointValue === "/var/lib") return
+                editPartitionDialog.mountPointValue = ["/boot/efi", "/", "/home", "swap"][currentIndex]
             }
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                visible: editPartitionDialog.contentValue === "format"
-                label1.text: qsTr("FS Label")
-                Maui.TextField {
-                    Layout.fillWidth: true
-                    text: editPartitionDialog.labelText
-                    maximumLength: editPartitionDialog.mountPointValue === "/boot/efi" ? 11 : 36
-                    validator: RegularExpressionValidator {
-                        regularExpression: editPartitionDialog.mountPointValue === "/boot/efi"
-                            ? /^[A-Za-z0-9_]{1,11}$/ : /^[A-Za-z0-9 _.-]{0,36}$/
-                    }
-                    onTextChanged: editPartitionDialog.labelText = text
-                }
-            }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format"
+            label1.text: qsTr("Mount Point")
+            label2.text: qsTr("Choosing a mount point also selects its file system.")
+            label2.wrapMode: Text.Wrap
+        }
 
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                visible: editPartitionDialog.contentValue === "format"
-                    && editPartitionDialog.mountPointValue.length > 0
-                    && editPartitionDialog.mountPointValue !== "/boot/efi"
-                label1.text: qsTr("Encrypt")
-                template.content: Switch {
-                    checked: editPartitionDialog.encryptedValue
-                    onToggled: editPartitionDialog.encryptedValue = checked
-                }
+        ComboBox {
+            visible: editPartitionDialog.contentValue === "format"
+            Layout.fillWidth: true
+            model: [
+                qsTr("Not used"),
+                qsTr("EFI System Partition (/boot/efi)"),
+                qsTr("Root (/)"),
+                qsTr("Home (/home)"),
+                qsTr("System data (/var/lib)"),
+                qsTr("Linux swap")
+            ]
+            currentIndex: Math.max(0, ["", "/boot/efi", "/", "/home", "/var/lib", "swap"]
+                .indexOf(editPartitionDialog.mountPointValue))
+            onActivated: editPartitionDialog.mountPointValue =
+                ["", "/boot/efi", "/", "/home", "/var/lib", "swap"][currentIndex]
+            popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 7)
+            popupScrollBar: true
+        }
+
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format"
+            label1.text: qsTr("Partition label")
+            label2.text: qsTr("Enter a label for this partition.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Maui.TextField {
+            visible: editPartitionDialog.contentValue === "format"
+            Layout.fillWidth: true
+            text: editPartitionDialog.labelText
+            maximumLength: editPartitionDialog.mountPointValue === "/boot/efi" ? 11 : 36
+            validator: RegularExpressionValidator {
+                regularExpression: editPartitionDialog.mountPointValue === "/boot/efi"
+                    ? /^[A-Za-z0-9_]{1,11}$/ : /^[A-Za-z0-9 _.-]{0,36}$/
             }
+            onTextChanged: editPartitionDialog.labelText = text
+        }
+
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format"
+                && editPartitionDialog.labelText.trim().length === 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: qsTr("Partition label required")
+            label2.text: qsTr("Enter a label before applying this partition.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format"
+                && editPartitionDialog.mountPointValue.length > 0
+                && editPartitionDialog.mountPointValue !== "/boot/efi"
+            label1.text: qsTr("Encrypt")
+            label2.text: qsTr("Protect this partition with LUKS2.")
+            label2.wrapMode: Text.Wrap
+            template.content: Switch {
+                checked: editPartitionDialog.encryptedValue
+                onToggled: editPartitionDialog.encryptedValue = checked
+            }
+        }
+
+        Maui.TextField {
+            visible: editPartitionDialog.contentValue === "format" && editPartitionDialog.encryptedValue
+            Layout.fillWidth: true
+            Maui.Controls.title: qsTr("Shared encryption passphrase")
+            Maui.Controls.subtitle: qsTr("Used by encrypted partitions.")
+            text: installationPlan.encryptionPassphrase
+            placeholderText: qsTr("Passphrase")
+            echoMode: TextInput.Password
+            inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData
+            onTextChanged: installationPlan.setEncryptionPassphrase(text)
+        }
+
+        Maui.TextField {
+            visible: editPartitionDialog.contentValue === "format" && editPartitionDialog.encryptedValue
+            Layout.fillWidth: true
+            Maui.Controls.title: qsTr("Confirm encryption passphrase")
+            Maui.Controls.subtitle: qsTr("Enter the same passphrase again.")
+            text: installationPlan.encryptionPassphraseConfirmation
+            placeholderText: qsTr("Confirm passphrase")
+            echoMode: TextInput.Password
+            inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData
+            onTextChanged: installationPlan.setEncryptionPassphraseConfirmation(text)
+        }
+
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: editPartitionDialog.contentValue === "format" && editPartitionDialog.encryptedValue
+                && !editPartitionDialog.validEncryptionPassphrase
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: !installationPlan.encryptionPassphrase.length
+                && !installationPlan.encryptionPassphraseConfirmation.length
+                ? qsTr("Encryption passphrase required") : qsTr("Passphrases do not match")
+            label2.text: installationPlan.encryptionPassphrase !== installationPlan.encryptionPassphraseConfirmation
+                && (installationPlan.encryptionPassphrase.length
+                    || installationPlan.encryptionPassphraseConfirmation.length)
+                ? qsTr("Enter the same passphrase in both fields.")
+                : installationPlan.encryptionPassphrase.length < 12
+                    ? qsTr("Use a passphrase with at least 12 characters.")
+                : installationPlan.encryptionPassphrase.length > 128
+                    ? qsTr("Use a passphrase with no more than 128 characters.")
+                    : /[\x00-\x1F\x7F]/.test(installationPlan.encryptionPassphrase)
+                        ? qsTr("The passphrase cannot contain control characters.")
+                        : qsTr("The passphrases do not match.")
+            label2.wrapMode: Text.Wrap
         }
     }
 
@@ -827,50 +938,83 @@ Maui.PopupPage {
         }
     }
 
-    Dialog {
+    Maui.InfoDialog {
         id: addDialog
         title: qsTr("Create Partition")
         modal: true
-        standardButtons: Dialog.Cancel | Dialog.Ok
+        leftPadding: 0
+        rightPadding: 0
+        Binding {
+            target: addDialog.contentItem
+            property: "rightPadding"
+            value: addDialog.padding + addDialog.contentItem.effectiveScrollBarWidth
+        }
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
         property int extentIndex: 0
         property string sizeText: ""
-        contentItem: ColumnLayout {
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                label1.text: qsTr("Free space")
-                ComboBox {
-                    Layout.fillWidth: true
-                    textRole: "text"
-                    model: dialog.availableExtents().map(extent => ({
-                        text: qsTr("%1 GiB available at %2 GiB")
-                            .arg((extent.sizeBytes / 1073741824).toFixed(2))
-                            .arg((extent.startSector * dialog.diskInfo.sectorSize / 1073741824).toFixed(2)),
-                        startSector: extent.startSector,
-                        sectorCount: extent.sectorCount
-                    }))
-                    currentIndex: addDialog.extentIndex
-                    onActivated: addDialog.extentIndex = currentIndex
-                    popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 6)
-                    popupScrollBar: true
-                }
-            }
-            Maui.FlexSectionItem {
-                Layout.fillWidth: true
-                label1.text: qsTr("Size (MiB)")
-                Maui.TextField {
-                    Layout.fillWidth: true
-                    inputMethodHints: Qt.ImhDigitsOnly
-                    validator: RegularExpressionValidator { regularExpression: /^[0-9]{1,12}$/ }
-                    text: addDialog.sizeText
-                    onTextChanged: addDialog.sizeText = text
-                }
-            }
+        property var extentOptions: []
+        readonly property var selectedExtent: extentIndex >= 0 && extentIndex < extentOptions.length
+            ? extentOptions[extentIndex] : null
+        readonly property real requestedSectorCount: Math.floor(
+            Number(sizeText) * 1048576 / Number(dialog.diskInfo.sectorSize))
+        readonly property bool validPartitionSize: selectedExtent !== null
+            && requestedSectorCount > 0 && requestedSectorCount <= selectedExtent.sectorCount
+
+        function refreshExtentOptions() {
+            extentOptions = dialog.availableExtents().map(extent => ({
+                text: qsTr("%1 GiB available at %2 GiB")
+                    .arg((extent.sizeBytes / 1073741824).toFixed(2))
+                    .arg((extent.startSector * dialog.diskInfo.sectorSize / 1073741824).toFixed(2)),
+                startSector: extent.startSector,
+                sectorCount: extent.sectorCount
+            }))
+            extentIndex = 0
         }
-        onAccepted: {
-            const extent = dialog.availableExtents()[extentIndex]
-            const sectors = Math.floor((Number(sizeText) * 1048576) / Number(dialog.diskInfo.sectorSize))
-            if (extent && sectors > 0 && sectors <= extent.sectorCount) {
-                dialog.addPartition(extent.startSector, sectors)
+        onOpened: {
+            standardButton(Dialog.Apply).text = qsTr("Continue")
+            standardButton(Dialog.Apply).enabled = Qt.binding(() => addDialog.validPartitionSize)
+        }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: qsTr("Free space")
+            label2.text: qsTr("Choose where to create the partition.")
+            label2.wrapMode: Text.Wrap
+        }
+        ComboBox {
+            Layout.fillWidth: true
+            textRole: "text"
+            model: addDialog.extentOptions
+            currentIndex: addDialog.extentIndex
+            onActivated: addDialog.extentIndex = currentIndex
+            popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 6)
+            popupScrollBar: true
+        }
+        Maui.SectionItem {
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            Layout.fillWidth: true
+            label1.text: qsTr("Size (MiB)")
+            label2.text: qsTr("Space to allocate from the selected free extent.")
+            label2.wrapMode: Text.Wrap
+        }
+        Maui.TextField {
+            Layout.fillWidth: true
+            inputMethodHints: Qt.ImhDigitsOnly
+            validator: RegularExpressionValidator { regularExpression: /^[0-9]{1,12}$/ }
+            text: addDialog.sizeText
+            onTextChanged: addDialog.sizeText = text
+        }
+        onApplied: {
+            const extent = selectedExtent
+            if (validPartitionSize) {
+                dialog.addPartition(extent.startSector, requestedSectorCount)
+                dialog.creatingPartition = true
                 Qt.callLater(() => editPartitionDialog.open())
             }
         }

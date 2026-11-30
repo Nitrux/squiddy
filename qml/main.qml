@@ -541,14 +541,13 @@ Maui.ApplicationWindow {
                     : (installationPlan.debugMode ? qsTr("Simulate installation")
                         : (privilegedInstaller.busy ? qsTr("Installing…") : qsTr("Install"))))
             enabled: root.installationActive ? !privilegedInstaller.busy : privilegedInstaller.installationSucceeded ? true : root.showingIntro ? !introAnimation.running
-                : ((root.footerStep < root.steps.length - 1
-                    && (root.footerStep !== 1 || !installationPlan.accountPasswordError.length)
-                    && (root.footerStep !== 2 || partitioningPage.readyToContinue))
-                    || (installationPlan.debugMode && installationPlan.planValid)
-                    || (!installationPlan.debugMode && installationPlan.planValid
-                        && installationPlan.storagePreflightComplete
-                        && !installationPlan.storagePreflightBusy && !privilegedInstaller.busy
-                        && !privilegedInstaller.installationFinished))
+                : root.currentStep < root.steps.length - 1
+                    ? ((root.currentStep !== 1 || !installationPlan.accountPasswordError.length)
+                        && (root.currentStep !== 2 || partitioningPage.readyToContinue))
+                    : (installationPlan.debugMode ? installationPlan.planValid
+                        : (installationPlan.planValid && installationPlan.storagePreflightComplete
+                            && !installationPlan.storagePreflightBusy && !privilegedInstaller.busy
+                            && !privilegedInstaller.installationFinished))
             Maui.Controls.status: Maui.Controls.Positive
             onClicked: {
                 if (introToWelcomeAnimation.running || stepStack.busy || privilegedInstaller.busy)
