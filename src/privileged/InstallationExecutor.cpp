@@ -867,8 +867,13 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
 } // namespace
 
 bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressCallback& progress,
-                                   QString* error)
+                                   QString* error, const std::function<bool()>& stopRequested)
 {
+    const auto stopped = [&] {
+        if (!stopRequested || !stopRequested()) return false;
+        *error = QObject::tr("Installation stopped. The target may be incomplete and may not boot.");
+        return true;
+    };
     const auto report = [&progress](int percent, const QString& phase, const QString& detail) {
         if (progress) progress({percent, phase, detail});
     };
@@ -890,6 +895,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         return false;
     }
     const QVariantList originalPartitions = originalDiskInfo.value(QStringLiteral("partitions")).toList();
+    if (stopped()) return false;
     report(2, QObject::tr("Preparing storage"), QObject::tr("Applying the approved storage plan…"));
     if (!createPartitions(plan, error)) return false;
     if (plan.partitioningMode != PartitioningMode::Manual) {
@@ -1039,6 +1045,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
     const QString varDevice = encryptVarLib ? QStringLiteral("/dev/mapper/nx_var_lib") : varPartition;
     const QString swapDevice = encryptSwap ? QStringLiteral("/dev/mapper/nx_swap") : swapPartition;
 
+    if (stopped()) return false;
     report(8, QObject::tr("Formatting filesystems"), QObject::tr("Creating the EFI and encrypted filesystems…"));
     const QString fatFormatter = QStandardPaths::findExecutable(QStringLiteral("mkfs.fat"));
     const QString vfatFormatter = fatFormatter.isEmpty()
@@ -1098,6 +1105,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
     QList<MountRecord> mounts;
     bool success = false;
     do {
+        if (stopped()) break;
         report(15, QObject::tr("Mounting target"), QObject::tr("Mounting the new filesystems…"));
         if (!mountDevice(rootDevice, root, {QStringLiteral("defaults,inode64")}, &mounts, error)) break;
         if (!QDir().mkpath(root + QStringLiteral("/home")) || !QDir().mkpath(root + QStringLiteral("/var/lib"))) {
@@ -1109,6 +1117,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 {QStringLiteral("defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime")}, &mounts, error))
             || !mountDevice(esp, root + QStringLiteral("/boot/efi"), {QStringLiteral("umask=0077")}, &mounts, error)) break;
 
+        if (stopped()) break;
         report(22, QObject::tr("Installing base system"), QObject::tr("Extracting the Nitrux image…"));
         bool extracted = false;
         if (plan.imageFormat == ImageFormat::SquashFS)
@@ -1140,6 +1149,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
             mounts.append({root + QStringLiteral("/sys/firmware/efi/efivars")});
         }
 
+        if (stopped()) break;
         report(42, QObject::tr("Configuring installed system"), QObject::tr("Writing locale, keyboard, storage, and account settings…"));
         if (!applyConfig(plan, root, esp, rootDevice,
                 encryptRoot ? rootPartition : QString(),
@@ -1151,6 +1161,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 QStringLiteral("--utc")}, {}, &hwclockError))
             chrootRun(root, {QStringLiteral("/usr/sbin/hwclock"), QStringLiteral("--systohc"),
                 QStringLiteral("--utc"), QStringLiteral("--directisa")}, {}, &hwclockError);
+        if (stopped()) break;
         report(61, QObject::tr("Configuring Nitrux"), QObject::tr("Selecting the kernel and generating initramfs images…"));
         if (!chrootRun(root, {QStringLiteral("/usr/bin/linker")}, {}, error)
             || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/linker")}, {}, nullptr, error)
@@ -1166,6 +1177,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 QStringLiteral("gpu-vendor-check"), QStringLiteral("default")}, {}, &serviceError);
         }
 
+        if (stopped()) break;
         report(72, QObject::tr("Configuring UEFI boot"), QObject::tr("Installing Nitrux signed boot files…"));
         const QString grubDefaults = root + QStringLiteral("/etc/default/grub");
         QFile grubFile(grubDefaults);
@@ -1260,6 +1272,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 QStringLiteral("--label"), QStringLiteral("Nitrux"), QStringLiteral("--loader"),
                 QStringLiteral("\\EFI\\Nitrux\\shimx64.efi")}, {}, nullptr, error)) break;
 
+        if (stopped()) break;
         report(85, QObject::tr("Finalizing"), QObject::tr("Removing live installer packages…"));
         const QStringList livePackages{
             QStringLiteral("calamares"),
@@ -1289,6 +1302,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         }
         if (!chrootRun(root, {QStringLiteral("/usr/bin/undebianize")}, {}, error)
             || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/undebianize")}, {}, nullptr, error)) break;
+        if (stopped()) break;
         success = true;
     } while (false);
 

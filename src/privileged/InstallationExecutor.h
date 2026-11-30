@@ -20,5 +20,5 @@ public:
     using ProgressCallback = std::function<void(const InstallationProgressUpdate&)>;
 
     static bool execute(const InstallationPlan& plan, const ProgressCallback& progress,
-                        QString* error);
+                        QString* error, const std::function<bool()>& stopRequested = {});
 };

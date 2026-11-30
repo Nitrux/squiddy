@@ -13,6 +13,7 @@ class InstallationPlanController;
 class PrivilegedInstallerClient final : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString previousInterruption READ previousInterruption NOTIFY statusChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY statusChanged)
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusChanged)
     Q_PROPERTY(int progressPercent READ progressPercent NOTIFY statusChanged)
@@ -25,6 +26,7 @@ class PrivilegedInstallerClient final : public QObject
 public:
     explicit PrivilegedInstallerClient(InstallationPlanController* plan, QObject* parent = nullptr);
 
+    QString previousInterruption() const { return m_previousInterruption; }
     bool busy() const;
     QString statusMessage() const;
     int progressPercent() const;
@@ -35,6 +37,7 @@ public:
     bool installationSucceeded() const;
 
     Q_INVOKABLE void beginInstall();
+    Q_INVOKABLE void requestStop();
     Q_INVOKABLE void restartAfterInstallation();
 
 Q_SIGNALS:
@@ -50,6 +53,7 @@ private:
 
     InstallationPlanController* m_plan = nullptr;
     bool m_busy = false;
+    QString m_previousInterruption;
     QString m_statusMessage;
     int m_progressPercent = 0;
     QString m_progressPhase;

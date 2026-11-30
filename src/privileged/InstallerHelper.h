@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <QDBusContext>
 #include <QDBusUnixFileDescriptor>
 #include <QDateTime>
@@ -22,6 +23,8 @@ public:
 public Q_SLOTS:
     QDBusUnixFileDescriptor OpenLiveImage();
     QString AuthorizeInstall();
+    void StopInstallation();
+    QString PreviousInterruption();
     QString SubmitPlan(const QString& token, const QVariantMap& payload);
 
 Q_SIGNALS:
@@ -36,4 +39,6 @@ private:
 
     QHash<QString, AuthorizationGrant> m_authorizationGrants;
     bool m_installationActive = false;
+    QString m_installationCaller;
+    std::atomic_bool m_stopRequested{false};
 };

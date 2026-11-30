@@ -16,8 +16,15 @@ StepCard {
         qsTr("Finalize"),
         qsTr("Finish and report success")
     ]
+    property bool mockStopped: false
+    function requestStop() {
+        if (installationPlan.debugMode) {
+            previewTimer.stop()
+            mockStopped = true
+        } else privilegedInstaller.requestStop()
+    }
     property int completedPhases: 0
-    readonly property bool mockFinished: completedPhases === phases.length
+    readonly property bool mockFinished: mockStopped || completedPhases === phases.length
     readonly property int percent: installationPlan.debugMode
         ? Math.round(100 * completedPhases / phases.length) : privilegedInstaller.progressPercent
 
@@ -27,6 +34,7 @@ StepCard {
 
     function startPreview() {
         resetOutput()
+        mockStopped = false
         completedPhases = 0
         previewTimer.restart()
     }
@@ -55,7 +63,8 @@ StepCard {
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
         text: installationPlan.debugMode
-            ? (root.mockFinished ? qsTr("Simulation complete") : root.phases[root.completedPhases])
+            ? (root.mockStopped ? qsTr("Simulation stopped")
+                : root.mockFinished ? qsTr("Simulation complete") : root.phases[root.completedPhases])
             : (privilegedInstaller.busy && privilegedInstaller.progressPhase.length
                 ? privilegedInstaller.progressPhase : privilegedInstaller.statusMessage)
     }

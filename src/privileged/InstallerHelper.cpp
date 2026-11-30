@@ -11,8 +11,10 @@
 #include <QDBusError>
 #include <QDBusConnectionInterface>
 #include <QDBusReply>
+#include <QDBusServiceWatcher>
 #include <QDir>
 #include <QFile>
+#include <QSaveFile>
 #include <QFileInfo>
 #include <QMetaType>
 #include <QPointer>
@@ -50,6 +52,16 @@ bool appendInstallerLog(const QString& message)
     const QByteArray line = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs).toUtf8()
         + " " + message.toUtf8() + '\n';
     return log.write(line) == line.size();
+}
+
+void saveInstallationState(const QString& state)
+{
+    QDir().mkpath(QStringLiteral("/var/log/squiddy"));
+    QSaveFile file(QStringLiteral("/var/log/squiddy/installation-state"));
+    if (file.open(QIODevice::WriteOnly)) {
+        file.write(state.toUtf8());
+        file.commit();
+    }
 }
 
 bool hasType(const QVariantMap& map, const QString& key, QMetaType::Type type)
@@ -479,6 +491,34 @@ bool checkPolkitAuthorization(const QString& caller)
 InstallerHelper::InstallerHelper(QObject* parent)
     : QObject(parent)
 {
+    auto* watcher = new QDBusServiceWatcher(this);
+    watcher->setConnection(QDBusConnection::systemBus());
+    watcher->setWatchMode(QDBusServiceWatcher::WatchForUnregistration);
+    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this](const QString& service) {
+        if (m_installationActive && service == m_installationCaller) {
+            m_stopRequested.store(true);
+            appendInstallerLog(tr("Installer disconnected; stopping after the current phase finishes."));
+        }
+    });
+}
+
+void InstallerHelper::StopInstallation()
+{
+    if (!calledFromDBus() || message().service() != m_installationCaller || !m_installationActive) {
+        sendErrorReply(QDBusError::AccessDenied, tr("Only the active installer may request a stop."));
+        return;
+    }
+    m_stopRequested.store(true);
+    appendInstallerLog(tr("Stop requested; waiting for the current phase to finish."));
+}
+
+QString InstallerHelper::PreviousInterruption()
+{
+    if (m_installationActive) return {};
+    QFile file(QStringLiteral("/var/log/squiddy/installation-state"));
+    if (!file.open(QIODevice::ReadOnly)) return {};
+    const QString state = QString::fromUtf8(file.readAll());
+    return state.startsWith(QStringLiteral("Complete")) ? QString() : state;
 }
 
 QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage()
@@ -577,13 +617,18 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
         return {};
     }
     m_installationActive = true;
+    m_installationCaller = caller;
+    findChild<QDBusServiceWatcher*>()->setWatchedServices({caller});
+    m_stopRequested.store(false);
     QPointer<InstallerHelper> self(this);
     QThreadPool::globalInstance()->start(QRunnable::create([self, plan = std::move(plan)] {
         if (!self)
             return;
         appendInstallerLog(QObject::tr("Installation started for %1.").arg(plan.targetDevice));
+        saveInstallationState(QObject::tr("Started: %1").arg(plan.targetDevice));
         QString error;
         const bool success = InstallationExecutor::execute(plan, [self](const InstallationProgressUpdate& update) {
+            saveInstallationState(update.phase);
             appendInstallerLog(update.phase + QStringLiteral(": ") + update.detail);
             if (!self)
                 return;
@@ -591,7 +636,8 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
                 if (self)
                     Q_EMIT self->InstallationProgressChanged(update.percent, update.phase, update.detail, false, false);
             }, Qt::QueuedConnection);
-        }, &error);
+        }, &error, [self] { return !self || self->m_stopRequested.load(); });
+        saveInstallationState(success ? QStringLiteral("Complete") : error);
         appendInstallerLog(success
             ? QObject::tr("Installation completed successfully.")
             : QObject::tr("Installation failed: %1").arg(error));

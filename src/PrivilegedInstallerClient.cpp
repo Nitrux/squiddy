@@ -26,6 +26,15 @@ PrivilegedInstallerClient::PrivilegedInstallerClient(InstallationPlanController*
     QDBusConnection::systemBus().connect(serviceName, objectPath, interfaceName,
         QStringLiteral("InstallationProgressChanged"), this,
         SLOT(receiveProgress(int,QString,QString,bool,bool)));
+    if (!m_plan->debugMode()) {
+        QDBusInterface helper(serviceName, objectPath, interfaceName, QDBusConnection::systemBus());
+        auto* watcher = new QDBusPendingCallWatcher(helper.asyncCall(QStringLiteral("PreviousInterruption")), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+            const QDBusPendingReply<QString> reply = *watcher;
+            if (!reply.isError()) { m_previousInterruption = reply.value(); Q_EMIT statusChanged(); }
+            watcher->deleteLater();
+        });
+    }
 }
 
 bool PrivilegedInstallerClient::busy() const
@@ -58,6 +67,19 @@ void PrivilegedInstallerClient::restartAfterInstallation()
         process->deleteLater();
     });
     process->start(QStringLiteral("/usr/bin/pkexec"), {QStringLiteral("/sbin/reboot")});
+}
+
+void PrivilegedInstallerClient::requestStop()
+{
+    if (!m_busy) return;
+    QDBusInterface helper(serviceName, objectPath, interfaceName, QDBusConnection::systemBus());
+    auto* watcher = new QDBusPendingCallWatcher(helper.asyncCall(QStringLiteral("StopInstallation")), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        const QDBusPendingReply<> reply = *watcher;
+        setStatusMessage(reply.isError() ? tr("Could not request a stop: %1").arg(reply.error().message())
+            : tr("Stopping after the current phase finishes…"));
+        watcher->deleteLater();
+    });
 }
 
 void PrivilegedInstallerClient::beginInstall()

@@ -35,6 +35,49 @@ Maui.ApplicationWindow {
     property int currentStep: 0
     property int footerStep: 0
     property bool installationActive: false
+    readonly property bool installationRunning: installationActive
+        && (installationPlan.debugMode ? !installationStep.mockFinished : privilegedInstaller.busy)
+    onClosing: close => {
+        if (installationRunning) {
+            close.accepted = false
+            stopInstallationDialog.open()
+        }
+    }
+
+    Maui.InfoDialog {
+        id: stopInstallationDialog
+        title: qsTr("Stop Installation?")
+        message: qsTr("The current phase will finish before installation stops. Changes already made cannot be undone, and the target system may be incomplete or unable to boot.")
+        modal: true
+        standardButtons: Dialog.Cancel | Dialog.Apply
+        onOpened: {
+            standardButton(Dialog.Cancel).text = qsTr("Continue Installing")
+            standardButton(Dialog.Apply).text = qsTr("Stop Installation")
+            standardButton(Dialog.Apply).Maui.Controls.status = Maui.Controls.Negative
+        }
+        onApplied: {
+            installationStep.requestStop()
+            close()
+        }
+    }
+
+    Maui.InfoDialog {
+        id: interruptionDialog
+        title: qsTr("Previous Installation Interrupted")
+        message: qsTr("The previous installation did not finish. The target may be incomplete or unable to boot. Review the disk before installing again. Last saved state: %1. Log: /var/log/squiddy/installer.log")
+            .arg(privilegedInstaller.previousInterruption)
+        standardButtons: Dialog.Ok
+    }
+    Connections {
+        target: privilegedInstaller
+        property bool interruptionShown: false
+        function onStatusChanged() {
+            if (!interruptionShown && !root.installationActive && privilegedInstaller.previousInterruption.length) {
+                interruptionShown = true
+                interruptionDialog.open()
+            }
+        }
+    }
     property bool showingIntro: true
     onCurrentStepChanged: {
         if (currentStep === 3)
@@ -478,11 +521,14 @@ Maui.ApplicationWindow {
         footBar.farLeftContent: [
             Button {
                 id: quitInstallerButton
-                text: qsTr("Quit Installer")
+                text: root.installationRunning ? qsTr("Stop Installation") : qsTr("Quit Installer")
                 visible: !root.showingIntro && !introToWelcomeAnimation.running
-                    && !privilegedInstaller.busy && !privilegedInstaller.installationSucceeded
+                    && !privilegedInstaller.installationSucceeded
                 Maui.Controls.status: Maui.Controls.Negative
-                onClicked: Qt.quit()
+                onClicked: {
+                    if (root.installationRunning) stopInstallationDialog.open()
+                    else Qt.quit()
+                }
             },
             ToolSeparator {
                 visible: quitInstallerButton.visible && introBackButton.shown
