@@ -25,7 +25,7 @@ It is developed strictly as a single-purpose utility: an installer, not a univer
   - Optimized for OpenRC; no systemd support.
   - Build-time optimizations for x86-64-v3 and support for ARM64 builds.
   - Automatic optimized kernel selection depending on the CPU vendor.
-  - Support for RAID arrays as installation targets.
+  - Support for RAID arrays and LVM volumes as installation targets.
   - Install to existing writable linear or striped LVM logical volumes, with an existing FAT EFI System Partition on a GPT disk. Selected logical volumes are formatted; other volumes, volume groups, and the EFI filesystem are preserved. Thin volumes, snapshots, LVM layout editing, and encrypted physical volumes are not supported.
   - Fully integrated support for Secure Boot with Nitrux.
 
