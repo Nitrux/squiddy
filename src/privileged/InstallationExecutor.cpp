@@ -69,7 +69,7 @@ bool run(const QString& program, const QStringList& arguments, const QByteArray&
         commandLog(QStringLiteral("$ ") + quoted.join(QLatin1Char(' ')));
     }
 
-    // Password input and the generated enrollment hash must never enter the log.
+    // Password input and generated password hashes must never enter the log.
     const bool privateOutput = QFileInfo(program).fileName() == QStringLiteral("openssl")
         && arguments.contains(QStringLiteral("passwd"));
     QProcess process;
@@ -869,8 +869,11 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
     if (!chrootRun(root, {QStringLiteral("/usr/sbin/useradd"), QStringLiteral("--create-home"),
             QStringLiteral("--shell"), plan.userShell, QStringLiteral("--groups"), groups.join(QLatin1Char(',')),
             QStringLiteral("--comment"), plan.fullName, plan.username}, {}, error)) return false;
-    if (!chrootRun(root, {QStringLiteral("/usr/sbin/chpasswd")},
-                   plan.username.toUtf8() + ':' + plan.userPassword.toUtf8() + '\n', error)) return false;
+    QString passwordHash;
+    if (!runPath(QStringLiteral("openssl"), {QStringLiteral("passwd"), QStringLiteral("-6"),
+            QStringLiteral("-stdin")}, plan.userPassword.toUtf8() + '\n', &passwordHash, error)) return false;
+    if (!chrootRun(root, {QStringLiteral("/usr/sbin/chpasswd"), QStringLiteral("--encrypted")},
+                   plan.username.toUtf8() + ':' + passwordHash.toLatin1() + '\n', error)) return false;
 
     const QString greetd = root + QStringLiteral("/etc/greetd/config.toml");
     QFile greetdFile(greetd);
@@ -936,6 +939,8 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
     const QVariantList originalPartitions = originalDiskInfo.value(QStringLiteral("partitions")).toList();
     if (stopped()) return false;
     report(2, QObject::tr("Preparing storage"), QObject::tr("Applying the approved storage plan…"));
+    if (!runPath(QStringLiteral("swapoff"), {QStringLiteral("--all")}, {}, nullptr, error))
+        return false;
     if (!createPartitions(plan, error)) return false;
     if (plan.partitioningMode != PartitioningMode::Manual) {
         if (!runPath(QStringLiteral("blockdev"), {QStringLiteral("--rereadpt"), disk}, {}, nullptr, error)

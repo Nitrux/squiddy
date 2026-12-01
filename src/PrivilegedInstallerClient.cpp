@@ -270,5 +270,6 @@ void PrivilegedInstallerClient::setStatusMessage(const QString& message)
     if (m_statusMessage == message && !m_busy)
         return;
     m_statusMessage = message;
+    m_progressLog.append(message);
     Q_EMIT statusChanged();
 }

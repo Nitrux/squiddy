@@ -65,8 +65,11 @@ StepCard {
         text: installationPlan.debugMode
             ? (root.mockStopped ? qsTr("Simulation stopped")
                 : root.mockFinished ? qsTr("Simulation complete") : root.phases[root.completedPhases])
-            : (privilegedInstaller.busy && privilegedInstaller.progressPhase.length
-                ? privilegedInstaller.progressPhase : privilegedInstaller.statusMessage)
+            : (privilegedInstaller.busy
+                ? (privilegedInstaller.progressPhase.length
+                    ? privilegedInstaller.progressPhase : qsTr("Preparing installation…"))
+                : (privilegedInstaller.installationSucceeded ? qsTr("Installation completed.")
+                    : qsTr("An error occurred. See the debug output for details.")))
     }
 
     ProgressBar {
@@ -92,12 +95,12 @@ StepCard {
     Maui.FlexSectionItem {
         Layout.fillWidth: true
         flat: true
-        label1.text: qsTr("Show debug output")
+        label1.text: qsTr("Show install output")
         label2.text: qsTr("View messages from each installation phase.")
         label2.wrapMode: Text.WordWrap
         Switch {
             id: outputSwitch
-            Accessible.name: qsTr("Show debug output")
+            Accessible.name: qsTr("Show install output")
         }
     }
 
@@ -121,10 +124,13 @@ StepCard {
             : privilegedInstaller.progressLog.join("\n")
     }
 
-    Label {
+    Maui.FlexSectionItem {
         Layout.fillWidth: true
         visible: outputSwitch.checked && (!installationPlan.debugMode || privilegedInstaller.progressLog.length > 0)
-        text: qsTr("Installer log: %1").arg(privilegedInstaller.installerLogPath)
-        wrapMode: Text.Wrap
+        flat: false
+        iconSource: "text-x-generic"
+        label1.text: qsTr("Installer log")
+        label2.text: privilegedInstaller.installerLogPath
+        label2.wrapMode: Text.Wrap
     }
 }
