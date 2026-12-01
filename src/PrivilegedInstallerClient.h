@@ -13,6 +13,7 @@ class InstallationPlanController;
 class PrivilegedInstallerClient final : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString installerLogPath READ installerLogPath NOTIFY statusChanged)
     Q_PROPERTY(QString previousInterruption READ previousInterruption NOTIFY statusChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY statusChanged)
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusChanged)
@@ -26,6 +27,7 @@ class PrivilegedInstallerClient final : public QObject
 public:
     explicit PrivilegedInstallerClient(InstallationPlanController* plan, QObject* parent = nullptr);
 
+    QString installerLogPath() const { return m_installerLogPath; }
     QString previousInterruption() const { return m_previousInterruption; }
     bool busy() const;
     QString statusMessage() const;
@@ -36,6 +38,7 @@ public:
     bool installationFinished() const;
     bool installationSucceeded() const;
 
+    Q_INVOKABLE void testInstallerLogFallback();
     Q_INVOKABLE void beginInstall();
     Q_INVOKABLE void requestStop();
     Q_INVOKABLE void restartAfterInstallation();
@@ -44,15 +47,19 @@ Q_SIGNALS:
     void statusChanged();
 
 private Q_SLOTS:
+    void receiveInstallerLog(const QString& line, bool usingUserLog);
     void receiveProgress(int percent, const QString& phase, const QString& detail,
                          bool finished, bool success);
 
 private:
     void setStatusMessage(const QString& message);
+    void prepareInstallerLog(const QString& authorizationToken, const QVariantMap& payload);
+    void appendUserInstallerLog(const QString& line);
     void submitPlan(const QString& authorizationToken, const QVariantMap& payload);
 
     InstallationPlanController* m_plan = nullptr;
     bool m_busy = false;
+    QString m_installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
     QString m_previousInterruption;
     QString m_statusMessage;
     int m_progressPercent = 0;

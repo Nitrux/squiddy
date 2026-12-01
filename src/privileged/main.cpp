@@ -8,6 +8,9 @@
 
 int main(int argc, char* argv[])
 {
+    // D-Bus activation may omit the directories containing storage utilities.
+    qputenv("PATH", QByteArrayLiteral("/usr/sbin:/usr/bin:/sbin:/bin"));
+    qputenv("DEBIAN_FRONTEND", QByteArrayLiteral("noninteractive"));
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("Squiddy Installer Helper"));
 

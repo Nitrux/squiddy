@@ -10,6 +10,7 @@
 #include <QFileInfo>
 #include <QDirIterator>
 #include <QProcess>
+#include <QScopeGuard>
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QStandardPaths>
@@ -22,6 +23,8 @@
 #include <unistd.h>
 
 namespace {
+
+thread_local InstallationExecutor::LogCallback commandLog;
 
 struct MountRecord {
     QString target;
@@ -51,35 +54,81 @@ struct CryptMapperGuard {
 };
 
 bool run(const QString& program, const QStringList& arguments, const QByteArray& input,
-         QString* output, QString* error)
+         QString* output, QString* error, int maximumExitCode = 0)
 {
     QString localError;
     if (!error)
         error = &localError;
+    if (commandLog) {
+        QStringList quoted;
+        for (const QString& argument : QStringList{program} + arguments) {
+            QString escaped = argument;
+            escaped.replace(QLatin1Char('\''), QStringLiteral("'\\''"));
+            quoted.append(QLatin1Char('\'') + escaped + QLatin1Char('\''));
+        }
+        commandLog(QStringLiteral("$ ") + quoted.join(QLatin1Char(' ')));
+    }
+
+    // Password input and the generated enrollment hash must never enter the log.
+    const bool privateOutput = QFileInfo(program).fileName() == QStringLiteral("openssl")
+        && arguments.contains(QStringLiteral("passwd"));
     QProcess process;
     process.setProgram(program);
     process.setArguments(arguments);
     process.start();
     if (!process.waitForStarted()) {
         *error = QObject::tr("Could not start %1.").arg(QFileInfo(program).fileName());
+        if (commandLog) commandLog(*error);
         return false;
     }
-    if (!input.isEmpty()) {
+    if (!input.isEmpty())
         process.write(input);
-        process.closeWriteChannel();
+    process.closeWriteChannel();
+
+    QByteArray stdoutData;
+    QByteArray stderrData;
+    QByteArray pendingStdout;
+    QByteArray pendingStderr;
+    const auto takeOutput = [&](const QByteArray& bytes, QByteArray& pending) {
+        if (!commandLog || privateOutput)
+            return;
+        for (const char byte : bytes) {
+            if (byte == '\n' || byte == '\r') {
+                if (!pending.isEmpty()) {
+                    commandLog(QString::fromLocal8Bit(pending));
+                    pending.clear();
+                }
+            } else {
+                pending.append(byte);
+            }
+        }
+    };
+    const auto drain = [&] {
+        const QByteArray out = process.readAllStandardOutput();
+        const QByteArray err = process.readAllStandardError();
+        stdoutData += out;
+        stderrData += err;
+        takeOutput(out, pendingStdout);
+        takeOutput(err, pendingStderr);
+    };
+    while (process.state() != QProcess::NotRunning) {
+        process.waitForReadyRead(100);
+        drain();
     }
-    if (!process.waitForFinished(-1)) {
-        process.kill();
-        process.waitForFinished();
-        *error = QObject::tr("%1 did not finish.").arg(QFileInfo(program).fileName());
-        return false;
+    drain();
+    if (commandLog) {
+        if (!pendingStdout.isEmpty()) commandLog(QString::fromLocal8Bit(pendingStdout));
+        if (!pendingStderr.isEmpty()) commandLog(QString::fromLocal8Bit(pendingStderr));
+        commandLog(QObject::tr("%1 exited with code %2 (%3).")
+            .arg(QFileInfo(program).fileName()).arg(process.exitCode())
+            .arg(process.exitStatus() == QProcess::NormalExit
+                ? QObject::tr("normal exit") : QObject::tr("crashed")));
     }
-    const QByteArray stdoutData = process.readAllStandardOutput();
-    const QByteArray stderrData = process.readAllStandardError();
     if (output)
         *output = QString::fromLocal8Bit(stdoutData).trimmed();
-    if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0) {
-        const QString detail = QString::fromLocal8Bit(stderrData).trimmed();
+    if (process.exitStatus() != QProcess::NormalExit || process.exitCode() > maximumExitCode) {
+        const QString detail = privateOutput ? QString()
+            : QString::fromLocal8Bit(stderrData.isEmpty() ? stdoutData : stderrData).trimmed();
         *error = detail.isEmpty()
             ? QObject::tr("%1 failed with exit code %2.").arg(QFileInfo(program).fileName()).arg(process.exitCode())
             : QObject::tr("%1 failed: %2").arg(QFileInfo(program).fileName(), detail);
@@ -224,22 +273,8 @@ bool runAllowE2fsckRepair(const QString& device, QString* error)
         *error = QObject::tr("Required program e2fsck is unavailable.");
         return false;
     }
-    QProcess process;
-    process.setProgram(executable);
-    process.setArguments({QStringLiteral("-f"), QStringLiteral("-p"), device});
-    process.start();
-    if (!process.waitForStarted() || !process.waitForFinished(-1)) {
-        process.kill();
-        process.waitForFinished();
-        *error = QObject::tr("Could not check the filesystem on %1.").arg(device);
-        return false;
-    }
-    if (process.exitStatus() != QProcess::NormalExit || process.exitCode() > 1) {
-        const QString detail = QString::fromLocal8Bit(process.readAllStandardError()).trimmed();
-        *error = detail.isEmpty() ? QObject::tr("Filesystem check failed for %1.").arg(device) : detail;
-        return false;
-    }
-    return true;
+    return run(executable, {QStringLiteral("-f"), QStringLiteral("-p"), device},
+               {}, nullptr, error, 1);
 }
 
 bool extFilesystemSizeBytes(const QString& device, quint64* sizeBytes, QString* error)
@@ -867,8 +902,12 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
 } // namespace
 
 bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressCallback& progress,
-                                   QString* error, const std::function<bool()>& stopRequested)
+                                   QString* error, const std::function<bool()>& stopRequested,
+                                   const LogCallback& log)
 {
+    const auto previousLog = commandLog;
+    const auto restoreLog = qScopeGuard([previousLog] { commandLog = previousLog; });
+    commandLog = log;
     const auto stopped = [&] {
         if (!stopRequested || !stopRequested()) return false;
         *error = QObject::tr("Installation stopped. The target may be incomplete and may not boot.");

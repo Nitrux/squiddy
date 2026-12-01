@@ -5,17 +5,39 @@
 
 #include "InstallationPlan.h"
 
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QProcess>
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDBusUnixFileDescriptor>
 
 namespace {
 
 const QString serviceName = QStringLiteral("org.nitrux.Squiddy");
 const QString objectPath = QStringLiteral("/org/nitrux/Squiddy");
 const QString interfaceName = QStringLiteral("org.nitrux.Squiddy1");
+
+bool openUserInstallerLog(QFile* log, QString* error)
+{
+    const QString path = QDir::home().filePath(QStringLiteral(".squiddy/installer.log"));
+    const QFileInfo info(path);
+    if (!QDir().mkpath(info.absolutePath())) {
+        *error = QObject::tr("Could not create the log directory %1.").arg(info.absolutePath());
+        return false;
+    }
+    log->setFileName(path);
+    if (!log->open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)
+        || (!info.exists() && !log->setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner))) {
+        *error = QObject::tr("Could not open the installer log %1: %2").arg(path, log->errorString());
+        return false;
+    }
+    return true;
+}
 
 } // namespace
 
@@ -26,6 +48,9 @@ PrivilegedInstallerClient::PrivilegedInstallerClient(InstallationPlanController*
     QDBusConnection::systemBus().connect(serviceName, objectPath, interfaceName,
         QStringLiteral("InstallationProgressChanged"), this,
         SLOT(receiveProgress(int,QString,QString,bool,bool)));
+    QDBusConnection::systemBus().connect(serviceName, objectPath, interfaceName,
+        QStringLiteral("InstallerLogMessage"), this,
+        SLOT(receiveInstallerLog(QString,bool)));
     if (!m_plan->debugMode()) {
         QDBusInterface helper(serviceName, objectPath, interfaceName, QDBusConnection::systemBus());
         auto* watcher = new QDBusPendingCallWatcher(helper.asyncCall(QStringLiteral("PreviousInterruption")), this);
@@ -98,6 +123,7 @@ void PrivilegedInstallerClient::beginInstall()
         return;
     }
 
+    m_installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
     m_busy = true;
     m_installationFinished = false;
     m_installationSucceeded = false;
@@ -136,7 +162,36 @@ void PrivilegedInstallerClient::beginInstall()
             return;
         }
 
-        submitPlan(token, payload);
+        prepareInstallerLog(token, payload);
+    });
+}
+
+void PrivilegedInstallerClient::prepareInstallerLog(const QString& authorizationToken, const QVariantMap& payload)
+{
+    QFile log;
+    QString error;
+    if (!openUserInstallerLog(&log, &error)) {
+        m_progressLog.append(error);
+        Q_EMIT statusChanged();
+        submitPlan(authorizationToken, payload);
+        return;
+    }
+    const QDBusUnixFileDescriptor descriptor(log.handle());
+    auto* interface = new QDBusInterface(serviceName, objectPath, interfaceName,
+                                       QDBusConnection::systemBus(), this);
+    auto* watcher = new QDBusPendingCallWatcher(interface->asyncCall(QStringLiteral("SetInstallerLog"),
+        authorizationToken, QVariant::fromValue(descriptor)), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+            [this, watcher, interface, authorizationToken, payload] {
+        const QDBusPendingReply<> reply = *watcher;
+        watcher->deleteLater();
+        interface->deleteLater();
+        if (reply.isError()) {
+            m_busy = false;
+            setStatusMessage(tr("Could not prepare the helper's fallback log: %1").arg(reply.error().message()));
+            return;
+        }
+        submitPlan(authorizationToken, payload);
     });
 }
 
@@ -160,15 +215,47 @@ void PrivilegedInstallerClient::submitPlan(const QString& authorizationToken, co
     });
 }
 
+void PrivilegedInstallerClient::testInstallerLogFallback()
+{
+    if (!m_plan || !m_plan->debugMode())
+        return;
+
+    const QString message = tr("Mock log fallback test: simulating an unavailable system log path.");
+    m_progressLog.append(message);
+    appendUserInstallerLog(QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)
+        + QLatin1Char(' ') + message + QLatin1Char('\n'));
+}
+
+void PrivilegedInstallerClient::appendUserInstallerLog(const QString& line)
+{
+    QFile log;
+    QString error;
+    const QByteArray bytes = line.toUtf8();
+    if (!openUserInstallerLog(&log, &error)) {
+        m_progressLog.append(error);
+    } else if (log.write(bytes) != bytes.size() || !log.flush()) {
+        m_progressLog.append(tr("Could not write the installer log to %1: %2").arg(log.fileName(), log.errorString()));
+    } else {
+        m_installerLogPath = log.fileName();
+    }
+    Q_EMIT statusChanged();
+}
+
+void PrivilegedInstallerClient::receiveInstallerLog(const QString& line, bool usingUserLog)
+{
+    m_installerLogPath = usingUserLog
+        ? QDir::home().filePath(QStringLiteral(".squiddy/installer.log"))
+        : QStringLiteral("/var/log/squiddy/installer.log");
+    m_progressLog.append(line);
+    Q_EMIT statusChanged();
+}
+
 void PrivilegedInstallerClient::receiveProgress(int percent, const QString& phase,
                                                 const QString& detail, bool finished, bool success)
 {
     m_progressPercent = qBound(0, percent, 100);
     m_progressPhase = phase;
     m_progressDetail = detail;
-    const QString logLine = phase + QStringLiteral(": ") + detail;
-    if (m_progressLog.isEmpty() || m_progressLog.constLast() != logLine)
-        m_progressLog.append(logLine);
     if (finished) {
         m_busy = false;
         m_installationFinished = true;

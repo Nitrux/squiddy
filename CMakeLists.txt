@@ -195,7 +195,7 @@ set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
 set(CPACK_DEBIAN_FILE_NAME "DEB-DEFAULT")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 set(CPACK_DEBIAN_PACKAGE_DEPENDS
-    "btrfs-progs, dbus, dosfstools, e2fsprogs, efibootmgr, fatresize, f2fs-tools, fdisk, libpwquality1, locales, mokutil, openssl, sbsigntool, mauikit (>= 4.0.0), ntfs-3g, polkitd, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-shapes, qml6-module-qtquick-window, squashfs-tools, tzdata, udev, util-linux, xfsprogs, xkb-data")
+    "btrfs-progs, dbus, dosfstools, e2fsprogs, efibootmgr, elogind, fatresize, f2fs-tools, fdisk, libpwquality1, locales, mokutil, openssl, sbsigntool, mauikit (>= 4.0.0), ntfs-3g, polkitd, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-shapes, qml6-module-qtquick-window, squashfs-tools, tzdata, udev, util-linux, xfsprogs, xkb-data")
 set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "dwarfs-tools")
 include(CPack)
 

@@ -18,7 +18,9 @@ class InstallationExecutor final
 {
 public:
     using ProgressCallback = std::function<void(const InstallationProgressUpdate&)>;
+    using LogCallback = std::function<void(const QString&)>;
 
     static bool execute(const InstallationPlan& plan, const ProgressCallback& progress,
-                        QString* error, const std::function<bool()>& stopRequested = {});
+                        QString* error, const std::function<bool()>& stopRequested = {},
+                        const LogCallback& log = {});
 };

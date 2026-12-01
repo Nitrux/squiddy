@@ -346,6 +346,7 @@ ColumnLayout {
                 required property string modelData
                 Layout.fillWidth: true
                 flat: false
+                background.color: userPage.securityRiskBackground
                 iconSource: "emblem-error"
                 label1.text: qsTr("Installation issue")
                 label2.text: modelData

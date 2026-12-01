@@ -6,9 +6,11 @@
 #include "../InstallationPlan.h"
 #include "../SystemDiscovery.h"
 #include "InstallationExecutor.h"
+#include "LogFile.h"
 
 #include <QDBusArgument>
 #include <QDBusError>
+#include <QDBusInterface>
 #include <QDBusConnectionInterface>
 #include <QDBusReply>
 #include <QDBusServiceWatcher>
@@ -37,7 +39,7 @@ namespace {
 constexpr char actionId[] = "org.nitrux.squiddy.install";
 const QString installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
 
-bool appendInstallerLog(const QString& message)
+bool appendInstallerLog(const QByteArray& line)
 {
     const QFileInfo logInfo(installerLogPath);
     if (!QDir().mkpath(logInfo.absolutePath()))
@@ -49,9 +51,7 @@ bool appendInstallerLog(const QString& message)
     if (!logInfo.exists())
         log.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner
                            | QFileDevice::ReadGroup);
-    const QByteArray line = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs).toUtf8()
-        + " " + message.toUtf8() + '\n';
-    return log.write(line) == line.size();
+    return log.write(line) == line.size() && log.flush();
 }
 
 void saveInstallationState(const QString& state)
@@ -395,8 +395,10 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         varLib.value(QStringLiteral("encrypted")).toBool(),
         encryptSwap, partitioningMode,
         assignments, manualLayout, labels, sizes, sharedSpaceMiB, sharedSpaceStartSector, sharedResizeDevice);
-    if (!storage.valid
-        || submittedStorageLayout != storage.layout
+    if (!storage.valid)
+        return QObject::tr("The privileged storage preflight failed: %1")
+            .arg(storage.errors.join(QStringLiteral("\n")));
+    if (submittedStorageLayout != storage.layout
         || payload.value(QStringLiteral("targetDiskBytes")).toULongLong() != storage.diskBytes
         || payload.value(QStringLiteral("logicalBlockSize")).toULongLong() != storage.logicalBlockSize)
         return QObject::tr("The selected disk or image no longer matches the approved storage preflight.");
@@ -472,7 +474,7 @@ bool checkPolkitAuthorization(const QString& caller)
         subject,
         actionId,
         nullptr,
-        POLKIT_CHECK_AUTHORIZATION_FLAGS_ALLOW_USER_INTERACTION,
+        POLKIT_CHECK_AUTHORIZATION_FLAGS_NONE,
         nullptr,
         &error);
 
@@ -497,9 +499,30 @@ InstallerHelper::InstallerHelper(QObject* parent)
     connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this](const QString& service) {
         if (m_installationActive && service == m_installationCaller) {
             m_stopRequested.store(true);
-            appendInstallerLog(tr("Installer disconnected; stopping after the current phase finishes."));
+            logInstallerMessage(tr("Installer disconnected; stopping after the current phase finishes."));
         }
     });
+}
+
+void InstallerHelper::logInstallerMessage(const QString& message)
+{
+    const QString timestamp = QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs);
+    QMetaObject::invokeMethod(this, [this, timestamp, message] {
+        QString safeMessage = message;
+        for (const QString& secret : m_logSecrets) {
+            if (!secret.isEmpty()) safeMessage.replace(secret, QStringLiteral("[redacted]"));
+        }
+        const QByteArray line = timestamp.toUtf8() + " " + safeMessage.toUtf8() + '\n';
+        bool written = !m_useUserLog && appendInstallerLog(line);
+        if (!written) {
+            m_useUserLog = true;
+            written = m_userLog.isValid()
+                && SquiddyLog::append(m_userLog.fileDescriptor(), line.constData(), static_cast<std::size_t>(line.size()));
+        }
+        Q_EMIT InstallerLogMessage(QString::fromUtf8(line).trimmed(), m_useUserLog);
+        if (!written)
+            Q_EMIT InstallerLogMessage(tr("Could not write the installer log to either log file."), m_useUserLog);
+    }, Qt::AutoConnection);
 }
 
 void InstallerHelper::StopInstallation()
@@ -509,7 +532,7 @@ void InstallerHelper::StopInstallation()
         return;
     }
     m_stopRequested.store(true);
-    appendInstallerLog(tr("Stop requested; waiting for the current phase to finish."));
+    logInstallerMessage(tr("Stop requested; waiting for the current phase to finish."));
 }
 
 QString InstallerHelper::PreviousInterruption()
@@ -567,7 +590,7 @@ QString InstallerHelper::AuthorizeInstall()
                         ++it;
                 }
                 token = QUuid::createUuid().toString(QUuid::WithoutBraces);
-                self->m_authorizationGrants.insert(token, {caller, now.addSecs(120)});
+                self->m_authorizationGrants.insert(token, {caller, now.addSecs(120), {}});
             }
             bus.send(request.createReply(QVariant(token)));
         }, Qt::QueuedConnection);
@@ -576,10 +599,32 @@ QString InstallerHelper::AuthorizeInstall()
     return {};
 }
 
+void InstallerHelper::SetInstallerLog(const QString& token, const QDBusUnixFileDescriptor& descriptor)
+{
+    if (!calledFromDBus())
+        return;
+    auto grant = m_authorizationGrants.find(token);
+    if (grant == m_authorizationGrants.end() || grant->caller != message().service()
+        || grant->expiresAt < QDateTime::currentDateTimeUtc()) {
+        sendErrorReply(QDBusError::AccessDenied, tr("A fresh Polkit authorization is required."));
+        return;
+    }
+    if (!descriptor.isValid() || !SquiddyLog::isWritableAppendFile(descriptor.fileDescriptor())) {
+        sendErrorReply(QDBusError::InvalidArgs, tr("The fallback log must be a writable regular file opened for appending."));
+        return;
+    }
+    // Retain the caller's open file without opening a user-controlled path as root.
+    grant->userLog = descriptor;
+}
+
 QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& payload)
 {
     if (!calledFromDBus())
         return tr("The request did not originate on D-Bus.");
+    if (m_installationActive) {
+        sendErrorReply(QDBusError::LimitsExceeded, tr("An installation is already running or being validated."));
+        return {};
+    }
 
     const QString caller = message().service();
     auto grant = m_authorizationGrants.find(token);
@@ -591,6 +636,7 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
         sendErrorReply(QDBusError::AccessDenied, tr("A fresh Polkit authorization is required."));
         return {};
     }
+    m_userLog = grant->userLog;
     m_authorizationGrants.erase(grant);
 
     QString liveSessionUser;
@@ -602,55 +648,96 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
         }
     }
 
-    InstallationPlan plan;
-    const QString validationError = validatePayload(decodePlanValue(payload).toMap(), &plan);
-    if (!validationError.isEmpty()) {
-        sendErrorReply(QDBusError::InvalidArgs, validationError);
-        return {};
-    }
-    static const QRegularExpression liveUserPattern(QStringLiteral("^[a-z_][a-z0-9_-]{0,30}\\$?$"));
-    if (liveUserPattern.match(liveSessionUser).hasMatch())
-        plan.liveSessionUser = liveSessionUser;
-
-    if (m_installationActive) {
-        sendErrorReply(QDBusError::LimitsExceeded, tr("An installation is already running."));
-        return {};
-    }
+    const QVariantMap decodedPayload = decodePlanValue(payload).toMap();
+    m_logSecrets = {decodedPayload.value(QStringLiteral("userPassword")).toString(),
+                    decodedPayload.value(QStringLiteral("encryptionPassphrase")).toString()};
+    m_useUserLog = false;
     m_installationActive = true;
     m_installationCaller = caller;
-    findChild<QDBusServiceWatcher*>()->setWatchedServices({caller});
     m_stopRequested.store(false);
+    findChild<QDBusServiceWatcher*>()->setWatchedServices({caller});
+    auto* busInterface = connection().interface();
+    const QDBusReply<bool> callerPresent = busInterface
+        ? busInterface->isServiceRegistered(caller) : QDBusReply<bool>();
+    if (!callerPresent.isValid() || !callerPresent.value())
+        m_stopRequested.store(true);
     QPointer<InstallerHelper> self(this);
-    QThreadPool::globalInstance()->start(QRunnable::create([self, plan = std::move(plan)] {
+    QThreadPool::globalInstance()->start(QRunnable::create([self, decodedPayload, liveSessionUser] {
         if (!self)
             return;
-        appendInstallerLog(QObject::tr("Installation started for %1.").arg(plan.targetDevice));
-        saveInstallationState(QObject::tr("Started: %1").arg(plan.targetDevice));
         QString error;
-        const bool success = InstallationExecutor::execute(plan, [self](const InstallationProgressUpdate& update) {
-            saveInstallationState(update.phase);
-            appendInstallerLog(update.phase + QStringLiteral(": ") + update.detail);
-            if (!self)
-                return;
-            QMetaObject::invokeMethod(self.data(), [self, update] {
-                if (self)
-                    Q_EMIT self->InstallationProgressChanged(update.percent, update.phase, update.detail, false, false);
-            }, Qt::QueuedConnection);
-        }, &error, [self] { return !self || self->m_stopRequested.load(); });
+        bool success = false;
+        QDBusUnixFileDescriptor inhibitor;
+        InstallationPlan plan;
+        do {
+            if (self->m_stopRequested.load()) {
+                error = QObject::tr("Installation stopped before validation.");
+                break;
+            }
+            QDBusInterface login(QStringLiteral("org.freedesktop.login1"),
+                QStringLiteral("/org/freedesktop/login1"),
+                QStringLiteral("org.freedesktop.login1.Manager"), QDBusConnection::systemBus());
+            const QDBusReply<QDBusUnixFileDescriptor> reply = login.call(QStringLiteral("Inhibit"),
+                QStringLiteral("sleep:idle:handle-lid-switch"), QStringLiteral("Squiddy"),
+                QObject::tr("Installing Nitrux"), QStringLiteral("block"));
+            if (!reply.isValid() || !reply.value().isValid()) {
+                error = QObject::tr("Could not inhibit sleep during installation: %1")
+                    .arg(reply.isValid() ? QObject::tr("No inhibitor was returned.") : reply.error().message());
+                break;
+            }
+            inhibitor = reply.value();
+            self->logInstallerMessage(QObject::tr("Sleep, idle, and lid inhibition acquired."));
+            self->logInstallerMessage(QObject::tr("Validating the installation plan…"));
+            const QString validationError = validatePayload(decodedPayload, &plan);
+            if (!validationError.isEmpty()) {
+                error = QObject::tr("The privileged helper rejected the plan: %1").arg(validationError);
+                break;
+            }
+            if (self->m_stopRequested.load()) {
+                error = QObject::tr("Installation stopped after validation; no storage changes were made.");
+                break;
+            }
+            static const QRegularExpression liveUserPattern(QStringLiteral("^[a-z_][a-z0-9_-]{0,30}\\$?$"));
+            if (liveUserPattern.match(liveSessionUser).hasMatch())
+                plan.liveSessionUser = liveSessionUser;
+            self->logInstallerMessage(QObject::tr("Installation started for %1.").arg(plan.targetDevice));
+            saveInstallationState(QObject::tr("Started: %1").arg(plan.targetDevice));
+            success = InstallationExecutor::execute(plan, [self](const InstallationProgressUpdate& update) {
+                saveInstallationState(update.phase);
+                if (!self)
+                    return;
+                self->logInstallerMessage(update.phase + QStringLiteral(": ") + update.detail);
+                QMetaObject::invokeMethod(self.data(), [self, update] {
+                    if (self)
+                        Q_EMIT self->InstallationProgressChanged(update.percent, update.phase, update.detail, false, false);
+                }, Qt::QueuedConnection);
+            }, &error, [self] { return !self || self->m_stopRequested.load(); },
+            [self](const QString& message) {
+                if (self) self->logInstallerMessage(message);
+            });
+        } while (false);
+        if (inhibitor.isValid()) {
+            inhibitor = QDBusUnixFileDescriptor();
+            self->logInstallerMessage(QObject::tr("Sleep, idle, and lid inhibition released."));
+        }
         saveInstallationState(success ? QStringLiteral("Complete") : error);
-        appendInstallerLog(success
+        if (!self)
+            return;
+        self->logInstallerMessage(success
             ? QObject::tr("Installation completed successfully.")
             : QObject::tr("Installation failed: %1").arg(error));
-        if (!self)
-            return;
         QMetaObject::invokeMethod(self.data(), [self, success, error] {
             if (self) {
                 self->m_installationActive = false;
+                self->m_installationCaller.clear();
+                self->findChild<QDBusServiceWatcher*>()->setWatchedServices({});
+                self->m_userLog = QDBusUnixFileDescriptor();
+                self->m_logSecrets.clear();
                 Q_EMIT self->InstallationProgressChanged(success ? 100 : 0,
                     success ? QObject::tr("Complete") : QObject::tr("Failed"),
                     success ? QObject::tr("Nitrux was installed successfully.") : error, true, success);
             }
         }, Qt::QueuedConnection);
     }));
-    return tr("The installation has started.");
+    return tr("Validating the installation plan…");
 }

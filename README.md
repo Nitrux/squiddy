@@ -4,33 +4,25 @@ A straightforward installer for **[Nitrux](https://nxos.org/)**.
 
 # Introduction
 
-Squiddy is the graphical installer for Nitrux. It guides users through system setup and installation.
+Squiddy is the graphical installer for Nitrux built with **[MauiKit](https://mauikit.org/)**. It guides users through system setup and installation.
 
-Squiddy is built with **[MauiKit](https://mauikit.org/)**.
-
-## Preview the installer
-
-Run `squiddy --mock` to walk through setup with simulated disks. On the Summary page, choose **Simulate installation** to watch the simulated phases advance automatically. This mode does not partition disks or install Nitrux.
+> [!WARNING]
+> Squiddy primarily targets Nitrux OS, and using this utility in other distributions may or may not work. Compatibility with other distributions is incidental, not intentional.
 
 ## Features
 
 - Guided setup:
-  - Select language, locale, and keyboard settings
-  - Create a user account and configure login options
-  - Select an installation disk and review the proposed storage layout
+  - Select language, locale, and keyboard settings.
+  - Create a user account and configure login options.
+  - Select an installation disk and review the proposed storage layout.
 
 - Installation checks:
-  - Check GPT disk suitability and installation requirements before writing
-  - Support Nitrux images using DwarFS or SquashFS
+  - Check GPT disk suitability and installation requirements before writing.
+  - Support Nitrux images using DwarFS or SquashFS.
 
 - Secure authorization:
-  - Run the graphical installer as the logged-in user
-  - Use Polkit to authorize installation
-
-- Nitrux systems:
-  - Target UEFI systems with GPT partitioning
-  - Use XFS for `/` and F2FS for `/home` and `/var/lib`
-  - Support Nitrux live images using OpenRC
+  - Run the graphical installer as the logged-in user.
+  - Use Polkit to authorize installation.
 
 ## Requirements
 

@@ -10,6 +10,7 @@
 #include <QHash>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <QVariantMap>
 
 class InstallerHelper final : public QObject, protected QDBusContext
@@ -25,19 +26,27 @@ public Q_SLOTS:
     QString AuthorizeInstall();
     void StopInstallation();
     QString PreviousInterruption();
+    void SetInstallerLog(const QString& token, const QDBusUnixFileDescriptor& descriptor);
     QString SubmitPlan(const QString& token, const QVariantMap& payload);
 
 Q_SIGNALS:
+    void InstallerLogMessage(const QString& line, bool usingUserLog);
     void InstallationProgressChanged(int percent, const QString& phase, const QString& detail,
                                     bool finished, bool success);
 
 private:
+    void logInstallerMessage(const QString& message);
+
     struct AuthorizationGrant {
         QString caller;
         QDateTime expiresAt;
+        QDBusUnixFileDescriptor userLog;
     };
 
     QHash<QString, AuthorizationGrant> m_authorizationGrants;
+    QDBusUnixFileDescriptor m_userLog;
+    QStringList m_logSecrets;
+    bool m_useUserLog = false;
     bool m_installationActive = false;
     QString m_installationCaller;
     std::atomic_bool m_stopRequested{false};

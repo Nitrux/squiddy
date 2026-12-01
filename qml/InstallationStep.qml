@@ -101,6 +101,13 @@ StepCard {
         }
     }
 
+    Button {
+        Layout.alignment: Qt.AlignLeft
+        visible: installationPlan.debugMode && outputSwitch.checked
+        text: qsTr("Test log fallback")
+        onClicked: privilegedInstaller.testInstallerLogFallback()
+    }
+
     TextArea {
         Layout.fillWidth: true
         visible: outputSwitch.checked
@@ -110,14 +117,14 @@ StepCard {
         font: Maui.Style.monospacedFont
         wrapMode: TextEdit.WrapAnywhere
         text: installationPlan.debugMode
-            ? root.phases.slice(0, root.completedPhases).join("\n")
+            ? root.phases.slice(0, root.completedPhases).concat(privilegedInstaller.progressLog).join("\n")
             : privilegedInstaller.progressLog.join("\n")
     }
 
     Label {
         Layout.fillWidth: true
-        visible: outputSwitch.checked && !installationPlan.debugMode
-        text: qsTr("Installer log: /var/log/squiddy/installer.log")
+        visible: outputSwitch.checked && (!installationPlan.debugMode || privilegedInstaller.progressLog.length > 0)
+        text: qsTr("Installer log: %1").arg(privilegedInstaller.installerLogPath)
         wrapMode: Text.Wrap
     }
 }

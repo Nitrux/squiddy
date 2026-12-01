@@ -4,6 +4,8 @@ import QtQuick.Layouts
 import org.mauikit.controls as Maui
 
 ColumnLayout {
+    readonly property color securityRiskBackground: securityRiskBanner.background.color
+
     spacing: Maui.Style.space.big
 
     function accountNameWarning() {
@@ -171,6 +173,7 @@ ColumnLayout {
 
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
+                id: securityRiskBanner
                 visible: installationPlan.allowWeakPassword
                 flat: false
                 iconSource: "emblem-warning"
