@@ -10,6 +10,8 @@
 #include <QFileInfo>
 #include <QDirIterator>
 #include <QProcess>
+#include <QMap>
+#include <QTextStream>
 #include <QScopeGuard>
 #include <QRegularExpression>
 #include <QSaveFile>
@@ -174,6 +176,99 @@ bool chrootRun(const QString& root, const QStringList& command,
     QStringList arguments{root};
     arguments.append(command);
     return runPath(QStringLiteral("chroot"), arguments, input, output, error);
+}
+
+bool selectKernel(const QString& root, QString* error)
+{
+    QFile cpuInfo(QStringLiteral("/proc/cpuinfo"));
+    if (!cpuInfo.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        *error = QObject::tr("Could not read CPU capabilities for kernel selection.");
+        return false;
+    }
+    QString vendor;
+    QStringList flags;
+    bool vendorFound = false;
+    bool flagsFound = false;
+    QTextStream stream(&cpuInfo);
+    while (!stream.atEnd() && (!vendorFound || !flagsFound)) {
+        const QString line = stream.readLine();
+        const qsizetype colon = line.indexOf(QLatin1Char(':'));
+        if (colon < 0)
+            continue;
+        const QString key = line.left(colon).trimmed();
+        const QString value = line.mid(colon + 1).trimmed();
+        if (!vendorFound && key == QStringLiteral("vendor_id")) {
+            vendor = value;
+            vendorFound = true;
+        } else if (!flagsFound && key == QStringLiteral("flags")) {
+            flags = value.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
+            flagsFound = true;
+        }
+    }
+    const bool zenKernel = vendor == QStringLiteral("AuthenticAMD")
+        && flags.contains(QStringLiteral("avx512f"));
+    if (commandLog)
+        commandLog(QObject::tr("Detected CPU variant: %1")
+            .arg(zenKernel ? QStringLiteral("znver4") : QStringLiteral("x86-64-v3")));
+
+    const QString archive = QStringLiteral("/opt/nitrux/kernel-variants");
+    const QDir packages(root + archive);
+    const auto removeArchive = [&] {
+        return runPath(QStringLiteral("rm"), {QStringLiteral("-rf"), QStringLiteral("--"),
+            root + archive}, {}, nullptr, error);
+    };
+    if (!zenKernel)
+        return removeArchive();
+
+    const QString metaPackage = QStringLiteral("linux-nitrux-amd64-znver4");
+    if (!packages.exists()) {
+        *error = QObject::tr("%1 is required for this CPU, but no offline kernel packages were shipped in the ISO.")
+            .arg(metaPackage);
+        return false;
+    }
+    QMap<QString, QString> packageFiles;
+    const QStringList files = packages.entryList({QStringLiteral("*.deb")}, QDir::Files);
+    for (const QString& file : files) {
+        const QString targetPath = archive + QLatin1Char('/') + file;
+        QString name;
+        if (!chrootRun(root, {QStringLiteral("/usr/bin/dpkg-deb"), QStringLiteral("-f"),
+                targetPath, QStringLiteral("Package")}, {}, error, &name))
+            return false;
+        packageFiles.insert(name, targetPath);
+    }
+    if (!packageFiles.contains(metaPackage)) {
+        *error = QObject::tr("%1 is missing from %2.").arg(metaPackage, archive);
+        return false;
+    }
+    const QString metaFile = packageFiles.value(metaPackage);
+    QString depends;
+    if (!chrootRun(root, {QStringLiteral("/usr/bin/dpkg-deb"), QStringLiteral("-f"),
+            metaFile, QStringLiteral("Depends")}, {}, error, &depends))
+        return false;
+    QStringList kernelFiles;
+    for (const QString& dependency : depends.split(QLatin1Char(','), Qt::SkipEmptyParts)) {
+        const QString name = dependency.section(QLatin1Char('|'), 0, 0)
+            .section(QLatin1Char('('), 0, 0).trimmed();
+        if (!name.startsWith(QStringLiteral("linux-image-"))
+            && !name.startsWith(QStringLiteral("linux-headers-")))
+            continue;
+        if (!packageFiles.contains(name)) {
+            *error = QObject::tr("%1, required by %2, is missing from %3.")
+                .arg(name, metaPackage, archive);
+            return false;
+        }
+        kernelFiles.append(packageFiles.value(name));
+    }
+    if (kernelFiles.isEmpty()) {
+        *error = QObject::tr("No kernel image or headers package was found in %1.").arg(metaPackage);
+        return false;
+    }
+    QStringList command{QStringLiteral("/usr/bin/apt"), QStringLiteral("--yes"),
+        QStringLiteral("-o"), QStringLiteral("Dir::Etc::sourcelist=/dev/null"),
+        QStringLiteral("-o"), QStringLiteral("Dir::Etc::sourceparts=-"), QStringLiteral("install")};
+    command.append(kernelFiles);
+    command.append(metaFile);
+    return chrootRun(root, command, {}, error) && removeArchive();
 }
 
 QString uuidFor(const QString& device, QString* error)
@@ -1209,8 +1304,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         report(61, QObject::tr("Configuring Nitrux"), QObject::tr("Selecting the kernel and generating initramfs images…"));
         if (!chrootRun(root, {QStringLiteral("/usr/bin/linker")}, {}, error)
             || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/linker")}, {}, nullptr, error)
-            || !chrootRun(root, {QStringLiteral("/usr/bin/select-kernel")}, {}, error)
-            || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/select-kernel")}, {}, nullptr, error)
+            || !selectKernel(root, error)
             || !writeFile(root + QStringLiteral("/etc/initramfs-tools/conf.d/nitrux-initramfs.conf"),
                           encryptRoot ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/update-initramfs"), QStringLiteral("-u"), QStringLiteral("-k"), QStringLiteral("all")}, {}, error)) break;
