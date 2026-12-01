@@ -25,12 +25,13 @@ public Q_SLOTS:
     QDBusUnixFileDescriptor OpenLiveImage();
     QString AuthorizeInstall();
     void StopInstallation();
+    void RestartAfterInstallation();
     QString PreviousInterruption();
     void SetInstallerLog(const QString& token, const QDBusUnixFileDescriptor& descriptor);
     QString SubmitPlan(const QString& token, const QVariantMap& payload);
 
 Q_SIGNALS:
-    void InstallerLogMessage(const QString& line, bool usingUserLog);
+    void InstallerLogMessage(const QString& line, bool userLogWritten);
     void InstallationProgressChanged(int percent, const QString& phase, const QString& detail,
                                     bool finished, bool success);
 
@@ -49,5 +50,6 @@ private:
     bool m_useUserLog = false;
     bool m_installationActive = false;
     QString m_installationCaller;
+    QString m_restartCaller;
     std::atomic_bool m_stopRequested{false};
 };

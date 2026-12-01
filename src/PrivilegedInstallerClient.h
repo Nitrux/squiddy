@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "InstallerLogPaths.h"
+
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -47,7 +49,7 @@ Q_SIGNALS:
     void statusChanged();
 
 private Q_SLOTS:
-    void receiveInstallerLog(const QString& line, bool usingUserLog);
+    void receiveInstallerLog(const QString& line, bool userLogWritten);
     void receiveProgress(int percent, const QString& phase, const QString& detail,
                          bool finished, bool success);
 
@@ -59,7 +61,7 @@ private:
 
     InstallationPlanController* m_plan = nullptr;
     bool m_busy = false;
-    QString m_installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
+    QString m_installerLogPath = SquiddyLog::path();
     QString m_previousInterruption;
     QString m_statusMessage;
     int m_progressPercent = 0;

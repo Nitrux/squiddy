@@ -7,6 +7,7 @@
 #include "../SystemDiscovery.h"
 #include "InstallationExecutor.h"
 #include "LogFile.h"
+#include "../InstallerLogPaths.h"
 
 #include <QDBusArgument>
 #include <QDBusError>
@@ -20,6 +21,7 @@
 #include <QFileInfo>
 #include <QMetaType>
 #include <QPointer>
+#include <QProcess>
 #include <QRunnable>
 #include <QRegularExpression>
 #include <QThreadPool>
@@ -37,10 +39,10 @@
 namespace {
 
 constexpr char actionId[] = "org.nitrux.squiddy.install";
-const QString installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
 
 bool appendInstallerLog(const QByteArray& line)
 {
+    const QString installerLogPath = SquiddyLog::path();
     const QFileInfo logInfo(installerLogPath);
     if (!QDir().mkpath(logInfo.absolutePath()))
         return false;
@@ -56,8 +58,8 @@ bool appendInstallerLog(const QByteArray& line)
 
 void saveInstallationState(const QString& state)
 {
-    QDir().mkpath(QStringLiteral("/var/log/squiddy"));
-    QSaveFile file(QStringLiteral("/var/log/squiddy/installation-state"));
+    QDir().mkpath(SquiddyLog::directory());
+    QSaveFile file(SquiddyLog::directory() + QStringLiteral("/installation-state"));
     if (file.open(QIODevice::WriteOnly)) {
         file.write(state.toUtf8());
         file.commit();
@@ -519,9 +521,9 @@ void InstallerHelper::logInstallerMessage(const QString& message)
             written = m_userLog.isValid()
                 && SquiddyLog::append(m_userLog.fileDescriptor(), line.constData(), static_cast<std::size_t>(line.size()));
         }
-        Q_EMIT InstallerLogMessage(QString::fromUtf8(line).trimmed(), m_useUserLog);
+        Q_EMIT InstallerLogMessage(QString::fromUtf8(line).trimmed(), m_useUserLog && written);
         if (!written)
-            Q_EMIT InstallerLogMessage(tr("Could not write the installer log to either log file."), m_useUserLog);
+            Q_EMIT InstallerLogMessage(tr("Could not write the installer log to either log file."), false);
     }, Qt::AutoConnection);
 }
 
@@ -535,10 +537,21 @@ void InstallerHelper::StopInstallation()
     logInstallerMessage(tr("Stop requested; waiting for the current phase to finish."));
 }
 
+void InstallerHelper::RestartAfterInstallation()
+{
+    if (!calledFromDBus() || m_installationActive || m_restartCaller.isEmpty()
+        || message().service() != m_restartCaller) {
+        sendErrorReply(QDBusError::AccessDenied, tr("Only the installer that completed installation may restart the computer."));
+        return;
+    }
+    if (!QProcess::startDetached(QStringLiteral("/sbin/reboot"), QStringList{}))
+        sendErrorReply(QDBusError::Failed, tr("Could not start the restart command."));
+}
+
 QString InstallerHelper::PreviousInterruption()
 {
     if (m_installationActive) return {};
-    QFile file(QStringLiteral("/var/log/squiddy/installation-state"));
+    QFile file(SquiddyLog::directory() + QStringLiteral("/installation-state"));
     if (!file.open(QIODevice::ReadOnly)) return {};
     const QString state = QString::fromUtf8(file.readAll());
     return state.startsWith(QStringLiteral("Complete")) ? QString() : state;
@@ -654,6 +667,7 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
     m_useUserLog = false;
     m_installationActive = true;
     m_installationCaller = caller;
+    m_restartCaller.clear();
     m_stopRequested.store(false);
     findChild<QDBusServiceWatcher*>()->setWatchedServices({caller});
     auto* busInterface = connection().interface();
@@ -729,6 +743,7 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
         QMetaObject::invokeMethod(self.data(), [self, success, error] {
             if (self) {
                 self->m_installationActive = false;
+                self->m_restartCaller = success ? self->m_installationCaller : QString();
                 self->m_installationCaller.clear();
                 self->findChild<QDBusServiceWatcher*>()->setWatchedServices({});
                 self->m_userLog = QDBusUnixFileDescriptor();

@@ -190,8 +190,8 @@ bool selectKernel(const QString& root, QString* error)
     bool vendorFound = false;
     bool flagsFound = false;
     QTextStream stream(&cpuInfo);
-    while (!stream.atEnd() && (!vendorFound || !flagsFound)) {
-        const QString line = stream.readLine();
+    QString line;
+    while ((!vendorFound || !flagsFound) && stream.readLineInto(&line)) {
         const qsizetype colon = line.indexOf(QLatin1Char(':'));
         if (colon < 0)
             continue;
@@ -1305,6 +1305,8 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         if (!chrootRun(root, {QStringLiteral("/usr/bin/linker")}, {}, error)
             || !runPath(QStringLiteral("rm"), {root + QStringLiteral("/usr/bin/linker")}, {}, nullptr, error)
             || !selectKernel(root, error)
+            || !chrootRun(root, {QStringLiteral("/usr/sbin/plymouth-set-default-theme"),
+                QStringLiteral("bgrt")}, {}, error)
             || !writeFile(root + QStringLiteral("/etc/initramfs-tools/conf.d/nitrux-initramfs.conf"),
                           encryptRoot ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/update-initramfs"), QStringLiteral("-u"), QStringLiteral("-k"), QStringLiteral("all")}, {}, error)) break;
@@ -1334,10 +1336,11 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         setGrubValue(QStringLiteral("GRUB_DISABLE_SUBMENU"), QStringLiteral("true"));
         setGrubValue(QStringLiteral("GRUB_ENABLE_CRYPTODISK"), QStringLiteral("true"));
         setGrubValue(QStringLiteral("GRUB_RECORDFAIL_TIMEOUT"), QStringLiteral("0"));
-        setGrubValue(QStringLiteral("GRUB_TERMINAL_OUTPUT"), QStringLiteral("\"console\""));
+        setGrubValue(QStringLiteral("GRUB_TERMINAL_OUTPUT"), QStringLiteral("\"gfxterm\""));
+        setGrubValue(QStringLiteral("GRUB_THEME"), QStringLiteral("\"/usr/share/grub/themes/nitrux/theme.txt\""));
         setGrubValue(QStringLiteral("GRUB_TIMEOUT"), QStringLiteral("0"));
         setGrubValue(QStringLiteral("GRUB_TIMEOUT_STYLE"), QStringLiteral("\"countdown\""));
-        setGrubValue(QStringLiteral("GRUB_CMDLINE_LINUX_DEFAULT"), QStringLiteral("\"amd_prefcore=enabled amd_pstate=active amdgpu.cik_support=1 amdgpu.ppfeaturemask=0xffffffff amdgpu.si_support=1 amdgpu.vm_update_mode=3 apparmor=1 audit=0 fsck.mode=skip hardened_usercopy=1 init_on_free=1 intel_iommu=on intel_pstate=enable kfence=off libahci.ignore_sss=1 lsm=capability,yama,bpf,apparmor,landlock modprobe.blacklist=iTCO_wdt,sp5100_tco nosgx nvidia_drm.modeset=1 nvme_core.default_ps_max_latency_us=0 nvme_core.multipath=Y overlayroot=tmpfs:swap=1,recurse=0 page_alloc.shuffle=1 pti=on quiet radeon.cik_support=0 radeon.si_support=0 randomize_kstack_offset=1 rcu_nocbs=all rcupdate.rcu_expedited=1 slab_nomerge usbcore.autosuspend=-1 vdso32=0 vsyscall=none vt.global_cursor_default=0 xhci_hcd.quirks=270336 zswap.compressor=zstd zswap.enabled=1 zswap.max_pool_percent=20 zswap.zpool=zsmalloc\""));
+        setGrubValue(QStringLiteral("GRUB_CMDLINE_LINUX_DEFAULT"), QStringLiteral("\"amd_prefcore=enabled amd_pstate=active amdgpu.cik_support=1 amdgpu.ppfeaturemask=0xffffffff amdgpu.si_support=1 amdgpu.vm_update_mode=3 apparmor=1 audit=0 fsck.mode=skip hardened_usercopy=1 init_on_free=1 intel_iommu=on intel_pstate=enable kfence=off libahci.ignore_sss=1 lsm=capability,yama,bpf,apparmor,landlock modprobe.blacklist=iTCO_wdt,sp5100_tco nosgx nvidia_drm.modeset=1 nvme_core.default_ps_max_latency_us=0 nvme_core.multipath=Y overlayroot=tmpfs:swap=1,recurse=0 page_alloc.shuffle=1 pti=on quiet radeon.cik_support=0 radeon.si_support=0 randomize_kstack_offset=1 rcu_nocbs=all rcupdate.rcu_expedited=1 slab_nomerge splash usbcore.autosuspend=-1 vdso32=0 vsyscall=none vt.global_cursor_default=0 xhci_hcd.quirks=270336 zswap.compressor=zstd zswap.enabled=1 zswap.max_pool_percent=20 zswap.zpool=zsmalloc\""));
         if (!writeFile(grubDefaults, grub.toUtf8(), error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/grub-install"), QStringLiteral("--target=x86_64-efi"),
                 QStringLiteral("--efi-directory=/boot/efi"), QStringLiteral("--bootloader-id=Nitrux"),

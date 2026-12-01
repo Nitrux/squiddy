@@ -9,7 +9,6 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QProcess>
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusPendingCallWatcher>
@@ -79,19 +78,14 @@ void PrivilegedInstallerClient::restartAfterInstallation()
 {
     if (!m_installationFinished || !m_installationSucceeded || m_busy)
         return;
-    auto* process = new QProcess(this);
-    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
-        if (error == QProcess::FailedToStart) {
-            setStatusMessage(tr("Could not start restart authorization."));
-            process->deleteLater();
-        }
+    QDBusInterface helper(serviceName, objectPath, interfaceName, QDBusConnection::systemBus());
+    auto* watcher = new QDBusPendingCallWatcher(helper.asyncCall(QStringLiteral("RestartAfterInstallation")), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        const QDBusPendingReply<> reply = *watcher;
+        if (reply.isError())
+            setStatusMessage(tr("The restart request did not complete: %1").arg(reply.error().message()));
+        watcher->deleteLater();
     });
-    connect(process, &QProcess::finished, this, [this, process](int code, QProcess::ExitStatus status) {
-        if (code != 0 || status != QProcess::NormalExit)
-            setStatusMessage(tr("The restart request did not complete."));
-        process->deleteLater();
-    });
-    process->start(QStringLiteral("/usr/bin/pkexec"), {QStringLiteral("/sbin/reboot")});
 }
 
 void PrivilegedInstallerClient::requestStop()
@@ -123,7 +117,7 @@ void PrivilegedInstallerClient::beginInstall()
         return;
     }
 
-    m_installerLogPath = QStringLiteral("/var/log/squiddy/installer.log");
+    m_installerLogPath = SquiddyLog::path();
     m_busy = true;
     m_installationFinished = false;
     m_installationSucceeded = false;
@@ -241,12 +235,16 @@ void PrivilegedInstallerClient::appendUserInstallerLog(const QString& line)
     Q_EMIT statusChanged();
 }
 
-void PrivilegedInstallerClient::receiveInstallerLog(const QString& line, bool usingUserLog)
+void PrivilegedInstallerClient::receiveInstallerLog(const QString& line, bool userLogWritten)
 {
-    m_installerLogPath = usingUserLog
+    m_installerLogPath = userLogWritten
         ? QDir::home().filePath(QStringLiteral(".squiddy/installer.log"))
-        : QStringLiteral("/var/log/squiddy/installer.log");
+        : SquiddyLog::path();
     m_progressLog.append(line);
+    // Keep a user-owned copy even when the system log succeeds. If the helper
+    // already appended through our descriptor, avoid writing the same line twice.
+    if (!userLogWritten)
+        appendUserInstallerLog(line + QLatin1Char('\n'));
     Q_EMIT statusChanged();
 }
 
@@ -271,5 +269,7 @@ void PrivilegedInstallerClient::setStatusMessage(const QString& message)
         return;
     m_statusMessage = message;
     m_progressLog.append(message);
+    appendUserInstallerLog(QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)
+        + QLatin1Char(' ') + message + QLatin1Char('\n'));
     Q_EMIT statusChanged();
 }

@@ -131,6 +131,8 @@ StepCard {
         iconSource: "text-x-generic"
         label1.text: qsTr("Installer log")
         label2.text: privilegedInstaller.installerLogPath
+            .replace(/^\/var\//, "/System/Variable/")
+            .replace(/^\/home\//, "/Users/")
         label2.wrapMode: Text.Wrap
     }
 }

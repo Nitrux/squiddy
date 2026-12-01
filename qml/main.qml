@@ -65,10 +65,12 @@ Maui.ApplicationWindow {
         id: interruptionDialog
         title: qsTr("Previous Installation Interrupted")
         template.label2.textFormat: Text.RichText
-        message: qsTr("The previous installation did not finish. The target may be incomplete or unable to boot.<br><br>Review the disk before installing again.<br><br>Last saved state:<br><tt>%1</tt><br><br>Log:<br>/var/log/squiddy/installer.log")
+        message: qsTr("The previous installation did not finish. The target may be incomplete or unable to boot.<br><br>Review the disk before installing again.<br><br>Last saved state:<br><tt>%1</tt><br><br>Log:<br>%2")
             .arg(privilegedInstaller.previousInterruption
                 .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/\n/g, "<br>"))
+            .arg(privilegedInstaller.installerLogPath
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"))
         standardButtons: Dialog.Ok
     }
     Connections {
