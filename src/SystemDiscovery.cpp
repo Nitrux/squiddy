@@ -551,3 +551,17 @@ bool SystemDiscovery::isSuitableTargetDisk(const QString& devicePath, const QStr
 {
     return isSuitableTargetDiskPath(devicePath, imagePath);
 }
+
+bool SystemDiscovery::isSuitableLvmBootDisk(const QString& devicePath)
+{
+    QString sysfs;
+    if (!isWholeBlockDevice(devicePath, &sysfs)) return false;
+    const QString name = QFileInfo(sysfs).fileName();
+    if (name.startsWith(QStringLiteral("loop")) || name.startsWith(QStringLiteral("ram"))
+        || name.startsWith(QStringLiteral("zram")) || name.startsWith(QStringLiteral("dm-"))
+        || name.startsWith(QStringLiteral("md"))) return false;
+    bool ok = false;
+    const quint64 sectors = readTextFile(sysfs + QStringLiteral("/size")).toULongLong(&ok);
+    return ok && sectors >= 68 && sectors <= std::numeric_limits<quint64>::max() / 512
+        && readTextFile(sysfs + QStringLiteral("/ro")) == QStringLiteral("0");
+}

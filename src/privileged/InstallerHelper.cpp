@@ -5,6 +5,7 @@
 
 #include "../InstallationPlan.h"
 #include "../SystemDiscovery.h"
+#include "../LvmStorage.h"
 #include "InstallationExecutor.h"
 #include "LogFile.h"
 #include "../InstallerLogPaths.h"
@@ -247,12 +248,13 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         || !discovered.locales.contains(locale)
         || !discovered.timeZones.contains(timeZone)
         || !discovered.keyboardLayouts.contains(keyboardLayout)
-        || !discovered.targetDisks.contains(targetDevice))
+        || (partitioningMode != QStringLiteral("lvm") && !discovered.targetDisks.contains(targetDevice)))
         return QObject::tr("The plan no longer matches the live system discovery results.");
 
     if (partitioningMode != QStringLiteral("automated")
         && partitioningMode != QStringLiteral("share")
-        && partitioningMode != QStringLiteral("manual"))
+        && partitioningMode != QStringLiteral("manual")
+        && partitioningMode != QStringLiteral("lvm"))
         return QObject::tr("The partitioning mode is invalid.");
     if (!hasType(payload, QStringLiteral("manualAssignments"), QMetaType::QVariantMap)
         || !hasType(payload, QStringLiteral("manualPartitionLayout"), QMetaType::QVariantList)
@@ -324,7 +326,9 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         return QObject::tr("The user group list does not match the configured Nitrux defaults.");
 
     if (!isWholeBlockDevice(targetDevice)
-        || !SystemDiscovery::isSuitableTargetDisk(targetDevice, imagePath))
+        || (partitioningMode == QStringLiteral("lvm")
+            ? !SystemDiscovery::isSuitableLvmBootDisk(targetDevice)
+            : !SystemDiscovery::isSuitableTargetDisk(targetDevice, imagePath)))
         return QObject::tr("The selected target failed the read-only disk preflight.");
 
     bool encryptSwap = false;
@@ -356,8 +360,9 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     validator.setFullName(fullName);
     validator.setUsername(username);
     validator.setHostname(hostname);
+    if (partitioningMode == QStringLiteral("lvm")) validator.setPartitioningMode(partitioningMode);
     validator.setTargetDisk(targetDevice);
-    validator.setPartitioningMode(partitioningMode);
+    if (partitioningMode != QStringLiteral("lvm")) validator.setPartitioningMode(partitioningMode);
     for (auto it = assignments.cbegin(); it != assignments.cend(); ++it)
         validator.setManualAssignment(it.key(), it.value().toString());
     validator.setManualPartitionLayout(manualLayout);
@@ -569,6 +574,12 @@ QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage()
         return {};
     }
     return QDBusUnixFileDescriptor(image.handle());
+}
+
+QVariantMap InstallerHelper::InspectLvm()
+{
+    if (!calledFromDBus()) return {};
+    return LvmStorage::discover();
 }
 
 QString InstallerHelper::AuthorizeInstall()

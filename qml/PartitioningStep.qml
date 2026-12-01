@@ -19,6 +19,32 @@ ColumnLayout {
 
     function hasAssignment(role) { return assignmentCount(role) > 0 }
 
+    function lvmOptions(role) {
+        const options = [{ text: qsTr("Not assigned"), device: "", reason: "" }]
+        const entries = role === "/boot/efi"
+            ? (installationPlan.targetDiskInfo.partitions || []).filter(partition =>
+                String(partition.typeGuid).toLowerCase() === "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
+                && partition.filesystem === "vfat")
+            : installationPlan.logicalVolumes
+        for (const entry of entries) {
+            options.push({
+                text: qsTr("%1 • %2 GiB%3").arg(entry.device)
+                    .arg((entry.sizeBytes / 1073741824).toFixed(2))
+                    .arg(entry.reason ? " • " + entry.reason : ""),
+                device: entry.device,
+                reason: entry.reason || ""
+            })
+        }
+        return options
+    }
+
+    function assignedDevice(role) {
+        for (const device in installationPlan.manualAssignments) {
+            if (installationPlan.manualAssignments[device] === role) return device
+        }
+        return ""
+    }
+
     function hasShareSource() {
         const info = installationPlan.targetDiskInfo
         return (info.freeExtents || []).some(extent => extent.sizeBytes > 0)
@@ -28,7 +54,7 @@ ColumnLayout {
     function shareAreaOptions() {
         const info = installationPlan.targetDiskInfo
         const options = (info.freeExtents || []).filter(extent => extent.sizeBytes > 0).map(extent => ({
-            text: qsTr("Unallocated · %1 GiB · starts at %2 GiB")
+            text: qsTr("Unallocated • %1 GiB • starts at %2 GiB")
                 .arg((extent.sizeBytes / 1073741824).toFixed(2))
                 .arg((extent.startSector * info.sectorSize / 1073741824).toFixed(2)),
             startSector: extent.startSector,
@@ -40,7 +66,7 @@ ColumnLayout {
             if (!partition.shrinkable)
                 continue
             options.push({
-                text: qsTr("Shrink %1 (%2) · %3 GiB already free after it")
+                text: qsTr("Shrink %1 (%2) • %3 GiB already free after it")
                     .arg(partition.device).arg(partition.filesystem)
                     .arg((partition.followingFreeBytes / 1073741824).toFixed(2)),
                 startSector: partition.followingFreeStartSector,
@@ -91,7 +117,7 @@ ColumnLayout {
         && (installationPlan.partitioningMode !== "share"
             || (installationPlan.targetDiskInfo.gpt === true
                 && partitioningStep.hasShareSource()))
-        && (installationPlan.partitioningMode !== "manual"
+        && ((installationPlan.partitioningMode !== "manual" && installationPlan.partitioningMode !== "lvm")
             || (assignmentCount("/boot/efi") === 1 && assignmentCount("/") === 1
                 && assignmentCount("/home") <= 1 && assignmentCount("/var/lib") <= 1
                 && assignmentCount("swap") <= 1))
@@ -123,8 +149,10 @@ ColumnLayout {
 
             Maui.SectionHeader {
                 Layout.fillWidth: true
-                text1: qsTr("Choose a Disk")
-                text2: qsTr("Writable, unmounted disks are listed.")
+                text1: installationPlan.partitioningMode === "lvm" ? qsTr("Choose an EFI Disk") : qsTr("Choose a Disk")
+                text2: installationPlan.partitioningMode === "lvm"
+                    ? qsTr("Select the GPT disk containing the EFI System Partition. Its partition table will be preserved.")
+                    : qsTr("Writable, unmounted disks are listed.")
                 label2.wrapMode: Text.WordWrap
             }
 
@@ -189,7 +217,6 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        enabled: installationPlan.targetDisk.length > 0
         color: cardPalette.fill
         radius: Maui.Style.radiusV
         border.color: cardPalette.outline
@@ -216,7 +243,9 @@ ColumnLayout {
                     { text: qsTr("Use the whole disk"), value: "automated" },
                     { text: qsTr("Install alongside existing partitions"), value: "share" },
                     { text: qsTr("Manual partitioning"), value: "manual" }
-                ]
+                ].concat(installationPlan.debugMode ? [] : [
+                    { text: qsTr("Use existing LVM logical volumes"), value: "lvm" }
+                ])
                 textRole: "text"
                 valueRole: "value"
                 currentIndex: model.findIndex(choice => choice.value === installationPlan.partitioningMode)
@@ -232,8 +261,97 @@ ColumnLayout {
 
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
+                visible: installationPlan.partitioningMode === "lvm"
+                flat: false
+                iconSource: "drive-harddisk"
+                label1.text: qsTr("Existing Logical Volumes")
+                label2.text: qsTr("Selected logical volumes will be formatted. Unselected volumes, volume groups, and the EFI filesystem will be preserved. Only unencrypted linear or striped volumes are supported.")
+                label2.wrapMode: Text.WordWrap
+                Button {
+                    text: qsTr("Refresh Volumes")
+                    onClicked: installationPlan.refreshLogicalVolumes()
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                visible: installationPlan.partitioningMode === "lvm" && installationPlan.lvmDiscoveryError.length > 0
+                flat: false
+                iconSource: "emblem-error"
+                label1.text: qsTr("LVM discovery failed")
+                label2.text: installationPlan.lvmDiscoveryError
+                label2.font: Maui.Style.monospacedFont
+                label2.wrapMode: Text.WordWrap
+            }
+
+            Repeater {
+                model: installationPlan.partitioningMode === "lvm"
+                    ? ["/boot/efi", "/", "/home", "/var/lib", "swap"] : []
+                delegate: Maui.FlexSectionItem {
+                    required property string modelData
+                    Layout.fillWidth: true
+                    enabled: installationPlan.targetDisk.length > 0
+                    flat: true
+                    label1.text: modelData === "swap" ? qsTr("Swap logical volume") : modelData
+                    label2.text: modelData === "/boot/efi" ? qsTr("Reuse an existing EFI System Partition without formatting it.")
+                        : modelData === "/" ? qsTr("Required. Format this logical volume as XFS.")
+                        : modelData === "swap" ? qsTr("Optional. Choose a volume and select volume swap below.")
+                        : qsTr("Optional. Format as F2FS, or leave unassigned to keep this directory on root.")
+                    label2.wrapMode: Text.WordWrap
+                    ComboBox {
+                        id: lvmDeviceCombo
+                        Layout.fillWidth: true
+                        model: partitioningStep.lvmOptions(modelData)
+                        textRole: "text"
+                        valueRole: "device"
+                        currentIndex: model.findIndex(choice => choice.device === partitioningStep.assignedDevice(modelData))
+                        onActivated: installationPlan.setLvmAssignment(modelData, currentValue)
+                        popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
+                        popupScrollBar: true
+                        delegate: MenuItem {
+                            width: ListView.view.width
+                            text: lvmDeviceCombo.model[index].text
+                            enabled: lvmDeviceCombo.model[index].reason.length === 0
+                            highlighted: lvmDeviceCombo.highlightedIndex === index
+                        }
+                    }
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
+                visible: installationPlan.partitioningMode === "lvm"
+                enabled: installationPlan.targetDisk.length > 0
+                flat: true
+                label1.text: qsTr("Swap")
+                label2.text: qsTr("Choose how to provide swap for this installation.")
+                label2.wrapMode: Text.WordWrap
+                ComboBox {
+                    id: lvmSwapCombo
+                    Layout.fillWidth: true
+                    model: [
+                        { text: qsTr("No swap"), value: "None" },
+                        { text: qsTr("Swap file"), value: "File" },
+                        { text: qsTr("Selected logical volume"), value: "Small" }
+                    ].concat(installationPlan.hibernationAvailable
+                        ? [{ text: qsTr("Hibernation using selected volume"), value: "Suspend" }] : [])
+                    textRole: "text"
+                    valueRole: "value"
+                    currentIndex: model.findIndex(choice => choice.value === installationPlan.swapChoice)
+                    onActivated: installationPlan.swapChoice = currentValue
+                    delegate: MenuItem {
+                        width: ListView.view.width
+                        text: lvmSwapCombo.model[index].text
+                        highlighted: lvmSwapCombo.highlightedIndex === index
+                    }
+                }
+            }
+
+            Maui.FlexSectionItem {
+                Layout.fillWidth: true
                 flat: true
                 visible: installationPlan.partitioningMode === "manual"
+                enabled: installationPlan.targetDisk.length > 0
                 label1.text: qsTr("Manual Partitioning")
                 label2.text: installationPlan.manualPartitionLayout.length > 0
                     ? qsTr("%1 partition entries in the staged layout.")
@@ -251,6 +369,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 flat: true
                 visible: installationPlan.partitioningMode === "share"
+                enabled: installationPlan.targetDisk.length > 0
                 label1.text: qsTr("Installation location")
                 label2.text: qsTr("Choose unallocated space or a partition to shrink.")
                 label2.wrapMode: Text.WordWrap
@@ -295,6 +414,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 flat: true
                 visible: installationPlan.partitioningMode === "share"
+                enabled: installationPlan.targetDisk.length > 0
                 label1.text: qsTr("Space allocated to Nitrux")
                 label2.text: qsTr("%1 MiB selected.").arg(spaceSizeSlider.value)
                 label2.wrapMode: Text.WordWrap
@@ -355,7 +475,8 @@ ColumnLayout {
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
                 flat: true
-                visible: installationPlan.partitioningMode !== "manual"
+                visible: installationPlan.partitioningMode !== "manual" && installationPlan.partitioningMode !== "lvm"
+                enabled: installationPlan.targetDisk.length > 0
                 label1.text: qsTr("Suspend mode")
                 label2.text: qsTr("Choose swap space for suspension or hibernation.")
                 label2.wrapMode: Text.WordWrap
@@ -398,7 +519,7 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         enabled: installationPlan.targetDisk.length > 0
-        visible: installationPlan.partitioningMode !== "manual"
+        visible: installationPlan.partitioningMode !== "manual" && installationPlan.partitioningMode !== "lvm"
         color: cardPalette.fill
         radius: Maui.Style.radiusV
         border.color: cardPalette.outline

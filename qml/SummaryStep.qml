@@ -142,7 +142,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
-                label1.text: qsTr("Target disk")
+                label1.text: installationPlan.partitioningMode === "lvm" ? qsTr("EFI disk") : qsTr("Target disk")
                 label2.text: installationPlan.targetDisk || qsTr("Not selected")
                 label2.wrapMode: Text.Wrap
             }
@@ -151,7 +151,8 @@ ColumnLayout {
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
                 label1.text: qsTr("Partitioning")
-                label2.text: installationPlan.partitioningMode === "automated" ? qsTr("Use the whole disk")
+                label2.text: installationPlan.partitioningMode === "lvm" ? qsTr("Use existing LVM logical volumes")
+                    : installationPlan.partitioningMode === "automated" ? qsTr("Use the whole disk")
                     : (installationPlan.partitioningMode === "share" ? qsTr("Install alongside existing partitions")
                         : qsTr("Manual partitioning"))
                 label2.wrapMode: Text.Wrap
@@ -161,9 +162,12 @@ ColumnLayout {
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
                 visible: installationPlan.partitioningMode !== "manual"
-                label1.text: qsTr("Suspend mode")
+                label1.text: installationPlan.partitioningMode === "lvm" ? qsTr("Swap") : qsTr("Suspend mode")
                 label2.text: installationPlan.swapChoice === "Suspend"
-                    ? qsTr("Hibernation") : qsTr("Suspension")
+                    ? qsTr("Hibernation") : installationPlan.partitioningMode === "lvm"
+                        ? (installationPlan.swapChoice === "File" ? qsTr("Swap file")
+                            : installationPlan.swapChoice === "None" ? qsTr("No swap") : qsTr("Logical volume"))
+                        : qsTr("Suspension")
                 label2.wrapMode: Text.Wrap
             }
             Maui.SectionItem {
@@ -172,6 +176,7 @@ ColumnLayout {
                 flat: true
                 label1.text: qsTr("Encryption")
                 label2.text: {
+                    if (installationPlan.partitioningMode === "lvm") return qsTr("Off")
                     if (installationPlan.partitioningMode !== "manual")
                         return installationPlan.encryptInstallation
                             ? qsTr("All Nitrux partitions encrypted; EFI remains unencrypted.")
@@ -184,17 +189,6 @@ ColumnLayout {
                     return encryptedRoles.length > 0
                         ? qsTr("Encrypted: %1").arg(encryptedRoles.join(", ")) : qsTr("Off")
                 }
-                label2.wrapMode: Text.Wrap
-            }
-            Maui.SectionItem {
-                Layout.fillWidth: true
-                Layout.preferredWidth: Maui.Style.units.gridUnit * 16
-                flat: true
-                visible: !installationPlan.debugMode && installationPlan.targetDiskBytes > 0
-                label1.text: qsTr("Selected disk geometry")
-                label2.text: qsTr("%1 GiB total; %2-byte logical sectors")
-                    .arg((installationPlan.targetDiskBytes / 1073741824).toFixed(2))
-                    .arg(installationPlan.logicalBlockSize)
                 label2.wrapMode: Text.Wrap
             }
             Maui.SectionItem {
@@ -220,8 +214,24 @@ ColumnLayout {
                 label2.wrapMode: Text.Wrap
             }
 
+            Repeater {
+                model: installationPlan.partitioningMode === "lvm" ? installationPlan.storageLayout : []
+                delegate: Maui.SectionItem {
+                    required property var modelData
+                    Layout.fillWidth: true
+                    Layout.columnSpan: reviewGrid.columns
+                    flat: true
+                    label1.text: modelData.mountPoint + " • " + modelData.device
+                    label2.text: qsTr("%1 GiB • %2 • %3")
+                        .arg((modelData.sizeBytes / 1073741824).toFixed(2))
+                        .arg(modelData.filesystem).arg(modelData.note)
+                    label2.wrapMode: Text.Wrap
+                }
+            }
+
             ColumnLayout {
                 id: partitionMap
+                visible: installationPlan.partitioningMode !== "lvm"
                 Layout.columnSpan: reviewGrid.columns
                 Layout.fillWidth: true
                 Layout.leftMargin: storageHeader.leftPadding
@@ -295,7 +305,7 @@ ColumnLayout {
                                     wrapMode: Text.Wrap
                                     textFormat: Text.PlainText
                                     text: [modelData.label || modelData.filesystemLabel || modelData.device,
-                                        [modelData.mountPoint, modelData.filesystem].filter(value => value).join(" · "),
+                                        [modelData.mountPoint, modelData.filesystem].filter(value => value).join(" • "),
                                         modelData.sizeBytes < 1073741824
                                             ? qsTr("%1 MiB").arg(Math.round(modelData.sizeBytes / 1048576))
                                             : qsTr("%1 GiB").arg((modelData.sizeBytes / 1073741824).toFixed(2))]
@@ -312,7 +322,9 @@ ColumnLayout {
             Layout.fillWidth: true
             visible: !installationPlan.debugMode
             checked: installationPlan.acknowledgeDiskErasure
-            text: installationPlan.partitioningMode === "automated"
+            text: installationPlan.partitioningMode === "lvm"
+                ? qsTr("I understand that installing will format the selected logical volumes and install boot files on the selected EFI partition.")
+                : installationPlan.partitioningMode === "automated"
                 ? qsTr("I understand that installing will erase all data on %1.")
                     .arg(installationPlan.targetDisk || qsTr("the selected disk"))
                 : (installationPlan.partitioningMode === "share"

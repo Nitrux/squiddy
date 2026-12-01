@@ -24,6 +24,7 @@ public:
 public Q_SLOTS:
     QDBusUnixFileDescriptor OpenLiveImage();
     QString AuthorizeInstall();
+    QVariantMap InspectLvm();
     void StopInstallation();
     void RestartAfterInstallation();
     QString PreviousInterruption();

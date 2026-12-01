@@ -46,7 +46,9 @@ public:
     static QDBusUnixFileDescriptor restrictedImage(const QString& path);
     static bool imageReadable(const QString& path);
     static bool isSuitableTargetDisk(const QString& devicePath, const QString& imagePath = {});
-    static QVariantMap inspectTargetDisk(const QString& devicePath, const QString& imagePath = {});
+    static bool isSuitableLvmBootDisk(const QString& devicePath);
+    static QVariantMap inspectTargetDisk(const QString& devicePath, const QString& imagePath = {},
+                                         bool lvmBootDisk = false);
     static StoragePreflightResult preflightStorage(const QString& devicePath,
                                                    const QString& imagePath,
                                                    const QString& imageFormat,

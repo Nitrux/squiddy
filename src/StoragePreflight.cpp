@@ -2,6 +2,7 @@
 // Copyright 2026 Nitrux
 
 #include "SystemDiscovery.h"
+#include "LvmStorage.h"
 
 #include <QDir>
 #include <QDirIterator>
@@ -309,9 +310,9 @@ QVariantMap partitionRow(int partitionNumber, const QString& typeGuid,
 
 } // namespace
 
-QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const QString& imagePath)
+QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const QString& imagePath, bool lvmBootDisk)
 {
-    if (!isSuitableTargetDisk(devicePath, imagePath))
+    if (lvmBootDisk ? !isSuitableLvmBootDisk(devicePath) : !isSuitableTargetDisk(devicePath, imagePath))
         return {};
     const QString canonical = QFileInfo(devicePath).canonicalFilePath();
     const QString name = QFileInfo(canonical).fileName();
@@ -613,7 +614,13 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         return result;
     }
 
-    if (!isSuitableTargetDisk(devicePath, imagePath)) {
+    const bool lvmMode = partitioningMode == QStringLiteral("lvm");
+    const QVariantMap lvmDiscovery = lvmMode ? LvmStorage::discover() : QVariantMap{};
+    if (lvmMode && !lvmDiscovery.value(QStringLiteral("error")).toString().isEmpty()) {
+        result.errors.append(lvmDiscovery.value(QStringLiteral("error")).toString());
+        return result;
+    }
+    if (lvmMode ? !isSuitableLvmBootDisk(devicePath) : !isSuitableTargetDisk(devicePath, imagePath)) {
         result.errors.append(QObject::tr("The selected disk is no longer a writable, unmounted whole disk."));
         return result;
     }
@@ -664,7 +671,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     if (encryptRoot || encryptHome || encryptVarLib || encryptSwap)
         addMissingTool(&result.errors, QStringLiteral("cryptsetup"), QObject::tr("LUKS2 encryption"));
     if (swapChoice == QStringLiteral("Small") || swapChoice == QStringLiteral("Suspend")
-        || (partitioningMode == QStringLiteral("manual")
+        || ((partitioningMode == QStringLiteral("manual") || lvmMode)
             && manualAssignments.values().contains(QVariant(QStringLiteral("swap"))))) {
         addMissingTool(&result.errors, QStringLiteral("mkswap"), QObject::tr("swap creation"));
         addMissingTool(&result.errors, QStringLiteral("swapon"), QObject::tr("swap activation"));
@@ -691,7 +698,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                                       QStringLiteral("/home"), QStringLiteral("/var/lib"),
                                       QStringLiteral("swap")};
     static const QRegularExpression labelPattern(QStringLiteral("^[A-Za-z0-9_]{1,11}$"));
-    if (partitioningMode == QStringLiteral("manual")) {
+    if (partitioningMode == QStringLiteral("manual") || lvmMode) {
         for (const QString& role : roles) {
             if (manualAssignments.values().contains(QVariant(role))
                 && !labelPattern.match(partitionLabels.value(role).toString()).hasMatch())
@@ -704,7 +711,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     const quint64 configuredDiskMinimum = quint64(15) * GiB + quint64(21) * (GiB / 100);
     const quint64 imageRootMinimum = result.imageRootBytes > std::numeric_limits<quint64>::max() - 600 * MiB
         ? std::numeric_limits<quint64>::max() : result.imageRootBytes + 600 * MiB;
-    if (result.diskBytes < configuredDiskMinimum) {
+    if (!lvmMode && result.diskBytes < configuredDiskMinimum) {
         result.errors.append(QObject::tr("Installation requires at least 15.21 GiB of disk space."));
         return result;
     }
@@ -714,7 +721,115 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     const quint64 varLibRequired = result.imageVarLibBytes > std::numeric_limits<quint64>::max() - GiB
         ? std::numeric_limits<quint64>::max() : result.imageVarLibBytes + GiB;
 
-    const QVariantMap diskInfo = inspectTargetDisk(devicePath, imagePath);
+    QVariantMap diskInfo;
+    if (lvmMode) {
+        for (const auto& value : lvmDiscovery.value(QStringLiteral("bootDisks")).toList()) {
+            const auto disk = value.toMap();
+            if (disk.value(QStringLiteral("device")).toString() == devicePath) diskInfo = disk;
+        }
+    } else {
+        diskInfo = inspectTargetDisk(devicePath, imagePath);
+    }
+    if (lvmMode) {
+        if (!diskInfo.value(QStringLiteral("gpt")).toBool() || !manualPartitionLayout.isEmpty()
+            || encryptRoot || encryptHome || encryptVarLib || encryptSwap
+            || (swapChoice != QStringLiteral("None") && swapChoice != QStringLiteral("File")
+                && swapChoice != QStringLiteral("Small") && swapChoice != QStringLiteral("Suspend"))) {
+            result.errors.append(QObject::tr("LVM installation requires an existing GPT EFI disk, unchanged volume layouts, and no additional LUKS encryption."));
+            return result;
+        }
+        addMissingTool(&result.errors, QStringLiteral("lvm"), QObject::tr("logical-volume installation"));
+        const auto volumes = lvmDiscovery.value(QStringLiteral("volumes")).toList();
+        QSet<QString> selectedRoles;
+        quint64 selectedBytes = 0;
+        for (auto it = manualAssignments.cbegin(); it != manualAssignments.cend(); ++it) {
+            const QString role = it.value().toString();
+            if (!roles.contains(role) || selectedRoles.contains(role)) {
+                result.errors.append(QObject::tr("Assign each installation role to exactly one device."));
+                return result;
+            }
+            QVariantMap entry;
+            if (role == QStringLiteral("/boot/efi")) {
+                for (const auto& value : diskInfo.value(QStringLiteral("partitions")).toList()) {
+                    const auto partition = value.toMap();
+                    if (partition.value(QStringLiteral("device")).toString() == it.key()) entry = partition;
+                }
+                QString error;
+                if (entry.isEmpty() || entry.value(QStringLiteral("typeGuid")).toString().toLower()
+                        != QStringLiteral("c12a7328-f81f-11d2-ba4b-00a0c93ec93b")
+                    || entry.value(QStringLiteral("filesystem")).toString() != QStringLiteral("vfat")
+                    || !LvmStorage::unusedBlockDevice(it.key(), &error)) {
+                    result.errors.append(error.isEmpty()
+                        ? QObject::tr("Select an unused FAT EFI System Partition on the selected disk.") : error);
+                    return result;
+                }
+            } else {
+                for (const auto& value : volumes) {
+                    const auto volume = value.toMap();
+                    if (volume.value(QStringLiteral("device")).toString() == it.key()) entry = volume;
+                }
+                QString error;
+                if (entry.isEmpty() || !LvmStorage::validateVolume(entry, false, &error)) {
+                    result.errors.append(error.isEmpty() ? QObject::tr("A selected logical volume is unavailable.") : error);
+                    return result;
+                }
+            }
+            const quint64 size = entry.value(QStringLiteral("sizeBytes")).toULongLong();
+            quint64 minimum = role == QStringLiteral("/boot/efi") ? 100 * MiB
+                : role == QStringLiteral("/") ? rootRequired
+                : role == QStringLiteral("/home") ? homeRequired
+                : role == QStringLiteral("/var/lib") ? varLibRequired : MiB;
+            if (role == QStringLiteral("swap") && swapChoice == QStringLiteral("Suspend"))
+                minimum = alignUp(totalRam + totalRam / 10, Alignment);
+            if (size < minimum || size > std::numeric_limits<quint64>::max() - selectedBytes) {
+                result.errors.append(QObject::tr("The selected device for %1 is too small or has an invalid size.").arg(role));
+                return result;
+            }
+            selectedBytes += size;
+            const QString filesystem = role == QStringLiteral("/boot/efi") ? QStringLiteral("vfat")
+                : role == QStringLiteral("/") ? QStringLiteral("xfs")
+                : role == QStringLiteral("swap") ? QStringLiteral("swap") : QStringLiteral("f2fs");
+            QVariantMap row = partitionRow(role == QStringLiteral("/boot/efi")
+                    ? entry.value(QStringLiteral("partitionNumber")).toInt() : 0,
+                entry.value(QStringLiteral("typeGuid")).toString(), partitionLabels.value(role).toString(),
+                role, filesystem, entry.value(QStringLiteral("startSector")).toULongLong() * result.logicalBlockSize,
+                size, result.logicalBlockSize, 0, minimum, false,
+                role == QStringLiteral("/home") || role == QStringLiteral("/var/lib"));
+            row.insert(QStringLiteral("device"), it.key());
+            row.insert(QStringLiteral("action"), role == QStringLiteral("/boot/efi") ? QStringLiteral("keep") : QStringLiteral("format"));
+            if (role == QStringLiteral("/boot/efi")) {
+                row.insert(QStringLiteral("partitionUuid"), entry.value(QStringLiteral("uuid")));
+                row.insert(QStringLiteral("tableId"), diskInfo.value(QStringLiteral("tableId")));
+                row.insert(QStringLiteral("note"), QObject::tr("Reuse the EFI filesystem without formatting it."));
+            } else {
+                row.insert(QStringLiteral("logicalVolume"), entry);
+                row.insert(QStringLiteral("note"), QObject::tr("Format this existing logical volume; preserve the volume group."));
+            }
+            result.layout.append(row);
+            selectedRoles.insert(role);
+        }
+        if (!selectedRoles.contains(QStringLiteral("/boot/efi")) || !selectedRoles.contains(QStringLiteral("/")))
+            result.errors.append(QObject::tr("Select an EFI System Partition and a root logical volume."));
+        if (selectedBytes < configuredDiskMinimum)
+            result.errors.append(QObject::tr("The selected devices must provide at least 15.21 GiB of installation space."));
+        const quint64 homeOnRoot = selectedRoles.contains(QStringLiteral("/home")) ? 0 : homeRequired;
+        const quint64 varOnRoot = selectedRoles.contains(QStringLiteral("/var/lib")) ? 0 : varLibRequired;
+        const quint64 swapOnRoot = swapChoice == QStringLiteral("File") ? 512 * MiB : 0;
+        for (const auto& value : result.layout) {
+            const auto row = value.toMap();
+            if (row.value(QStringLiteral("mountPoint")).toString() != QStringLiteral("/")) continue;
+            const quint64 size = row.value(QStringLiteral("sizeBytes")).toULongLong();
+            if (rootRequired > size || homeOnRoot > size - rootRequired
+                || varOnRoot > size - rootRequired - homeOnRoot
+                || swapOnRoot > size - rootRequired - homeOnRoot - varOnRoot)
+                result.errors.append(QObject::tr("The root logical volume is too small for directories kept on it."));
+        }
+        if (selectedRoles.contains(QStringLiteral("swap"))
+            != (swapChoice == QStringLiteral("Small") || swapChoice == QStringLiteral("Suspend")))
+            result.errors.append(QObject::tr("Assign a swap logical volume only when volume swap is selected."));
+        result.valid = result.errors.isEmpty();
+        return result;
+    }
     if ((partitioningMode == QStringLiteral("manual") && swapChoice != QStringLiteral("None"))
         || (partitioningMode != QStringLiteral("manual")
             && swapChoice != QStringLiteral("Small") && swapChoice != QStringLiteral("Suspend"))) {

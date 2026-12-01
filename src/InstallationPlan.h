@@ -20,6 +20,7 @@ enum class ImageFormat {
 enum class PartitioningMode {
     Automated,
     Shared,
+    Lvm,
     Manual
 };
 
@@ -116,6 +117,8 @@ class InstallationPlanController final : public QObject
     Q_PROPERTY(QString hostname READ hostname WRITE setHostname NOTIFY planChanged)
     Q_PROPERTY(QString targetDisk READ targetDisk WRITE setTargetDisk NOTIFY planChanged)
     Q_PROPERTY(QVariantMap targetDiskInfo READ targetDiskInfo NOTIFY planChanged)
+    Q_PROPERTY(QVariantList logicalVolumes READ logicalVolumes NOTIFY choicesChanged)
+    Q_PROPERTY(QString lvmDiscoveryError READ lvmDiscoveryError NOTIFY choicesChanged)
     Q_PROPERTY(QVariantMap manualAssignments READ manualAssignments NOTIFY planChanged)
     Q_PROPERTY(QVariantList manualPartitionLayout READ manualPartitionLayout NOTIFY planChanged)
     Q_PROPERTY(QVariantMap partitionLabels READ partitionLabels NOTIFY planChanged)
@@ -209,6 +212,10 @@ public:
     QString targetDisk() const;
     void setTargetDisk(const QString& value);
     QVariantMap targetDiskInfo() const;
+    QVariantList logicalVolumes() const;
+    QString lvmDiscoveryError() const;
+    Q_INVOKABLE void refreshLogicalVolumes();
+    Q_INVOKABLE void setLvmAssignment(const QString& role, const QString& device);
     QVariantMap manualAssignments() const;
     QVariantList manualPartitionLayout() const;
     Q_INVOKABLE void setManualPartitionLayout(const QVariantList& layout);
@@ -307,6 +314,7 @@ private:
     QString m_hostname;
     QString m_targetDisk;
     QVariantMap m_targetDiskInfo;
+    QVariantMap m_lvmDiscovery;
     QVariantMap m_manualAssignments;
     QVariantList m_manualPartitionLayout;
     QVariantMap m_partitionLabels{
