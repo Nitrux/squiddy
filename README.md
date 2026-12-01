@@ -1,32 +1,36 @@
 # Squiddy | [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
-A straightforward installer for **[Nitrux](https://nxos.org/)**.
+A modern, simple, focused installer designed specifically for **[Nitrux](https://nxos.org/)**.
 
-# Introduction
+## Introduction
 
-Squiddy is the graphical installer for Nitrux built with **[MauiKit](https://mauikit.org/)**. It guides users through system setup and installation.
+Squiddy is a graphical installer for Nitrux built with **[MauiKit](https://mauikit.org/)**. It guides users through system setup and installation with a clean, native UI.
+
+It is developed strictly as a single-purpose utility: an installer, not a universal framework, and built for a modern system architecture without any legacy baggage.
+
+![Squiddy](https://nxos.org/wp-content/uploads/2026/12/screenshot-20261201-015604.png)
+> Squiddy, an installer for Nitrux.
 
 > [!WARNING]
-> Squiddy primarily targets Nitrux OS, and using this utility in other distributions may or may not work. Compatibility with other distributions is incidental, not intentional.
+> Squiddy is intended to work exclusively in Nitrux OS, and using this installer in other distributions is not supported. Please do not open issues regarding this use case; they will be closed.
 
 ## Features
 
-- Guided setup:
-  - Select language, locale, and keyboard settings.
-  - Create a user account and configure login options.
-  - Select an installation disk and review the proposed storage layout.
-
-- Installation checks:
-  - Check GPT disk suitability and installation requirements before writing.
+  - Designed specifically for the Nitrux architecture using pure C++ direct calls to specialized tooling and MauiKit; no legacy QtWidgets, KPMCore, or any Python/C++ interop.
+  - Guided setup for installation, including suspend options, encryption, and recommended partitioning schemes.
+  - Check installation requirements before committing changes to the disk.
   - Support Nitrux images using DwarFS or SquashFS.
-
-- Secure authorization:
-  - Run the graphical installer as the logged-in user.
-  - Use Polkit to authorize installation.
+  - Use Polkit to authorize installation instead of plain `sudo`.
+  - No support for Legacy items; neither BIOS firmware nor MBR disks are supported.
+  - Optimized for OpenRC; no systemd support.
+  - Build-time optimizations for x86-64-v3 and support for ARM64 builds.
+  - Automatic optimized kernel selection depending on the CPU vendor.
+  - Support for RAID arrays as installation targets.
+  - Fully integrated support for Secure Boot with Nitrux.
 
 ## Requirements
 
-- Nitrux 7.1.0 and newer.
+- Nitrux 7.1.0 or newer.
 
 ### Runtime Requirements
 
