@@ -27,8 +27,18 @@ StepCard {
     readonly property bool mockFinished: mockStopped || completedPhases === phases.length
     readonly property int percent: installationPlan.debugMode
         ? Math.round(100 * completedPhases / phases.length) : privilegedInstaller.progressPercent
+    property real interpolatedPercent: 0
+    readonly property bool progressSucceeded: installationPlan.debugMode
+        ? mockFinished && !mockStopped : privilegedInstaller.installationSucceeded
+    readonly property real displayedPercent: progressSucceeded ? 100
+        : Math.min(99.9, Math.max(percent, interpolatedPercent))
+    readonly property real nextProgressMilestone: installationPlan.debugMode
+        ? Math.min(100, 100 * (completedPhases + 1) / phases.length)
+        : ([2, 8, 15, 22, 42, 61, 72, 74, 85, 96, 100].find(value => value > percent) || 100)
+    onPercentChanged: interpolatedPercent = Math.max(interpolatedPercent, Math.min(percent, 99.9))
 
     function resetOutput() {
+        interpolatedPercent = 0
         outputSwitch.checked = false
     }
 
@@ -46,6 +56,19 @@ StepCard {
         onTriggered: {
             root.completedPhases++
             if (root.mockFinished) stop()
+        }
+    }
+
+    Timer {
+        id: progressTimer
+        interval: 1000
+        repeat: true
+        running: (installationPlan.debugMode ? previewTimer.running : privilegedInstaller.busy)
+            && !root.progressSucceeded && root.percent < 100
+        onTriggered: {
+            const ceiling = root.nextProgressMilestone - 0.1
+            root.interpolatedPercent = Math.max(root.displayedPercent,
+                root.displayedPercent + (ceiling - root.displayedPercent) / 120)
         }
     }
 
@@ -73,15 +96,28 @@ StepCard {
     }
 
     ProgressBar {
+        id: installationProgressBar
         Layout.fillWidth: true
         from: 0
         to: 100
-        value: root.percent
+        value: root.displayedPercent
+        Binding {
+            target: installationProgressBar.Maui.Theme
+            property: "highlightColor"
+            value: root.Maui.Theme.negativeTextColor
+            when: !installationPlan.debugMode && privilegedInstaller.installationFinished
+                && !privilegedInstaller.installationSucceeded
+        }
+        Behavior on value {
+            NumberAnimation {
+                duration: Maui.Style.enableEffects ? progressTimer.interval : 0
+            }
+        }
     }
 
     Label {
         Layout.alignment: Qt.AlignHCenter
-        text: qsTr("%1%").arg(root.percent)
+        text: qsTr("%1%").arg(Math.floor(root.displayedPercent))
     }
 
     Label {
