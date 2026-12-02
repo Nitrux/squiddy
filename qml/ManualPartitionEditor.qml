@@ -33,18 +33,25 @@ Maui.PopupPage {
     maxHeight: parent
         ? Math.min(parent.height - Maui.Style.contentMargins * 2, implicitHeight)
         : implicitHeight
-    onOpened: resetDraft()
+    onOpened: {
+        resetDraft()
+        logState("Editor opened")
+    }
 
     actions: [
         Action {
             text: qsTr("Cancel")
-            onTriggered: dialog.close()
+            onTriggered: {
+                dialog.logState("Editor cancelled")
+                dialog.close()
+            }
         },
         Action {
             text: qsTr("Apply")
             enabled: !dialog.draft.some(row => row.action !== "delete" && row.mountPoint === "/etc")
             Maui.Controls.status: Maui.Controls.Positive
             onTriggered: {
+                dialog.logState("Layout accepted")
                 dialog.partitionLayoutAccepted(dialog.draft)
                 dialog.close()
             }
@@ -52,6 +59,16 @@ Maui.PopupPage {
     ]
 
     signal partitionLayoutAccepted(var layout)
+
+    function logState(event) {
+        installationPlan.logPartitionEditor(event, {
+            device: targetDevice,
+            diskInfo: diskInfo,
+            newPartitionTableConfirmed: newPartitionTableConfirmed,
+            freeExtents: availableExtents(),
+            draft: draft
+        })
+    }
 
     function deviceForNumber(number) {
         const disk = String(diskInfo.device || targetDevice)
@@ -132,6 +149,7 @@ Maui.PopupPage {
         const next = draft.slice()
         next[index] = Object.assign({}, next[index], values)
         draft = next
+        logState("Partition updated")
     }
 
     function partitionNumberFor(device) {
@@ -267,6 +285,7 @@ Maui.PopupPage {
         }
         draft = draft.concat([row])
         selectedIndex = draft.length - 1
+        logState("Partition created")
     }
 
     stack: ColumnLayout {
@@ -289,7 +308,10 @@ Maui.PopupPage {
                 enabled: dialog.newPartitionTableConfirmed
                     || dialog.draft.some(partition => partition.action !== "keep")
                     || dialog.draft.some(partition => !!partition.mountPoint)
-                onClicked: dialog.resetDraft(true)
+                onClicked: {
+                    dialog.resetDraft(true)
+                    dialog.logState("Changes reverted")
+                }
             }
         }
 
@@ -655,6 +677,7 @@ Maui.PopupPage {
                         else
                             dialog.updateRow(dialog.selectedIndex, {action: "delete", mountPoint: ""})
                         dialog.selectedIndex = -1
+                        dialog.logState("Partition removed")
                     }
                 }
             }
@@ -984,6 +1007,7 @@ Maui.PopupPage {
             }
             dialog.newPartitionTableConfirmed = true
             dialog.selectedIndex = -1
+            dialog.logState("New partition table staged")
         }
     }
 

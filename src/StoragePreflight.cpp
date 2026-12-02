@@ -518,7 +518,8 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
             {QStringLiteral("sizeBytes"), QVariant::fromValue<qulonglong>(count * sector)},
             {QStringLiteral("typeGuid"), row.value(QStringLiteral("type")).toString()},
             {QStringLiteral("uuid"), row.value(QStringLiteral("uuid")).toString()},
-            {QStringLiteral("attributes"), row.value(QStringLiteral("attrs")).toVariant()},
+            // Optional sfdisk attributes must remain a valid string for D-Bus replies.
+            {QStringLiteral("attributes"), row.value(QStringLiteral("attrs")).toString()},
             {QStringLiteral("label"), row.value(QStringLiteral("name")).toString()}
         });
     }

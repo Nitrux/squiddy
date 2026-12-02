@@ -212,6 +212,7 @@ public:
     QString targetDisk() const;
     void setTargetDisk(const QString& value);
     QVariantMap targetDiskInfo() const;
+    Q_INVOKABLE void logPartitionEditor(const QString& event, const QVariantMap& details) const;
     QVariantList logicalVolumes() const;
     QString lvmDiscoveryError() const;
     Q_INVOKABLE void refreshLogicalVolumes();

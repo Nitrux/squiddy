@@ -9,6 +9,10 @@
 #include <pwquality.h>
 
 #include <QByteArray>
+#include <QDateTime>
+#include <QDebug>
+#include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonDocument>
@@ -567,6 +571,10 @@ QString InstallationPlanController::targetDisk() const { return m_targetDisk; }
 void InstallationPlanController::setTargetDisk(const QString& value)
 {
     if (m_targetDisk == value) return;
+    QElapsedTimer inspectionTimer;
+    inspectionTimer.start();
+    logPartitionEditor(QStringLiteral("Disk inspection started"),
+        {{QStringLiteral("device"), value}, {QStringLiteral("debugMode"), m_debugMode}});
     m_targetDisk = value;
     m_acknowledgeDiskErasure = false;
     if (m_debugMode) {
@@ -656,6 +664,9 @@ void InstallationPlanController::setTargetDisk(const QString& value)
     } else {
         m_targetDiskInfo = SystemDiscovery::inspectTargetDisk(value, m_imagePath);
     }
+    logPartitionEditor(QStringLiteral("Disk inspection completed"),
+        {{QStringLiteral("device"), value}, {QStringLiteral("elapsedMs"), inspectionTimer.elapsed()},
+         {QStringLiteral("snapshot"), m_targetDiskInfo}});
     m_manualAssignments.clear();
     m_manualPartitionLayout.clear();
     m_sharedSpaceMiB = 0;
@@ -673,6 +684,28 @@ void InstallationPlanController::setTargetDisk(const QString& value)
 }
 
 QVariantMap InstallationPlanController::targetDiskInfo() const { return m_targetDiskInfo; }
+
+void InstallationPlanController::logPartitionEditor(const QString& event, const QVariantMap& details) const
+{
+    const QString path = QDir::home().filePath(QStringLiteral(".squiddy/partition-editor.log"));
+    const QFileInfo info(path);
+    if (!QDir().mkpath(info.absolutePath())) {
+        qWarning().noquote() << "Could not create the partition editor log directory:" << info.absolutePath();
+        return;
+    }
+    QFile log(path);
+    if (!log.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)
+        || (!info.exists() && !log.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner))) {
+        qWarning().noquote() << "Could not open the partition editor log:" << path << log.errorString();
+        return;
+    }
+    const QVariantMap entry{{QStringLiteral("timestamp"), QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs)},
+        {QStringLiteral("event"), event}, {QStringLiteral("details"), details}};
+    const QByteArray line = QJsonDocument::fromVariant(entry).toJson(QJsonDocument::Compact) + '\n';
+    if (log.write(line) != line.size() || !log.flush())
+        qWarning().noquote() << "Could not write the partition editor log:" << path << log.errorString();
+}
+
 QVariantList InstallationPlanController::logicalVolumes() const
 {
     return m_lvmDiscovery.value(QStringLiteral("volumes")).toList();
