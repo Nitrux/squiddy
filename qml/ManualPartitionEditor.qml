@@ -16,6 +16,9 @@ Maui.PopupPage {
     property int selectedIndex: -1
     property bool newPartitionTableConfirmed: false
     property bool creatingPartition: false
+    readonly property bool diskGeometryAvailable: Number.isFinite(Number(diskInfo.sizeBytes))
+        && Number(diskInfo.sizeBytes) > 0 && Number.isFinite(Number(diskInfo.sectorSize))
+        && Number(diskInfo.sectorSize) > 0 && !diskInfo.error
     readonly property var creationExtents: availableExtents().filter(extent =>
         Number.isFinite(extent.sizeBytes) && extent.sizeBytes >= 1048576)
 
@@ -68,6 +71,7 @@ Maui.PopupPage {
         if (!clearChanges && stagedLayout.length > 0) {
             draft = stagedLayout.map(row => Object.assign({}, row))
             newPartitionTableConfirmed = !diskInfo.gpt
+                || stagedLayout.every(row => row.action === "create" || row.action === "delete")
             selectedIndex = -1
             return
         }
@@ -93,6 +97,7 @@ Maui.PopupPage {
             selectedIndex = -1
             return
         }
+        newPartitionTableConfirmed = false
         draft = parts.map(partition => {
             const role = clearChanges ? "" : (assignments[partition.device] || "")
             return Object.assign({}, partition, {
@@ -164,14 +169,15 @@ Maui.PopupPage {
     }
 
     function availableExtents() {
-        const initialExtents = diskInfo.gpt ? (diskInfo.freeExtents || [])
-            : (newPartitionTableConfirmed ? [{
-                startSector: 2048,
-                sectorCount: Math.max(0, Math.floor(Number(diskInfo.sizeBytes) / Number(diskInfo.sectorSize)) - 2048 - 33)
-            }] : [])
+        if (!diskGeometryAvailable) return []
+        const initialExtents = newPartitionTableConfirmed ? [{
+            startSector: 2048,
+            sectorCount: Math.max(0, Math.floor(Number(diskInfo.sizeBytes) / Number(diskInfo.sectorSize)) - 2048 - 33)
+        }] : (diskInfo.gpt ? (diskInfo.freeExtents || []) : [])
         const extents = initialExtents.filter(extent => extent.sectorCount > 0)
             .map(extent => ({startSector: Number(extent.startSector), sectorCount: Number(extent.sectorCount)}))
         for (const partition of draft) {
+            if (newPartitionTableConfirmed) break
             if (partition.action === "delete")
                 extents.push({startSector: Number(partition.originalStartSector),
                     sectorCount: Number(partition.originalSectorCount)})
@@ -585,12 +591,15 @@ Maui.PopupPage {
             Layout.fillWidth: true
             Layout.leftMargin: Maui.Style.contentMargins
             Layout.rightMargin: Maui.Style.contentMargins
-            visible: (dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed)
-                && dialog.creationExtents.length === 0
+            visible: !dialog.diskGeometryAvailable || ((dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed)
+                && dialog.creationExtents.length === 0)
             flat: false
-            iconSource: "emblem-information"
-            label1.text: qsTr("No space available for a new partition")
-            label2.text: qsTr("No unallocated region of at least 1 MiB remains in this disk's staged layout.")
+            iconSource: dialog.diskGeometryAvailable ? "emblem-info" : "emblem-error"
+            label1.text: dialog.diskGeometryAvailable ? qsTr("No space available for a new partition")
+                : qsTr("Disk information is unavailable")
+            label2.text: dialog.diskGeometryAvailable
+                ? qsTr("No unallocated region of at least 1 MiB remains in this disk's staged layout.")
+                : (dialog.diskInfo.error || qsTr("Could not read the selected disk's capacity and sector size."))
             label2.wrapMode: Text.WordWrap
         }
 
@@ -602,7 +611,8 @@ Maui.PopupPage {
             Layout.bottomMargin: Maui.Style.units.gridUnit
             Button {
                 text: qsTr("New Partition Table")
-                enabled: !dialog.diskInfo.gpt || dialog.draft.some(partition => partition.action !== "delete")
+                enabled: dialog.diskGeometryAvailable
+                    && (!dialog.diskInfo.gpt || dialog.draft.some(partition => partition.action !== "delete"))
                 onClicked: newTableDialog.open()
             }
             Item { Layout.fillWidth: true }
@@ -968,11 +978,11 @@ Maui.PopupPage {
         onAccepted: {
             if (!dialog.diskInfo.gpt) {
                 dialog.draft = []
-                dialog.newPartitionTableConfirmed = true
             } else {
                 dialog.draft = dialog.draft.filter(row => row.action !== "create")
                     .map(row => Object.assign({}, row, {action: "delete", mountPoint: "", encrypted: false}))
             }
+            dialog.newPartitionTableConfirmed = true
             dialog.selectedIndex = -1
         }
     }

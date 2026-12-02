@@ -349,7 +349,13 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
             QStringLiteral("InspectTargetDisk"));
         request << devicePath;
         const QDBusReply<QVariantMap> reply = QDBusConnection::systemBus().call(request);
-        return reply.isValid() ? decodeDiskInfo(reply.value()).toMap() : QVariantMap{};
+        if (!reply.isValid())
+            return {{QStringLiteral("error"), QObject::tr("Could not inspect %1: %2")
+                .arg(devicePath, reply.error().message())}};
+        const QVariantMap snapshot = decodeDiskInfo(reply.value()).toMap();
+        if (snapshot.isEmpty())
+            return {{QStringLiteral("error"), QObject::tr("No disk information was returned for %1.").arg(devicePath)}};
+        return snapshot;
     }
     const QString canonical = QFileInfo(devicePath).canonicalFilePath();
     const QString name = QFileInfo(canonical).fileName();
