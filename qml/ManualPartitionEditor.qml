@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Shapes
 import org.mauikit.controls as Maui
@@ -328,11 +329,23 @@ Maui.PopupPage {
                 Layout.preferredHeight: Maui.Style.rowHeight * 0.55
                 readonly property real totalSectors: Math.max(1,
                     Math.floor(Number(dialog.diskInfo.sizeBytes) / Number(dialog.diskInfo.sectorSize)))
+                clip: true
+                layer.enabled: true
+                layer.effect: MultiEffect {
+                    maskEnabled: true
+                    maskSource: ShaderEffectSource {
+                        sourceItem: Rectangle {
+                            width: partitionMap.width
+                            height: partitionMap.height
+                            radius: partitionMapBackground.radius
+                        }
+                    }
+                }
 
                 Rectangle {
                     id: partitionMapBackground
                     anchors.fill: parent
-                    radius: Maui.Style.radiusV
+                    radius: Math.min(Maui.Style.radiusV, 3)
                     color: Qt.rgba(Maui.Theme.textColor.r, Maui.Theme.textColor.g,
                                    Maui.Theme.textColor.b, 0.08)
                     border.color: Qt.rgba(Maui.Theme.textColor.r, Maui.Theme.textColor.g,
@@ -502,7 +515,8 @@ Maui.PopupPage {
                             clip: true
                             boundsBehavior: Flickable.StopAtBounds
                             boundsMovement: Flickable.StopAtBounds
-                            model: dialog.draft.map(row => ({
+                            model: dialog.draft.map((row, draftIndex) => ({
+                                draftIndex: draftIndex,
                                 device: row.device,
                                 mountPoint: row.mountPoint,
                                 filesystemLabel: row.filesystemLabel,
@@ -511,12 +525,13 @@ Maui.PopupPage {
                                 typeGuid: row.typeGuid,
                                 action: row.action,
                                 sizeBytes: row.sizeBytes
-                            }))
+                            })).filter(row => row.action !== "delete")
                             spacing: Maui.Style.space.tiny
                             ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
 
                             delegate: Rectangle {
                                 required property int index
+                                required property int draftIndex
                                 required property string device
                                 required property string mountPoint
                                 required property string filesystemLabel
@@ -528,14 +543,14 @@ Maui.PopupPage {
                                 width: partitionRows.width
                                 height: Maui.Style.rowHeight
                                 radius: Maui.Style.radiusV / 2
-                                color: dialog.selectedIndex === index
+                                color: dialog.selectedIndex === draftIndex
                                     ? Qt.rgba(Maui.Theme.textColor.r, Maui.Theme.textColor.g,
                                               Maui.Theme.textColor.b, 0.1) : "transparent"
                                 opacity: action === "delete" ? 0.5 : 1
-                                border.color: dialog.selectedIndex === index
+                                border.color: dialog.selectedIndex === draftIndex
                                     ? Maui.Theme.highlightColor : "transparent"
                                 border.width: 1
-                                TapHandler { onTapped: dialog.selectedIndex = index }
+                                TapHandler { onTapped: dialog.selectedIndex = draftIndex }
 
                                 Item {
                                     anchors.fill: parent
@@ -583,7 +598,7 @@ Maui.PopupPage {
 
                         Label {
                             anchors.centerIn: parent
-                            visible: dialog.draft.length === 0
+                            visible: partitionRows.count === 0
                             text: qsTr("No partitions are present on this disk.")
                             color: Maui.Theme.textColor
                             opacity: 0.7
@@ -1037,7 +1052,7 @@ Maui.PopupPage {
 
         function refreshExtentOptions() {
             extentOptions = dialog.creationExtents.map(extent => ({
-                text: qsTr("%1 GiB available at %2 GiB")
+                text: qsTr("%1 GiB free • starts at %2 GiB")
                     .arg((extent.sizeBytes / 1073741824).toFixed(2))
                     .arg((extent.startSector * dialog.diskInfo.sectorSize / 1073741824).toFixed(2)),
                 startSector: extent.startSector,
@@ -1054,17 +1069,31 @@ Maui.PopupPage {
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            label1.text: qsTr("Free space")
-            label2.text: qsTr("Choose an unallocated region on %1.").arg(dialog.targetDevice)
+            label1.text: qsTr("Free space on %1").arg(dialog.targetDevice)
+            label2.text: addDialog.extentOptions.length === 1
+                ? qsTr("%1 GiB available. Set the size of the new partition below.")
+                    .arg((addDialog.extentOptions[0].sectorCount * dialog.diskInfo.sectorSize / 1073741824).toFixed(2))
+                : addDialog.extentOptions.length > 1
+                    ? qsTr("Choose a free area on this disk for the new partition.")
+                    : qsTr("No free space is available for a new partition.")
             label2.wrapMode: Text.Wrap
         }
         ComboBox {
+            id: freeSpaceSelector
             Layout.fillWidth: true
-            textRole: "text"
-            model: addDialog.extentOptions
+            visible: addDialog.extentOptions.length > 1
+            model: addDialog.extentOptions.map(extent => extent.text)
             currentIndex: addDialog.extentIndex
-            onActivated: addDialog.extentIndex = currentIndex
-            popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 6)
+            onActivated: function(index) { addDialog.extentIndex = index }
+            delegate: MenuItem {
+                width: ListView.view ? ListView.view.width : freeSpaceSelector.width
+                implicitHeight: Math.max(Maui.Style.rowHeight,
+                    implicitContentHeight + topPadding + bottomPadding)
+                text: modelData
+                highlighted: freeSpaceSelector.highlightedIndex === index
+            }
+            popup.height: Math.min(Math.max(popup.contentItem.contentHeight, Maui.Style.rowHeight)
+                + popup.topPadding + popup.bottomPadding, Maui.Style.rowHeight * 6)
             popupScrollBar: true
         }
         Maui.SectionItem {
@@ -1073,7 +1102,11 @@ Maui.PopupPage {
             rightPadding: 0
             Layout.fillWidth: true
             label1.text: qsTr("Size (MiB)")
-            label2.text: qsTr("Space to allocate from the selected free extent.")
+            label2.text: addDialog.selectedExtent
+                ? qsTr("Use up to %1 MiB (%2 GiB). Space left over can be used for another partition.")
+                    .arg(Math.floor(addDialog.selectedExtent.sectorCount * dialog.diskInfo.sectorSize / 1048576))
+                    .arg((addDialog.selectedExtent.sectorCount * dialog.diskInfo.sectorSize / 1073741824).toFixed(2))
+                : qsTr("No free space is available for a new partition.")
             label2.wrapMode: Text.Wrap
         }
         Maui.TextField {

@@ -1104,7 +1104,8 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 }
             }
             if (!plannedEntry.isEmpty()) {
-                if (!entry.isEmpty()
+                if (plannedEntry.value(QStringLiteral("action")).toString() != QStringLiteral("create")
+                    && !entry.isEmpty()
                     && (plannedEntry.value(QStringLiteral("originalStartSector")).toULongLong()
                             != entry.value(QStringLiteral("startSector")).toULongLong()
                         || plannedEntry.value(QStringLiteral("originalSectorCount")).toULongLong()
