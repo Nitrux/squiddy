@@ -513,7 +513,7 @@ ColumnLayout {
         assignments: installationPlan.manualAssignments
         labels: installationPlan.partitionLabels
         stagedLayout: installationPlan.manualPartitionLayout
-        onPartitionLayoutAccepted: installationPlan.setManualPartitionLayout(layout)
+        onPartitionLayoutAccepted: function(layout) { installationPlan.setManualPartitionLayout(layout) }
     }
 
     Rectangle {

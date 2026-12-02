@@ -576,6 +576,12 @@ QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage()
     return QDBusUnixFileDescriptor(image.handle());
 }
 
+QVariantMap InstallerHelper::InspectTargetDisk(const QString& devicePath)
+{
+    if (!calledFromDBus()) return {};
+    return SystemDiscovery::inspectTargetDisk(devicePath);
+}
+
 QVariantMap InstallerHelper::InspectLvm()
 {
     if (!calledFromDBus()) return {};

@@ -4,6 +4,10 @@
 #include "SystemDiscovery.h"
 #include "LvmStorage.h"
 
+#include <QDBusArgument>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusReply>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -22,12 +26,35 @@
 #include <algorithm>
 #include <limits>
 #include <vector>
+#include <unistd.h>
 
 namespace {
 
 constexpr quint64 MiB = 1024ULL * 1024;
 constexpr quint64 GiB = 1024ULL * MiB;
 constexpr quint64 Alignment = MiB;
+
+QVariant decodeDiskInfo(QVariant value)
+{
+    if (value.metaType() == QMetaType::fromType<QDBusArgument>()) {
+        const auto argument = value.value<QDBusArgument>();
+        if (argument.currentSignature() == QStringLiteral("a{sv}"))
+            value = qdbus_cast<QVariantMap>(argument);
+        else if (argument.currentSignature() == QStringLiteral("av"))
+            value = qdbus_cast<QVariantList>(argument);
+    }
+    if (value.typeId() == QMetaType::QVariantMap) {
+        auto map = value.toMap();
+        for (auto& item : map) item = decodeDiskInfo(item);
+        return map;
+    }
+    if (value.typeId() == QMetaType::QVariantList) {
+        auto list = value.toList();
+        for (auto& item : list) item = decodeDiskInfo(item);
+        return list;
+    }
+    return value;
+}
 
 QString readText(const QString& path)
 {
@@ -314,6 +341,16 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
 {
     if (lvmBootDisk ? !isSuitableLvmBootDisk(devicePath) : !isSuitableTargetDisk(devicePath, imagePath))
         return {};
+    if (::geteuid() != 0 && !lvmBootDisk) {
+        // Use the same readable partition-table snapshot as privileged preflight.
+        // An unprivileged sfdisk failure must not turn an existing GPT into a new table.
+        auto request = QDBusMessage::createMethodCall(QStringLiteral("org.nitrux.Squiddy"),
+            QStringLiteral("/org/nitrux/Squiddy"), QStringLiteral("org.nitrux.Squiddy1"),
+            QStringLiteral("InspectTargetDisk"));
+        request << devicePath;
+        const QDBusReply<QVariantMap> reply = QDBusConnection::systemBus().call(request);
+        return reply.isValid() ? decodeDiskInfo(reply.value()).toMap() : QVariantMap{};
+    }
     const QString canonical = QFileInfo(devicePath).canonicalFilePath();
     const QString name = QFileInfo(canonical).fileName();
     const QString sysfs = QStringLiteral("/sys/class/block/") + name;

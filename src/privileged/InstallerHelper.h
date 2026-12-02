@@ -25,6 +25,7 @@ public Q_SLOTS:
     QDBusUnixFileDescriptor OpenLiveImage();
     QString AuthorizeInstall();
     QVariantMap InspectLvm();
+    QVariantMap InspectTargetDisk(const QString& devicePath);
     void StopInstallation();
     void RestartAfterInstallation();
     QString PreviousInterruption();

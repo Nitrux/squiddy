@@ -16,6 +16,8 @@ Maui.PopupPage {
     property int selectedIndex: -1
     property bool newPartitionTableConfirmed: false
     property bool creatingPartition: false
+    readonly property var creationExtents: availableExtents().filter(extent =>
+        Number.isFinite(extent.sizeBytes) && extent.sizeBytes >= 1048576)
 
     title: qsTr("Manual Partitioning")
     page.headerMargins: Maui.Style.defaultPadding
@@ -579,6 +581,19 @@ Maui.PopupPage {
             }
         }
 
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            Layout.leftMargin: Maui.Style.contentMargins
+            Layout.rightMargin: Maui.Style.contentMargins
+            visible: (dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed)
+                && dialog.creationExtents.length === 0
+            flat: false
+            iconSource: "emblem-information"
+            label1.text: qsTr("No space available for a new partition")
+            label2.text: qsTr("No unallocated region of at least 1 MiB remains in this disk's staged layout.")
+            label2.wrapMode: Text.WordWrap
+        }
+
         RowLayout {
             Layout.fillWidth: true
             Layout.leftMargin: Maui.Style.contentMargins
@@ -599,10 +614,12 @@ Maui.PopupPage {
                 Action {
                     text: qsTr("Create")
                     icon.name: "list-add"
-                    enabled: dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed
+                    enabled: (dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed)
+                        && dialog.creationExtents.length > 0
                     onTriggered: {
                         addDialog.refreshExtentOptions()
-                        addDialog.open()
+                        if (addDialog.extentOptions.length > 0)
+                            addDialog.open()
                     }
                 }
                 Action {
@@ -710,6 +727,7 @@ Maui.PopupPage {
                 plannedTypeGuid: role ? dialog.typeForRole(role, encrypted) : row.typeGuid
             })
             dialog.creatingPartition = false
+            editPartitionDialog.close()
         }
 
         message: dialog.selectedIndex >= 0 && dialog.selectedIndex < dialog.draft.length
@@ -777,12 +795,24 @@ Maui.PopupPage {
         ComboBox {
             visible: editPartitionDialog.contentValue === "format"
             Layout.fillWidth: true
+            popup.enter: Transition {
+                PropertyAction { property: "scale"; value: 1 }
+                NumberAnimation {
+                    property: "opacity"
+                    from: 0
+                    to: 1
+                    duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
+                }
+            }
             model: ["FAT32", "XFS", "F2FS", "Linuxswap"]
             currentIndex: ["vfat", "xfs", "f2fs", "swap"].indexOf(dialog.filesystemForRole(editPartitionDialog.mountPointValue))
             displayText: currentIndex < 0 ? qsTr("Choose a file system") : currentText
             onActivated: {
                 if (currentIndex === 2 && editPartitionDialog.mountPointValue === "/var/lib") return
-                editPartitionDialog.mountPointValue = ["/boot/efi", "/", "/home", "swap"][currentIndex]
+                const homeAssigned = dialog.draft.some((row, index) => index !== dialog.selectedIndex
+                    && row.action !== "delete" && row.mountPoint === "/home")
+                editPartitionDialog.mountPointValue = currentIndex === 2 && homeAssigned
+                    ? "/var/lib" : ["/boot/efi", "/", "/home", "swap"][currentIndex]
             }
         }
 
@@ -800,6 +830,15 @@ Maui.PopupPage {
         ComboBox {
             visible: editPartitionDialog.contentValue === "format"
             Layout.fillWidth: true
+            popup.enter: Transition {
+                PropertyAction { property: "scale"; value: 1 }
+                NumberAnimation {
+                    property: "opacity"
+                    from: 0
+                    to: 1
+                    duration: Maui.Style.enableEffects ? Maui.Style.units.shortDuration : 0
+                }
+            }
             model: [
                 qsTr("Not used"),
                 qsTr("EFI System Partition (/boot/efi)"),
@@ -963,7 +1002,7 @@ Maui.PopupPage {
             && requestedSectorCount > 0 && requestedSectorCount <= selectedExtent.sectorCount
 
         function refreshExtentOptions() {
-            extentOptions = dialog.availableExtents().map(extent => ({
+            extentOptions = dialog.creationExtents.map(extent => ({
                 text: qsTr("%1 GiB available at %2 GiB")
                     .arg((extent.sizeBytes / 1073741824).toFixed(2))
                     .arg((extent.startSector * dialog.diskInfo.sectorSize / 1073741824).toFixed(2)),
@@ -982,7 +1021,7 @@ Maui.PopupPage {
             rightPadding: 0
             Layout.fillWidth: true
             label1.text: qsTr("Free space")
-            label2.text: qsTr("Choose where to create the partition.")
+            label2.text: qsTr("Choose an unallocated region on %1.").arg(dialog.targetDevice)
             label2.wrapMode: Text.Wrap
         }
         ComboBox {
@@ -1015,6 +1054,7 @@ Maui.PopupPage {
             if (validPartitionSize) {
                 dialog.addPartition(extent.startSector, requestedSectorCount)
                 dialog.creatingPartition = true
+                addDialog.close()
                 Qt.callLater(() => editPartitionDialog.open())
             }
         }
