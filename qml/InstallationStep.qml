@@ -101,6 +101,9 @@ StepCard {
         from: 0
         to: 100
         value: root.displayedPercent
+        // MauiKit animates the fill separately from the control's value.
+        readonly property real visiblePercent: 100
+            * (contentItem.children[0]?.animatedPosition ?? position)
         Binding {
             target: installationProgressBar.Maui.Theme
             property: "highlightColor"
@@ -117,7 +120,7 @@ StepCard {
 
     Label {
         Layout.alignment: Qt.AlignHCenter
-        text: qsTr("%1%").arg(Math.floor(root.displayedPercent))
+        text: qsTr("%1%").arg(Math.floor(installationProgressBar.visiblePercent))
     }
 
     Label {

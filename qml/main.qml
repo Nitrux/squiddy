@@ -46,6 +46,15 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: stopInstallationDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        template.iconSource: "dialog-warning"
+        template.iconSizeHint: 32
+        template.iconVisible: true
+        Binding {
+            target: stopInstallationDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         title: qsTr("Stop Installation?")
         message: qsTr("The current phase will finish before installation stops. Changes already made cannot be undone, and the target system may be incomplete or unable to boot.")
         modal: true
@@ -63,6 +72,9 @@ Maui.ApplicationWindow {
 
     Maui.InfoDialog {
         id: interruptionDialog
+        template.iconSource: "dialog-warning"
+        template.iconSizeHint: 32
+        template.iconVisible: true
         title: qsTr("Previous Installation Interrupted")
         template.label2.textFormat: Text.RichText
         message: qsTr("The previous installation did not finish. The target may be incomplete or unable to boot.<br><br>Review the disk before installing again.<br><br>Last saved state:<br><tt>%1</tt><br><br>Log:<br>%2")

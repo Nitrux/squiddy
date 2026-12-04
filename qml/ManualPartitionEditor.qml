@@ -711,6 +711,11 @@ Maui.PopupPage {
 
     Maui.InfoDialog {
         id: editPartitionDialog
+        Binding {
+            target: editPartitionDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         title: dialog.creatingPartition ? qsTr("Create Partition") : qsTr("Edit Partition")
         modal: true
         leftPadding: 0
@@ -1028,6 +1033,11 @@ Maui.PopupPage {
 
     Maui.InfoDialog {
         id: addDialog
+        Binding {
+            target: addDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         title: qsTr("Create Partition")
         modal: true
         leftPadding: 0
