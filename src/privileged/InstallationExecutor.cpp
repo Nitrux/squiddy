@@ -6,6 +6,7 @@
 #include "../SystemDiscovery.h"
 #include "../LvmStorage.h"
 
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -16,6 +17,7 @@
 #include <QScopeGuard>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QSet>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
@@ -175,6 +177,47 @@ bool runPath(const QString& name, const QStringList& arguments, const QByteArray
     return run(executable, arguments, input, output, error, maximumExitCode);
 }
 
+QSet<QByteArray> mokFingerprints(const QString& listing)
+{
+    static const QRegularExpression fingerprintPattern(
+        QStringLiteral("(?im)^[^\\S\\r\\n]*SHA1 Fingerprint:[^\\S\\r\\n]*([0-9a-f:]+)[^\\S\\r\\n]*$"));
+    QSet<QByteArray> fingerprints;
+    auto matches = fingerprintPattern.globalMatch(listing);
+    while (matches.hasNext()) {
+        QByteArray fingerprint = matches.next().captured(1).remove(QLatin1Char(':')).toLower().toLatin1();
+        if (fingerprint.size() == 40)
+            fingerprints.insert(fingerprint);
+    }
+    return fingerprints;
+}
+
+bool findMissingMokCertificates(const QStringList& certificates, QStringList* missing, QString* error)
+{
+    QSet<QByteArray> fingerprints;
+    for (const QString& option : {QStringLiteral("--list-enrolled"), QStringLiteral("--list-new")}) {
+        QString listing;
+        if (!runPath(QStringLiteral("mokutil"), {option}, {}, &listing, error))
+            return false;
+        fingerprints.unite(mokFingerprints(listing));
+    }
+    for (const QString& certificate : certificates) {
+        QFile file(certificate);
+        if (!file.open(QIODevice::ReadOnly)) {
+            *error = QObject::tr("Could not read Secure Boot certificate %1.").arg(certificate);
+            return false;
+        }
+        const QByteArray der = file.readAll();
+        if (der.isEmpty() || file.error() != QFileDevice::NoError) {
+            *error = QObject::tr("Could not read Secure Boot certificate %1.").arg(certificate);
+            return false;
+        }
+        const QByteArray fingerprint = QCryptographicHash::hash(der, QCryptographicHash::Sha1).toHex();
+        if (!fingerprints.contains(fingerprint))
+            missing->append(certificate);
+    }
+    return true;
+}
+
 bool writeFile(const QString& path, const QByteArray& contents, QString* error)
 {
     QSaveFile file(path);
@@ -269,6 +312,7 @@ bool selectKernel(const QString& root, QString* error)
             metaFile, QStringLiteral("Depends")}, {}, error, &depends))
         return false;
     QStringList kernelFiles;
+    QString kernelRelease;
     for (const QString& dependency : depends.split(QLatin1Char(','), Qt::SkipEmptyParts)) {
         const QString name = dependency.section(QLatin1Char('|'), 0, 0)
             .section(QLatin1Char('('), 0, 0).trimmed();
@@ -281,11 +325,36 @@ bool selectKernel(const QString& root, QString* error)
             return false;
         }
         kernelFiles.append(packageFiles.value(name));
+        if (name.startsWith(QStringLiteral("linux-image-")))
+            kernelRelease = name.mid(QStringLiteral("linux-image-").size());
     }
     if (kernelFiles.isEmpty()) {
         *error = QObject::tr("No kernel image or headers package was found in %1.").arg(metaPackage);
         return false;
     }
+    QString installedModules;
+    if (!chrootRun(root, {QStringLiteral("/usr/bin/dpkg-query"), QStringLiteral("-W"),
+            QStringLiteral("-f=${db:Status-Status} ${binary:Package}\n"),
+            QStringLiteral("linux-modules-nvidia-open-*")}, {}, error, &installedModules, 1))
+        return false;
+    static const QRegularExpression modulePackagePattern(
+        QStringLiteral("^installed linux-modules-nvidia-open-([0-9]+)-"));
+    QSet<QString> modulePackages;
+    for (const QString& line : installedModules.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        const auto match = modulePackagePattern.match(line);
+        if (!match.hasMatch())
+            continue;
+        const QString package = QStringLiteral("linux-modules-nvidia-open-%1-%2")
+            .arg(match.captured(1), kernelRelease);
+        if (!packageFiles.contains(package)) {
+            *error = QObject::tr("The signed NVIDIA module package %1 is missing from %2.")
+                .arg(package, archive);
+            return false;
+        }
+        modulePackages.insert(package);
+    }
+    for (const QString& package : modulePackages)
+        kernelFiles.append(packageFiles.value(package));
     QStringList command{QStringLiteral("/usr/bin/apt"), QStringLiteral("--yes"),
         QStringLiteral("-o"), QStringLiteral("Dir::Etc::sourcelist=/dev/null"),
         QStringLiteral("-o"), QStringLiteral("Dir::Etc::sourceparts=-"), QStringLiteral("install")};
@@ -1433,6 +1502,42 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         setGrubValue(QStringLiteral("GRUB_TIMEOUT"), QStringLiteral("0"));
         setGrubValue(QStringLiteral("GRUB_TIMEOUT_STYLE"), QStringLiteral("\"countdown\""));
         setGrubValue(QStringLiteral("GRUB_CMDLINE_LINUX_DEFAULT"), QStringLiteral("\"amd_prefcore=enabled amd_pstate=active amdgpu.cik_support=1 amdgpu.ppfeaturemask=0xffffffff amdgpu.si_support=1 amdgpu.vm_update_mode=3 apparmor=1 audit=0 fsck.mode=skip hardened_usercopy=1 init_on_free=1 intel_iommu=on intel_pstate=enable kfence=off libahci.ignore_sss=1 lsm=capability,yama,bpf,apparmor,landlock modprobe.blacklist=iTCO_wdt,sp5100_tco nosgx nvidia_drm.modeset=1 nvme_core.default_ps_max_latency_us=0 nvme_core.multipath=Y overlayroot=tmpfs:swap=1,recurse=0 page_alloc.shuffle=1 pti=on quiet radeon.cik_support=0 radeon.si_support=0 randomize_kstack_offset=1 rcu_nocbs=all rcupdate.rcu_expedited=1 slab_nomerge splash usbcore.autosuspend=-1 vdso32=0 vsyscall=none vt.global_cursor_default=0 xhci_hcd.quirks=270336 zswap.compressor=zstd zswap.enabled=1 zswap.max_pool_percent=20 zswap.zpool=zsmalloc\""));
+        const QString securityTestPath = root + QStringLiteral("/etc/grub.d/11_nitrux_security_test");
+        const QByteArray securityTestGenerator = R"GRUB(#!/bin/sh
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright 2026 Nitrux Latinoamericana S.C. <hello@nxos.org>
+set -ef
+
+options=
+lsms=landlock,lockdown,yama,integrity,apparmor,bpf
+for option in ${GRUB_CMDLINE_LINUX:-} ${GRUB_CMDLINE_LINUX_DEFAULT:-}; do
+    case "$option" in
+        lsm=*) lsms=${option#lsm=} ;;
+        lockdown=*|module.sig_enforce=*|iommu.passthrough=*|intel_iommu=*|sysctl.kernel.kexec_load_disabled=*) ;;
+        *) options="$options $option" ;;
+    esac
+done
+for lsm in lockdown integrity bpf apparmor; do
+    case ",$lsms," in
+        *,$lsm,*) ;;
+        *) lsms="${lsms:+$lsms,}$lsm" ;;
+    esac
+done
+export GRUB_CMDLINE_LINUX="$options lsm=$lsms lockdown=integrity module.sig_enforce=1 iommu.passthrough=0 intel_iommu=on sysctl.kernel.kexec_load_disabled=1"
+export GRUB_CMDLINE_LINUX_DEFAULT=
+export GRUB_DISTRIBUTOR="Nitrux (EACv2)"
+export GRUB_DISABLE_SUBMENU=true
+export GRUB_DISABLE_RECOVERY=true
+entries=$("$(dirname "$0")/10_linux")
+printf '%s\n' "$entries" | sed "/^[[:space:]]*menuentry /s/'gnulinux-/'nitrux-security-test-/"
+)GRUB";
+        if (!writeFile(securityTestPath, securityTestGenerator, error)) break;
+        if (!QFile::setPermissions(securityTestPath, QFileDevice::ReadOwner | QFileDevice::WriteOwner
+                | QFileDevice::ExeOwner | QFileDevice::ReadGroup | QFileDevice::ExeGroup
+                | QFileDevice::ReadOther | QFileDevice::ExeOther)) {
+            *error = QObject::tr("Could not make the security test boot entry generator executable.");
+            break;
+        }
         if (!writeFile(grubDefaults, grub.toUtf8(), error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/grub-install"), QStringLiteral("--target=x86_64-efi"),
                 QStringLiteral("--efi-directory=/boot/efi"), QStringLiteral("--bootloader-id=Nitrux"),
@@ -1482,17 +1587,15 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         }
         if (state.at(4) == 1) {
             QStringList missing;
-            for (const QString& cert : {grubCert, kernelCert}) {
-                if (!runPath(QStringLiteral("mokutil"), {QStringLiteral("--test-key"), cert}, {}, nullptr, nullptr))
-                    missing.append(cert);
-            }
+            if (!findMissingMokCertificates({grubCert, kernelCert}, &missing, error)) break;
             if (!missing.isEmpty()) {
                 QString hash;
                 if (!runPath(QStringLiteral("openssl"), {QStringLiteral("passwd"), QStringLiteral("-6"),
                         QStringLiteral("-stdin")}, plan.userPassword.toUtf8() + '\n', &hash, error)) break;
                 const QString hashFile = verification.filePath(QStringLiteral("approval.hash"));
                 if (!writeFile(hashFile, hash.toLatin1(), error)) break;
-                QStringList args{QStringLiteral("--hash-file"), hashFile, QStringLiteral("--import")};
+                QStringList args{QStringLiteral("--ignore-keyring"), QStringLiteral("--hash-file"),
+                    hashFile, QStringLiteral("--import")};
                 args.append(missing);
                 if (!runPath(QStringLiteral("mokutil"), args, {}, nullptr, error)) break;
                 report(74, QObject::tr("Secure Boot"), QObject::tr("Approve the Nitrux certificates in MokManager at reboot using your account password."));
