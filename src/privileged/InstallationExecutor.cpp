@@ -729,9 +729,12 @@ bool applyManualPartitionLayout(const InstallationPlan& plan, QString* error)
         if (!attributes.isEmpty()) table += ", attrs=" + attributes.toLatin1();
         table += ", name=\"" + name.toUtf8() + "\"\n";
     }
+    // Drain device probing before the single checked kernel partition-table reread.
     if (!runPath(QStringLiteral("sfdisk"),
-            {QStringLiteral("--no-reread"), QStringLiteral("--force"), plan.targetDevice},
+            {QStringLiteral("--no-reread"), QStringLiteral("--no-tell-kernel"),
+             QStringLiteral("--force"), plan.targetDevice},
             table, nullptr, error)
+        || !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)
         || !runPath(QStringLiteral("blockdev"), {QStringLiteral("--rereadpt"), plan.targetDevice}, {}, nullptr, error)
         || !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error))
         return false;
