@@ -380,7 +380,6 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     validator.setPasswordConfirmation(confirmationValue.toString());
     validator.setEncryptionPassphrase(encryptionValue.toString());
     validator.setEncryptionPassphraseConfirmation(encryptionConfirmation.toString());
-    validator.setAcknowledgeDiskErasure(acknowledgeDiskErasure);
 
     const QVariantMap root = partitions.at(0).toMap();
     const QVariantMap home = partitions.at(1).toMap();
@@ -413,6 +412,9 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     validator.setEncryptHome(home.value(QStringLiteral("encrypted")).toBool());
     validator.setEncryptVarLib(varLib.value(QStringLiteral("encrypted")).toBool());
     validator.setEncryptSwap(encryptSwap);
+    if (partitioningMode == QStringLiteral("automated") || partitioningMode == QStringLiteral("share"))
+        validator.setEncryptInstallation(root.value(QStringLiteral("encrypted")).toBool());
+    validator.setAcknowledgeDiskErasure(acknowledgeDiskErasure);
     validator.acceptStoragePreflightResult(storage);
 
     if (!validator.validateAndBuildPlan())
