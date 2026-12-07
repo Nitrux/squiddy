@@ -4,9 +4,7 @@ A modern, simple, focused installer designed specifically for **[Nitrux](https:/
 
 ## Introduction
 
-Squiddy is a graphical installer for Nitrux built with **[MauiKit](https://mauikit.org/)**. It guides users through system setup and installation with a clean, native UI.
-
-It is developed strictly as a single-purpose utility: an installer, not a universal framework, and built for a modern system architecture without any legacy baggage.
+Squiddy is a graphical installer for Nitrux built with **[MauiKit](https://mauikit.org/)**. It guides users through system setup and installation with a clean, native UI and no legacy baggage.
 
 ![Squiddy](https://nxos.org/wp-content/uploads/2026/12/screenshot-20261201-015604.png)
 > Squiddy, an installer for Nitrux.
@@ -20,13 +18,16 @@ It is developed strictly as a single-purpose utility: an installer, not a univer
   - Guided setup for installation, including suspend options, encryption, and recommended partitioning schemes.
   - Check installation requirements before committing changes to the disk.
   - Support Nitrux images using DwarFS or SquashFS.
-  - Use Polkit to authorize installation instead of plain `sudo`.
+  - Use PolicyKit to authorize installation instead of plain `sudo`.
   - No support for Legacy items; neither BIOS firmware nor MBR disks are supported.
   - Optimized for OpenRC; no systemd support.
   - Build-time optimizations for x86-64-v3 and support for ARM64 builds.
   - Automatic optimized kernel selection depending on the CPU vendor.
   - Support for RAID arrays and LVM volumes as installation targets.
-  - Install to existing writable linear or striped LVM logical volumes, with an existing FAT EFI System Partition on a GPT disk. Selected logical volumes are formatted; other volumes, volume groups, and the EFI filesystem are preserved. Thin volumes, snapshots, LVM layout editing, and encrypted physical volumes are not supported.
+  - Install to existing writable linear or striped LVM logical volumes, with an existing FAT EFI System Partition on a GPT disk. 
+    - Selected logical volumes are formatted; other volumes, volume groups, and the EFI filesystem are preserved.
+    - > [!WARNING]
+      >_Thin volumes, snapshots, LVM layout editing, and encrypted physical volumes are not supported._
   - Fully integrated support for Secure Boot with Nitrux.
 
 ## Requirements
