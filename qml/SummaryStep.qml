@@ -333,7 +333,7 @@ ColumnLayout {
                     : (!installationPlan.targetDiskInfo.gpt
                         ? qsTr("I understand that installing will replace the partition table and format assigned partitions on %1.")
                             .arg(installationPlan.targetDisk || qsTr("the selected disk"))
-                        : qsTr("I understand that installing will format the assigned partitions on %1, including the selected EFI partition.")
+                        : qsTr("I understand that installing will apply the selected partition changes on %1 and install files. Only partitions marked Format will be formatted.")
                             .arg(installationPlan.targetDisk || qsTr("the selected disk"))))
             onToggled: installationPlan.acknowledgeDiskErasure = checked
         }

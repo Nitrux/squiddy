@@ -740,7 +740,7 @@ Maui.PopupPage {
         readonly property bool canApply: Number(sizeText) > 0
             && (contentValue !== "format"
                 || (mountPointValue.length > 0 && labelText.trim().length > 0))
-            && (!encryptedValue || validEncryptionPassphrase)
+            && (contentValue !== "format" || !encryptedValue || validEncryptionPassphrase)
 
         onOpened: {
             if (dialog.selectedIndex < 0 || dialog.selectedIndex >= dialog.draft.length)
@@ -759,15 +759,18 @@ Maui.PopupPage {
                 return
             const row = dialog.draft[dialog.selectedIndex]
             const sizeMiB = Number(sizeText)
-            const sectorCount = Math.floor((sizeMiB * 1048576) / Number(dialog.diskInfo.sectorSize))
+            const sectorCount = contentValue === "keep"
+                && sizeMiB === Math.floor(Number(row.sectorCount) * Number(dialog.diskInfo.sectorSize) / 1048576)
+                ? Number(row.sectorCount) : Math.floor((sizeMiB * 1048576) / Number(dialog.diskInfo.sectorSize))
             if (sectorCount < 1)
                 return
             const formatPartition = contentValue === "format"
-            const role = formatPartition ? mountPointValue : ""
-            const encrypted = !!role && role !== "/boot/efi" && encryptedValue
+            const role = mountPointValue
+            const encrypted = formatPartition && !!role && role !== "/boot/efi" && encryptedValue
             const action = row.action === "create" ? "create"
                 : (sectorCount !== Number(row.originalSectorCount) ? "resize" : row.action)
-            const label = labelText || (role ? dialog.defaultLabel(role) : "")
+            const label = formatPartition ? (labelText || (role ? dialog.defaultLabel(role) : ""))
+                : row.originalLabel
             dialog.updateRow(dialog.selectedIndex, {
                 mountPoint: role,
                 sectorCount: sectorCount,
@@ -777,7 +780,7 @@ Maui.PopupPage {
                 filesystemLabel: role ? label : "",
                 encrypted: encrypted,
                 format: formatPartition && !!role,
-                plannedTypeGuid: role ? dialog.typeForRole(role, encrypted) : row.typeGuid
+                plannedTypeGuid: formatPartition && role ? dialog.typeForRole(role, encrypted) : row.typeGuid
             })
             dialog.creatingPartition = false
             editPartitionDialog.close()
@@ -839,14 +842,13 @@ Maui.PopupPage {
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            visible: editPartitionDialog.contentValue === "format"
             label1.text: qsTr("File System")
             label2.text: qsTr("Nitrux uses FAT32 for EFI, XFS for root, F2FS for data, and Linuxswap for swap.")
             label2.wrapMode: Text.Wrap
         }
 
         ComboBox {
-            visible: editPartitionDialog.contentValue === "format"
+            enabled: editPartitionDialog.contentValue === "format"
             Layout.fillWidth: true
             popup.enter: Transition {
                 PropertyAction { property: "scale"; value: 1 }
@@ -858,8 +860,12 @@ Maui.PopupPage {
                 }
             }
             model: ["FAT32", "XFS", "F2FS", "Linuxswap"]
-            currentIndex: ["vfat", "xfs", "f2fs", "swap"].indexOf(dialog.filesystemForRole(editPartitionDialog.mountPointValue))
-            displayText: currentIndex < 0 ? qsTr("Choose a file system") : currentText
+            currentIndex: ["vfat", "xfs", "f2fs", "swap"].indexOf(editPartitionDialog.contentValue === "format"
+                ? dialog.filesystemForRole(editPartitionDialog.mountPointValue)
+                : (dialog.draft[dialog.selectedIndex]?.originalFilesystem || ""))
+            displayText: editPartitionDialog.contentValue === "keep"
+                ? (dialog.draft[dialog.selectedIndex]?.originalFilesystem || qsTr("Unknown"))
+                : currentIndex < 0 ? qsTr("Choose a file system") : currentText
             onActivated: {
                 if (currentIndex === 2 && editPartitionDialog.mountPointValue === "/var/lib") return
                 const homeAssigned = dialog.draft.some((row, index) => index !== dialog.selectedIndex
@@ -874,14 +880,14 @@ Maui.PopupPage {
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            visible: editPartitionDialog.contentValue === "format"
             label1.text: qsTr("Mount Point")
-            label2.text: qsTr("Choosing a mount point also selects its file system.")
+            label2.text: editPartitionDialog.contentValue === "format"
+                ? qsTr("Choosing a mount point also selects its file system.")
+                : qsTr("Assign the existing file system without formatting or changing its label.")
             label2.wrapMode: Text.Wrap
         }
 
         ComboBox {
-            visible: editPartitionDialog.contentValue === "format"
             Layout.fillWidth: true
             popup.enter: Transition {
                 PropertyAction { property: "scale"; value: 1 }
@@ -913,22 +919,22 @@ Maui.PopupPage {
             leftPadding: 0
             rightPadding: 0
             Layout.fillWidth: true
-            visible: editPartitionDialog.contentValue === "format"
             label1.text: qsTr("Partition label")
             label2.text: qsTr("Enter a label for this partition.")
             label2.wrapMode: Text.Wrap
         }
 
         Maui.TextField {
-            visible: editPartitionDialog.contentValue === "format"
             Layout.fillWidth: true
-            text: editPartitionDialog.labelText
+            readOnly: editPartitionDialog.contentValue === "keep"
+            text: editPartitionDialog.contentValue === "format" ? editPartitionDialog.labelText
+                : (dialog.draft[dialog.selectedIndex]?.originalLabel || "")
             maximumLength: editPartitionDialog.mountPointValue === "/boot/efi" ? 11 : 36
             validator: RegularExpressionValidator {
                 regularExpression: editPartitionDialog.mountPointValue === "/boot/efi"
                     ? /^[A-Za-z0-9_]{1,11}$/ : /^[A-Za-z0-9 _.-]{0,36}$/
             }
-            onTextChanged: editPartitionDialog.labelText = text
+            onTextChanged: if (editPartitionDialog.contentValue === "format") editPartitionDialog.labelText = text
         }
 
         Maui.FlexSectionItem {

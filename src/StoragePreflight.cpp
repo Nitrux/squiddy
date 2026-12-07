@@ -744,7 +744,14 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     static const QRegularExpression labelPattern(QStringLiteral("^[A-Za-z0-9_]{1,11}$"));
     if (partitioningMode == QStringLiteral("manual") || lvmMode) {
         for (const QString& role : roles) {
-            if (manualAssignments.values().contains(QVariant(role))
+            const bool kept = partitioningMode == QStringLiteral("manual")
+                && std::any_of(manualPartitionLayout.cbegin(), manualPartitionLayout.cend(), [&role](const QVariant& value) {
+                    const QVariantMap row = value.toMap();
+                    return row.value(QStringLiteral("mountPoint")).toString() == role
+                        && row.value(QStringLiteral("action")).toString() != QStringLiteral("delete")
+                        && !row.value(QStringLiteral("format")).toBool();
+                });
+            if (!kept && manualAssignments.values().contains(QVariant(role))
                 && !labelPattern.match(partitionLabels.value(role).toString()).hasMatch())
                 result.errors.append(QObject::tr("Enter a label of 1–11 letters, digits, or underscores for %1.").arg(role));
         }
@@ -988,6 +995,14 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 result.errors.append(QObject::tr("An existing partition changed after the editor was opened."));
                 return result;
             }
+            if (action != QStringLiteral("create") && action != QStringLiteral("delete")
+                && !row.value(QStringLiteral("format")).toBool()
+                && (row.value(QStringLiteral("label")) != originalRow.value(QStringLiteral("label"))
+                    || row.value(QStringLiteral("plannedTypeGuid"), row.value(QStringLiteral("typeGuid"))).toString()
+                        .compare(originalRow.value(QStringLiteral("typeGuid")).toString(), Qt::CaseInsensitive) != 0)) {
+                result.errors.append(QObject::tr("Keeping a partition must preserve its label and GPT type."));
+                return result;
+            }
             if (action == QStringLiteral("keep")
                 && row.value(QStringLiteral("sectorCount")).toULongLong()
                     != originalRow.value(QStringLiteral("sectorCount")).toULongLong()) {
@@ -1157,8 +1172,12 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 : role == QStringLiteral("/home") ? encryptHome
                 : role == QStringLiteral("/var/lib") ? encryptVarLib
                 : role == QStringLiteral("swap") ? encryptSwap : false;
-            if (!plannedEntry.isEmpty() && !plannedEntry.value(QStringLiteral("format")).toBool()) {
-                result.errors.append(QObject::tr("Partitions assigned to Nitrux must be formatted."));
+            const bool keepFilesystem = !plannedEntry.isEmpty()
+                && !plannedEntry.value(QStringLiteral("format")).toBool();
+            if (keepFilesystem && (action == QStringLiteral("create") || encrypted
+                    || entry.value(QStringLiteral("originalFilesystem")).toString() != filesystem)) {
+                result.errors.append(QObject::tr("Keeping %1 for %2 requires an existing, unencrypted %3 filesystem.")
+                    .arg(it.key(), role, filesystem));
                 return result;
             }
             if (type == luksGuid && !encrypted) {
@@ -1180,7 +1199,8 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                     : role == QStringLiteral("swap") ? QStringLiteral("LUKS2 + Linuxswap")
                     : QStringLiteral("LUKS2 + F2FS"))
                 : filesystem;
-            const QString targetLabel = plannedEntry.isEmpty()
+            const QString targetLabel = keepFilesystem ? entry.value(QStringLiteral("label")).toString()
+                : plannedEntry.isEmpty()
                 ? partitionLabels.value(role).toString()
                 : plannedEntry.value(QStringLiteral("filesystemLabel")).toString();
             const quint64 startSector = plannedEntry.isEmpty()
@@ -1192,8 +1212,10 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                                            size, result.logicalBlockSize, 0, required, encrypted,
                                            role == QStringLiteral("/home") || role == QStringLiteral("/var/lib"));
             row.insert(QStringLiteral("device"), it.key());
-            row.insert(QStringLiteral("action"), QStringLiteral("format"));
+            row.insert(QStringLiteral("action"), keepFilesystem ? QStringLiteral("keep") : QStringLiteral("format"));
             row.insert(QStringLiteral("filesystemLabel"), targetLabel);
+            if (keepFilesystem)
+                row.insert(QStringLiteral("note"), QObject::tr("Keep the existing filesystem and label; install files without formatting."));
             row.insert(QStringLiteral("originalSizeBytes"), entry.value(QStringLiteral("sizeBytes")));
             result.layout.append(row);
             selectedRoles.insert(role);

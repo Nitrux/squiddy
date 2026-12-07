@@ -443,6 +443,19 @@ QVariantMap rowForRole(const InstallationPlan& plan, const QString& role)
     return {};
 }
 
+bool formatsRole(const InstallationPlan& plan, const QString& role)
+{
+    return plan.partitioningMode != PartitioningMode::Manual
+        || rowForRole(plan, role).value(QStringLiteral("action")).toString() == QStringLiteral("format");
+}
+
+QString dataMountOptions(const InstallationPlan& plan, const QString& role)
+{
+    return formatsRole(plan, role)
+        ? QStringLiteral("defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime")
+        : QStringLiteral("defaults");
+}
+
 QString deviceForRole(const InstallationPlan& plan, const QString& role)
 {
     return rowForRole(plan, role).value(QStringLiteral("device")).toString();
@@ -903,13 +916,13 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
         const QByteArray source = homeLuks.isEmpty()
             ? QByteArray("UUID=") + homeFilesystemUuid.toLatin1()
             : QByteArray("/dev/mapper/nx_home");
-        fstab += source + " /home f2fs defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime 0 2\n";
+        fstab += source + " /home f2fs " + dataMountOptions(plan, QStringLiteral("/home")).toLatin1() + " 0 2\n";
     }
     if (!varPartition.isEmpty()) {
         const QByteArray source = varLuks.isEmpty()
             ? QByteArray("UUID=") + varFilesystemUuid.toLatin1()
             : QByteArray("/dev/mapper/nx_var_lib");
-        fstab += source + " /var/lib f2fs defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime 0 2\n";
+        fstab += source + " /var/lib f2fs " + dataMountOptions(plan, QStringLiteral("/var/lib")).toLatin1() + " 0 2\n";
     }
 
     const QString swapPartition = deviceForRole(plan, QStringLiteral("swap"));
@@ -1348,7 +1361,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
     const QString fatFormatter = QStandardPaths::findExecutable(QStringLiteral("mkfs.fat"));
     const QString vfatFormatter = fatFormatter.isEmpty()
         ? QStandardPaths::findExecutable(QStringLiteral("mkfs.vfat")) : fatFormatter;
-    if (!lvmMode && (vfatFormatter.isEmpty()
+    if (!lvmMode && formatsRole(plan, QStringLiteral("/boot/efi")) && (vfatFormatter.isEmpty()
         || !run(vfatFormatter, {QStringLiteral("-F"), QStringLiteral("32"),
             QStringLiteral("-n"), labelForRole(plan, QStringLiteral("/boot/efi")), esp}, {}, nullptr, error)))
         return false;
@@ -1370,25 +1383,31 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         mapperGuard.opened.append(QFileInfo(mapper).fileName());
         return true;
     };
-    if (!openEncrypted(encryptRoot, rootPartition, rootDevice)
-        || !runPath(QStringLiteral("mkfs.xfs"), {QStringLiteral("-f"), QStringLiteral("-L"),
-            labelForRole(plan, QStringLiteral("/")), rootDevice}, {}, nullptr, error))
+    if (formatsRole(plan, QStringLiteral("/"))
+        && (!openEncrypted(encryptRoot, rootPartition, rootDevice)
+            || !runPath(QStringLiteral("mkfs.xfs"), {QStringLiteral("-f"), QStringLiteral("-L"),
+                labelForRole(plan, QStringLiteral("/")), rootDevice}, {}, nullptr, error)))
         return false;
 
     const auto setupF2fs = [&](bool encrypted, const QString& partition, const QString& mapper,
-                               const QString& label) -> bool {
+                               const QString& role) -> bool {
+        if (!formatsRole(plan, role))
+            return true;
+        const QString label = labelForRole(plan, role);
         return openEncrypted(encrypted, partition, mapper)
             && runPath(QStringLiteral("mkfs.f2fs"), {QStringLiteral("-f"), QStringLiteral("-O"),
                 QStringLiteral("compression"), QStringLiteral("-l"), label,
                 encrypted ? mapper : partition}, {}, nullptr, error);
     };
     if ((!homePartition.isEmpty()
-            && !setupF2fs(encryptHome, homePartition, homeDevice, labelForRole(plan, QStringLiteral("/home"))))
+            && !setupF2fs(encryptHome, homePartition, homeDevice, QStringLiteral("/home")))
         || (!varPartition.isEmpty()
-            && !setupF2fs(encryptVarLib, varPartition, varDevice, labelForRole(plan, QStringLiteral("/var/lib"))))
-        || (encryptSwap && !openEncrypted(true, swapPartition, swapDevice)))
+            && !setupF2fs(encryptVarLib, varPartition, varDevice, QStringLiteral("/var/lib")))
+        || (encryptSwap && formatsRole(plan, QStringLiteral("swap"))
+            && !openEncrypted(true, swapPartition, swapDevice)))
         return false;
     if (!swapPartition.isEmpty()
+        && formatsRole(plan, QStringLiteral("swap"))
         && !runPath(QStringLiteral("mkswap"), {QStringLiteral("-L"),
             labelForRole(plan, QStringLiteral("swap")), swapDevice}, {}, nullptr, error))
         return false;
@@ -1410,9 +1429,9 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
             *error = QObject::tr("Could not create filesystem mount points."); break;
         }
         if ((!homeDevice.isEmpty() && !mountDevice(homeDevice, root + QStringLiteral("/home"),
-                {QStringLiteral("defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime")}, &mounts, error))
+                {dataMountOptions(plan, QStringLiteral("/home"))}, &mounts, error))
             || (!varDevice.isEmpty() && !mountDevice(varDevice, root + QStringLiteral("/var/lib"),
-                {QStringLiteral("defaults,compress_algorithm=zstd:6,compress_chksum,atgc,gc_merge,lazytime")}, &mounts, error))
+                {dataMountOptions(plan, QStringLiteral("/var/lib"))}, &mounts, error))
             || !mountDevice(esp, root + QStringLiteral("/boot/efi"), {QStringLiteral("umask=0077")}, &mounts, error)) break;
 
         if (stopped()) break;
