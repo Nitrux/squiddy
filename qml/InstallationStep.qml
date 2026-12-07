@@ -85,14 +85,16 @@ StepCard {
         font: Maui.Style.h2Font
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
-        text: installationPlan.debugMode
+        readonly property string statusMessage: installationPlan.debugMode
             ? (root.mockStopped ? qsTr("Simulation stopped")
                 : root.mockFinished ? qsTr("Simulation complete") : root.phases[root.completedPhases])
             : (privilegedInstaller.busy
                 ? (privilegedInstaller.progressPhase.length
                     ? privilegedInstaller.progressPhase : qsTr("Preparing installation…"))
                 : (privilegedInstaller.installationSucceeded ? qsTr("Installation completed.")
-                    : qsTr("An error occurred. See the debug output for details.")))
+                    : qsTr("An error occurred; see the debug output for details")))
+        text: statusMessage.replace(/[.…]/g, "")
+            .replace(/(^|\s)\S/g, character => character.toLocaleUpperCase())
     }
 
     ProgressBar {

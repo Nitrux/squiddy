@@ -1498,7 +1498,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         setGrubValue(QStringLiteral("GRUB_DISABLE_OS_PROBER"), QStringLiteral("false"));
         setGrubValue(QStringLiteral("GRUB_DISABLE_RECOVERY"), QStringLiteral("true"));
         setGrubValue(QStringLiteral("GRUB_DISABLE_SUBMENU"), QStringLiteral("true"));
-        setGrubValue(QStringLiteral("GRUB_ENABLE_CRYPTODISK"), QStringLiteral("true"));
+        setGrubValue(QStringLiteral("GRUB_ENABLE_CRYPTODISK"), QStringLiteral("y"));
         setGrubValue(QStringLiteral("GRUB_RECORDFAIL_TIMEOUT"), QStringLiteral("0"));
         setGrubValue(QStringLiteral("GRUB_TERMINAL_OUTPUT"), QStringLiteral("\"gfxterm\""));
         setGrubValue(QStringLiteral("GRUB_THEME"), QStringLiteral("\"/usr/share/grub/themes/nitrux/theme.txt\""));
