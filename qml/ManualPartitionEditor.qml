@@ -926,9 +926,11 @@ Maui.PopupPage {
 
         Maui.TextField {
             Layout.fillWidth: true
+            enabled: editPartitionDialog.contentValue === "format"
             readOnly: editPartitionDialog.contentValue === "keep"
             text: editPartitionDialog.contentValue === "format" ? editPartitionDialog.labelText
-                : (dialog.draft[dialog.selectedIndex]?.originalLabel || "")
+                : ((dialog.diskInfo.partitions || []).find(partition =>
+                    partition.device === dialog.draft[dialog.selectedIndex]?.device)?.filesystemLabel || "")
             maximumLength: editPartitionDialog.mountPointValue === "/boot/efi" ? 11 : 36
             validator: RegularExpressionValidator {
                 regularExpression: editPartitionDialog.mountPointValue === "/boot/efi"

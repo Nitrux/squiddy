@@ -487,6 +487,7 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
             return info;
         used.push_back({start, start + count});
         QString filesystem;
+        QString filesystemLabel;
         const QString blkid = QStandardPaths::findExecutable(QStringLiteral("blkid"));
         if (!blkid.isEmpty()) {
             QProcess probe;
@@ -497,6 +498,17 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
             if (probe.waitForStarted() && probe.waitForFinished(5000)
                 && probe.exitStatus() == QProcess::NormalExit && probe.exitCode() == 0)
                 filesystem = QString::fromLocal8Bit(probe.readAllStandardOutput()).trimmed().toLower();
+            QProcess labelProbe;
+            labelProbe.setProgram(blkid);
+            labelProbe.setArguments({QStringLiteral("--probe"), QStringLiteral("--match-tag"),
+                QStringLiteral("LABEL"), QStringLiteral("--output"), QStringLiteral("value"), node});
+            labelProbe.start();
+            if (labelProbe.waitForStarted() && labelProbe.waitForFinished(5000)
+                && labelProbe.exitStatus() == QProcess::NormalExit && labelProbe.exitCode() == 0) {
+                filesystemLabel = QString::fromLocal8Bit(labelProbe.readAllStandardOutput());
+                if (filesystemLabel.endsWith(QLatin1Char('\n')))
+                    filesystemLabel.chop(1);
+            }
         }
         const bool shrinkable = filesystem == QStringLiteral("ext2")
             || filesystem == QStringLiteral("ext3") || filesystem == QStringLiteral("ext4")
@@ -512,6 +524,7 @@ QVariantMap SystemDiscovery::inspectTargetDisk(const QString& devicePath, const 
                 return ok ? number : 0;
             }()},
             {QStringLiteral("filesystem"), filesystem},
+            {QStringLiteral("filesystemLabel"), filesystemLabel},
             {QStringLiteral("shrinkable"), shrinkable},
             {QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(start)},
             {QStringLiteral("sectorCount"), QVariant::fromValue<qulonglong>(count)},
