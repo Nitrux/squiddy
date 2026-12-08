@@ -5,6 +5,7 @@
 
 #include "../SystemDiscovery.h"
 #include "../LvmStorage.h"
+#include "../ManualPartitionMoves.h"
 
 #include <QCryptographicHash>
 #include <QDir>
@@ -40,6 +41,7 @@ bool runPath(const QString& name, const QStringList& arguments, const QByteArray
 
 struct LvmActivationGuard {
     QStringList activated;
+    QStringList createdGroups;
 
     bool close(QString* error)
     {
@@ -53,6 +55,15 @@ struct LvmActivationGuard {
                 return false;
             }
             activated.removeLast();
+        }
+        while (!createdGroups.isEmpty()) {
+            QString detail;
+            if (!runPath(QStringLiteral("lvm"), {QStringLiteral("vgchange"), QStringLiteral("--activate"),
+                    QStringLiteral("n"), createdGroups.constLast()}, {}, nullptr, &detail)) {
+                if (error) *error += QObject::tr("\nCould not deactivate the created volume group: %1").arg(detail);
+                return false;
+            }
+            createdGroups.removeLast();
         }
         return true;
     }
@@ -611,6 +622,27 @@ bool growManualFilesystem(const QVariantMap& resizeRow, QString* error)
     if (filesystem == QStringLiteral("vfat"))
         return runPath(QStringLiteral("fatresize"),
             {QStringLiteral("--size"), QStringLiteral("%1Mi").arg(targetMiB), device}, {}, nullptr, error);
+    if (filesystem == QStringLiteral("f2fs")) {
+        return runPath(QStringLiteral("fsck.f2fs"), {QStringLiteral("-f"), device}, {}, nullptr, error)
+            && runPath(QStringLiteral("resize.f2fs"), {device}, {}, nullptr, error)
+            && runPath(QStringLiteral("fsck.f2fs"), {QStringLiteral("-f"), device}, {}, nullptr, error);
+    }
+    if (filesystem == QStringLiteral("xfs")) {
+        QTemporaryDir mountPoint(QStringLiteral("/run/squiddy-xfs-grow-XXXXXX"));
+        if (!mountPoint.isValid()) {
+            *error = QObject::tr("Could not create a temporary filesystem mount point.");
+            return false;
+        }
+        if (!runPath(QStringLiteral("mount"), {device, mountPoint.path()}, {}, nullptr, error)) return false;
+        bool success = runPath(QStringLiteral("xfs_growfs"),
+            {QStringLiteral("-d"), mountPoint.path()}, {}, nullptr, error);
+        QString unmountError;
+        if (!runPath(QStringLiteral("umount"), {mountPoint.path()}, {}, nullptr, &unmountError)) {
+            if (success) *error = unmountError;
+            success = false;
+        }
+        return success;
+    }
     if (filesystem == QStringLiteral("swap"))
         return true;
     if (filesystem != QStringLiteral("btrfs")) {
@@ -686,6 +718,122 @@ bool shrinkSharedPartition(const InstallationPlan& plan, const QVariantMap& resi
         && runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error);
 }
 
+bool activateManualPartitionTable(const QString& disk, QString* error)
+{
+    return runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)
+        && runPath(QStringLiteral("blockdev"), {QStringLiteral("--rereadpt"), disk}, {}, nullptr, error)
+        && runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error);
+}
+
+bool writeManualPartitionTable(const QString& disk, const QString& tableId,
+                               const QVariantList& layout, QString* error)
+{
+    QByteArray table = "label: gpt\n";
+    if (!tableId.isEmpty())
+        table += "label-id: " + tableId.toLatin1() + "\n";
+    table += "unit: sectors\n\n";
+    for (const QVariant& value : layout) {
+        const QVariantMap row = value.toMap();
+        if (row.value(QStringLiteral("action")).toString() == QStringLiteral("delete"))
+            continue;
+        const QString device = row.value(QStringLiteral("device")).toString();
+        const quint64 start = row.value(QStringLiteral("startSector")).toULongLong();
+        const quint64 count = row.value(QStringLiteral("sectorCount")).toULongLong();
+        const QString type = row.value(QStringLiteral("plannedTypeGuid"),
+            row.value(QStringLiteral("typeGuid")).toString()).toString();
+        const QString name = row.value(QStringLiteral("label")).toString();
+        table += device.toLatin1() + " : start=" + QByteArray::number(start)
+            + ", size=" + QByteArray::number(count) + ", type=" + type.toLatin1();
+        const QString uuid = row.value(QStringLiteral("uuid")).toString();
+        if (!uuid.isEmpty()) table += ", uuid=" + uuid.toLatin1();
+        const QString attributes = row.value(QStringLiteral("attributes")).toString();
+        if (!attributes.isEmpty()) table += ", attrs=" + attributes.toLatin1();
+        table += ", name=\"" + name.toUtf8() + "\"\n";
+    }
+    return runPath(QStringLiteral("sfdisk"),
+        {QStringLiteral("--no-reread"), QStringLiteral("--no-tell-kernel"), QStringLiteral("--lock=yes"),
+         QStringLiteral("--wipe"), QStringLiteral("never"), QStringLiteral("--wipe-partitions"), QStringLiteral("never"),
+         QStringLiteral("--force"), disk}, table, nullptr, error)
+        && activateManualPartitionTable(disk, error);
+}
+
+bool moveManualPartitions(const InstallationPlan& plan, const QString& tableId,
+                          const std::vector<int>& order, QString* error)
+{
+    if (order.empty()) return true;
+    QTemporaryDir records(QStringLiteral("/run/squiddy-move-XXXXXX"));
+    if (!records.isValid()) {
+        *error = QObject::tr("Could not create a directory for partition move logs and backups.");
+        return false;
+    }
+    records.setAutoRemove(false);
+    if (commandLog) commandLog(QObject::tr("Partition move logs and table backups: %1").arg(records.path()));
+    QVariantList intermediate;
+    for (const auto& value : plan.manualPartitionLayout) {
+        auto row = value.toMap();
+        if (row.value(QStringLiteral("action")).toString() == QStringLiteral("delete")
+            || row.value(QStringLiteral("action")).toString() == QStringLiteral("create")
+            || row.value(QStringLiteral("format")).toBool()) continue;
+        row.insert(QStringLiteral("startSector"), row.value(QStringLiteral("originalStartSector")));
+        row.insert(QStringLiteral("sectorCount"), QVariant::fromValue<qulonglong>(std::min(
+            row.value(QStringLiteral("originalSectorCount")).toULongLong(),
+            row.value(QStringLiteral("sectorCount")).toULongLong())));
+        intermediate.append(row);
+    }
+    // Drop only partitions approved for deletion/formatting and apply shrinks.
+    // No preserved source data is moved by this intermediate table write.
+    if (!writeManualPartitionTable(plan.targetDevice, tableId, intermediate, error)) return false;
+    for (const int number : order) {
+        QVariantMap row;
+        for (const auto& value : plan.manualPartitionLayout) {
+            const auto candidate = value.toMap();
+            if (candidate.value(QStringLiteral("partitionNumber")).toInt() == number
+                && candidate.value(QStringLiteral("action")).toString() != QStringLiteral("delete")) row = candidate;
+        }
+        const quint64 count = std::min(row.value(QStringLiteral("originalSectorCount")).toULongLong(),
+                                       row.value(QStringLiteral("sectorCount")).toULongLong());
+        const auto before = SystemDiscovery::inspectTargetDisk(plan.targetDevice, plan.imagePath);
+        QVariantMap source;
+        for (const auto& value : before.value(QStringLiteral("partitions")).toList()) {
+            if (value.toMap().value(QStringLiteral("partitionNumber")).toInt() == number) source = value.toMap();
+        }
+        const QString device = row.value(QStringLiteral("device")).toString();
+        if (row.isEmpty() || before.value(QStringLiteral("tableId")).toString() != tableId
+            || source.value(QStringLiteral("startSector")) != row.value(QStringLiteral("originalStartSector"))
+            || source.value(QStringLiteral("sectorCount")).toULongLong() != count
+            || source.value(QStringLiteral("uuid")) != row.value(QStringLiteral("originalUuid"))) {
+            *error = QObject::tr("A kept partition changed before its data could be moved.");
+            return false;
+        }
+        if (!LvmStorage::unusedBlockDevice(device, error)) return false;
+        const QString prefix = records.path() + QStringLiteral("/partition-") + QString::number(number);
+        const QByteArray script = "start=" + QByteArray::number(row.value(QStringLiteral("startSector")).toULongLong())
+            + ", size=" + QByteArray::number(count) + "\n";
+        if (commandLog) commandLog(QObject::tr("Moving kept partition %1 to sector %2")
+            .arg(device).arg(row.value(QStringLiteral("startSector")).toULongLong()));
+        if (!runPath(QStringLiteral("sfdisk"),
+                {QStringLiteral("--no-reread"), QStringLiteral("--no-tell-kernel"), QStringLiteral("--lock=yes"),
+                 QStringLiteral("--wipe"), QStringLiteral("never"), QStringLiteral("--wipe-partitions"), QStringLiteral("never"),
+                 QStringLiteral("--force"), QStringLiteral("--backup"), QStringLiteral("--backup-file"), prefix + QStringLiteral(".table"),
+                 QStringLiteral("--move-data=") + prefix + QStringLiteral(".move"), QStringLiteral("--move-use-fsync"),
+                 QStringLiteral("--partno"), QString::number(number), plan.targetDevice}, script, nullptr, error)
+            || !activateManualPartitionTable(plan.targetDevice, error)) return false;
+        const auto after = SystemDiscovery::inspectTargetDisk(plan.targetDevice, plan.imagePath);
+        QVariantMap moved;
+        for (const auto& value : after.value(QStringLiteral("partitions")).toList()) {
+            if (value.toMap().value(QStringLiteral("partitionNumber")).toInt() == number) moved = value.toMap();
+        }
+        if (after.value(QStringLiteral("tableId")).toString() != tableId
+            || moved.value(QStringLiteral("startSector")) != row.value(QStringLiteral("startSector"))
+            || moved.value(QStringLiteral("sectorCount")).toULongLong() != count
+            || moved.value(QStringLiteral("uuid")) != row.value(QStringLiteral("originalUuid"))) {
+            *error = QObject::tr("The moved partition does not match the approved position.");
+            return false;
+        }
+    }
+    return true;
+}
+
 bool applyManualPartitionLayout(const InstallationPlan& plan, QString* error)
 {
     const QVariantMap current = SystemDiscovery::inspectTargetDisk(plan.targetDevice, plan.imagePath);
@@ -699,6 +847,23 @@ bool applyManualPartitionLayout(const InstallationPlan& plan, QString* error)
             return value.toMap().value(QStringLiteral("action")).toString() != QStringLiteral("create");
         })) {
         *error = QObject::tr("Only new partitions can be staged for a new GPT partition table.");
+        return false;
+    }
+    std::vector<ManualPartitionGeometry> preserved;
+    for (const auto& value : plan.manualPartitionLayout) {
+        const auto row = value.toMap();
+        if (row.value(QStringLiteral("action")).toString() == QStringLiteral("delete")
+            || row.value(QStringLiteral("action")).toString() == QStringLiteral("create")
+            || row.value(QStringLiteral("format")).toBool()) continue;
+        preserved.push_back({row.value(QStringLiteral("partitionNumber")).toInt(),
+            row.value(QStringLiteral("originalStartSector")).toULongLong(),
+            row.value(QStringLiteral("originalSectorCount")).toULongLong(),
+            row.value(QStringLiteral("startSector")).toULongLong(),
+            row.value(QStringLiteral("sectorCount")).toULongLong()});
+    }
+    std::vector<int> order;
+    if (!planManualPartitionMoves(preserved, &order)) {
+        *error = QObject::tr("The kept partitions cannot be moved without overwriting other kept data.");
         return false;
     }
     for (const QVariant& value : plan.manualPartitionLayout) {
@@ -720,37 +885,8 @@ bool applyManualPartitionLayout(const InstallationPlan& plan, QString* error)
         }
     }
 
-    QByteArray table = "label: gpt\n";
-    if (!tableId.isEmpty())
-        table += "label-id: " + tableId.toLatin1() + "\n";
-    table += "unit: sectors\n\n";
-    for (const QVariant& value : plan.manualPartitionLayout) {
-        const QVariantMap row = value.toMap();
-        if (row.value(QStringLiteral("action")).toString() == QStringLiteral("delete"))
-            continue;
-        const QString device = row.value(QStringLiteral("device")).toString();
-        const quint64 start = row.value(QStringLiteral("startSector")).toULongLong();
-        const quint64 count = row.value(QStringLiteral("sectorCount")).toULongLong();
-        const QString type = row.value(QStringLiteral("plannedTypeGuid"),
-            row.value(QStringLiteral("typeGuid")).toString()).toString();
-        const QString name = row.value(QStringLiteral("label")).toString();
-        table += device.toLatin1() + " : start=" + QByteArray::number(start)
-            + ", size=" + QByteArray::number(count) + ", type=" + type.toLatin1();
-        const QString uuid = row.value(QStringLiteral("uuid")).toString();
-        if (!uuid.isEmpty()) table += ", uuid=" + uuid.toLatin1();
-        const QString attributes = row.value(QStringLiteral("attributes")).toString();
-        if (!attributes.isEmpty()) table += ", attrs=" + attributes.toLatin1();
-        table += ", name=\"" + name.toUtf8() + "\"\n";
-    }
-    // Drain device probing before the single checked kernel partition-table reread.
-    if (!runPath(QStringLiteral("sfdisk"),
-            {QStringLiteral("--no-reread"), QStringLiteral("--no-tell-kernel"),
-             QStringLiteral("--force"), plan.targetDevice},
-            table, nullptr, error)
-        || !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)
-        || !runPath(QStringLiteral("blockdev"), {QStringLiteral("--rereadpt"), plan.targetDevice}, {}, nullptr, error)
-        || !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error))
-        return false;
+    if (!moveManualPartitions(plan, tableId, order, error)
+        || !writeManualPartitionTable(plan.targetDevice, tableId, plan.manualPartitionLayout, error)) return false;
     for (const QVariant& value : plan.manualPartitionLayout) {
         const QVariantMap row = value.toMap();
         if (row.value(QStringLiteral("action")).toString() == QStringLiteral("create")
@@ -782,8 +918,9 @@ bool createPartitions(const InstallationPlan& plan, QString* error)
             : plan.swapChoice == SwapChoice::Suspend ? QStringLiteral("Suspend")
             : plan.swapChoice == SwapChoice::File ? QStringLiteral("File") : QStringLiteral("Small"),
         plan.partitions.at(0).encrypted, plan.partitions.at(1).encrypted,
-        plan.partitions.at(2).encrypted, plan.encryptSwap,
-        plan.partitioningMode == PartitioningMode::Automated ? QStringLiteral("automated")
+        plan.partitions.at(2).encrypted, plan.encryptSwap, plan.encryptLvm,
+        plan.partitioningMode == PartitioningMode::AutomatedLvm ? QStringLiteral("lvm-automated")
+            : plan.partitioningMode == PartitioningMode::Automated ? QStringLiteral("automated")
             : (plan.partitioningMode == PartitioningMode::Shared ? QStringLiteral("share")
                 : (plan.partitioningMode == PartitioningMode::Lvm ? QStringLiteral("lvm") : QStringLiteral("manual"))),
         plan.manualAssignments, plan.manualPartitionLayout, plan.partitionLabels, plan.partitionSizesMiB,
@@ -807,7 +944,8 @@ bool createPartitions(const InstallationPlan& plan, QString* error)
                 return false;
         }
     }
-    QByteArray table = plan.partitioningMode == PartitioningMode::Automated
+    QByteArray table = (plan.partitioningMode == PartitioningMode::Automated
+        || plan.partitioningMode == PartitioningMode::AutomatedLvm)
         ? QByteArray("label: gpt\nunit: sectors\n\n") : QByteArray("unit: sectors\n\n");
     for (const QVariant& rowValue : plan.storageLayout) {
         const QVariantMap row = rowValue.toMap();
@@ -821,12 +959,107 @@ bool createPartitions(const InstallationPlan& plan, QString* error)
         table += ", type=" + row.value(QStringLiteral("typeGuid")).toString().toLatin1();
         table += ", name=\"" + row.value(QStringLiteral("label")).toString().toLatin1() + "\"\n";
     }
-    const QStringList arguments = plan.partitioningMode == PartitioningMode::Shared
+    QStringList arguments = plan.partitioningMode == PartitioningMode::Shared
         ? QStringList{QStringLiteral("--append"), QStringLiteral("--wipe"), QStringLiteral("never"),
                       QStringLiteral("--wipe-partitions"), QStringLiteral("always"), plan.targetDevice}
         : QStringList{QStringLiteral("--wipe"), QStringLiteral("always"),
                       QStringLiteral("--wipe-partitions"), QStringLiteral("always"), plan.targetDevice};
+    if (plan.partitioningMode == PartitioningMode::AutomatedLvm)
+        arguments = QStringList{QStringLiteral("--no-reread"), QStringLiteral("--no-tell-kernel")} + arguments;
     return runPath(QStringLiteral("sfdisk"), arguments, table, nullptr, error);
+}
+
+bool createLvmVolumes(const InstallationPlan& plan, LvmActivationGuard* guard,
+                      CryptMapperGuard* mapperGuard, QString* error)
+{
+    const QVariantMap disk = SystemDiscovery::inspectTargetDisk(plan.targetDevice, plan.imagePath);
+    const QVariantList partitions = disk.value(QStringLiteral("partitions")).toList();
+    if (!disk.value(QStringLiteral("gpt")).toBool() || partitions.size() != 2) {
+        *error = QObject::tr("The created LVM disk does not match the approved GPT layout.");
+        return false;
+    }
+    for (const auto& value : plan.storageLayout) {
+        const auto expected = value.toMap();
+        if (expected.value(QStringLiteral("partitionNumber")).toInt() <= 0) continue;
+        const auto found = std::find_if(partitions.cbegin(), partitions.cend(), [&expected](const QVariant& entry) {
+            const auto actual = entry.toMap();
+            return actual.value(QStringLiteral("device")) == expected.value(QStringLiteral("device"))
+                && actual.value(QStringLiteral("startSector")) == expected.value(QStringLiteral("startSector"))
+                && actual.value(QStringLiteral("sectorCount")) == expected.value(QStringLiteral("sectorCount"))
+                && actual.value(QStringLiteral("typeGuid")).toString().compare(
+                    expected.value(QStringLiteral("typeGuid")).toString(), Qt::CaseInsensitive) == 0;
+        });
+        if (found == partitions.cend()) {
+            *error = QObject::tr("A created LVM disk partition differs from the approved layout.");
+            return false;
+        }
+    }
+    const auto pv = rowForRole(plan, QStringLiteral("lvm-pv"));
+    const QString device = pv.value(QStringLiteral("device")).toString();
+    const QString group = pv.value(QStringLiteral("volumeGroup")).toString();
+    if (device.isEmpty() || group.isEmpty() || !LvmStorage::unusedBlockDevice(device, error)) return false;
+    const QString mapper = QStringLiteral("nx_lvm");
+    if (plan.encryptLvm && QFileInfo::exists(QStringLiteral("/dev/mapper/") + mapper)) {
+        *error = QObject::tr("The LUKS mapping name nx_lvm is already in use.");
+        return false;
+    }
+    if (!runPath(QStringLiteral("wipefs"), {QStringLiteral("--all"), QStringLiteral("--force"), device}, {}, nullptr, error))
+        return false;
+    QString pvDevice = device;
+    if (plan.encryptLvm) {
+        if (!runPath(QStringLiteral("cryptsetup"), {QStringLiteral("luksFormat"), QStringLiteral("--type"),
+                QStringLiteral("luks2"), QStringLiteral("--offset"),
+                QString::number(LvmStorage::luksPayloadOffsetBytes / 512),
+                QStringLiteral("--pbkdf"), QStringLiteral("pbkdf2"),
+                QStringLiteral("--batch-mode"), QStringLiteral("--key-file"), QStringLiteral("-"), device},
+                plan.encryptionPassphrase.toUtf8(), nullptr, error)
+            || !runPath(QStringLiteral("cryptsetup"), {QStringLiteral("open"), QStringLiteral("--key-file"),
+                QStringLiteral("-"), device, mapper}, plan.encryptionPassphrase.toUtf8(), nullptr, error))
+            return false;
+        mapperGuard->opened.append(mapper);
+        pvDevice = QStringLiteral("/dev/mapper/") + mapper;
+    }
+    if (!runPath(QStringLiteral("lvm"), {QStringLiteral("pvcreate"), QStringLiteral("--yes"),
+            QStringLiteral("--metadatasize"), QStringLiteral("1m"), QStringLiteral("--dataalignment"),
+            QStringLiteral("1m"), pvDevice}, {}, nullptr, error)
+        || !runPath(QStringLiteral("lvm"), {QStringLiteral("vgcreate"), QStringLiteral("--physicalextentsize"),
+            QStringLiteral("1m"), group, pvDevice}, {}, nullptr, error)) return false;
+    guard->createdGroups.append(group);
+    for (const auto& value : plan.storageLayout) {
+        const auto row = value.toMap();
+        if (row.value(QStringLiteral("action")).toString() != QStringLiteral("create-lv")) continue;
+        const QString size = QString::number(row.value(QStringLiteral("sizeBytes")).toULongLong()) + QLatin1Char('B');
+        if (!runPath(QStringLiteral("lvm"), {QStringLiteral("lvcreate"), QStringLiteral("--yes"),
+                QStringLiteral("--type"), QStringLiteral("linear"), QStringLiteral("--activate"), QStringLiteral("y"),
+                QStringLiteral("--zero"), QStringLiteral("y"),
+                QStringLiteral("--wipesignatures"), QStringLiteral("y"), QStringLiteral("--size"), size,
+                QStringLiteral("--name"), row.value(QStringLiteral("logicalVolumeName")).toString(), group},
+                {}, nullptr, error)) return false;
+    }
+    if (!runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)) return false;
+    const auto discovery = LvmStorage::discover();
+    if (!discovery.value(QStringLiteral("error")).toString().isEmpty()) {
+        *error = discovery.value(QStringLiteral("error")).toString();
+        return false;
+    }
+    for (const auto& value : plan.storageLayout) {
+        const auto expected = value.toMap();
+        if (expected.value(QStringLiteral("action")).toString() != QStringLiteral("create-lv")) continue;
+        QVariantMap volume;
+        for (const auto& entry : discovery.value(QStringLiteral("volumes")).toList()) {
+            if (entry.toMap().value(QStringLiteral("device")) == expected.value(QStringLiteral("device")))
+                volume = entry.toMap();
+        }
+        const auto physicalVolumes = volume.value(QStringLiteral("physicalVolumes")).toList();
+        if (volume.isEmpty() || volume.value(QStringLiteral("vgName")).toString() != group
+            || volume.value(QStringLiteral("sizeBytes")) != expected.value(QStringLiteral("sizeBytes"))
+            || physicalVolumes.size() != 1 || physicalVolumes.constFirst().toMap().value(QStringLiteral("device")).toString() != pvDevice) {
+            *error = QObject::tr("A created logical volume differs from the approved LVM layout.");
+            return false;
+        }
+        if (!LvmStorage::validateVolume(volume, true, error, plan.encryptLvm)) return false;
+    }
+    return true;
 }
 
 bool copyNetworkProfiles(const InstallationPlan& plan, const QString& root, QString* error)
@@ -873,13 +1106,13 @@ bool copyNetworkProfiles(const InstallationPlan& plan, const QString& root, QStr
 bool applyConfig(const InstallationPlan& plan, const QString& root, const QString& espDevice,
                  const QString& rootDevice, const QString& rootLuks,
                  const QString& homeLuks, const QString& varLuks, const QString& swapLuks,
-                 QString* error)
+                 const QString& lvmLuks, QString* error)
 {
     const QString espUuid = uuidFor(espDevice, error);
     const QString rootUuid = uuidFor(rootDevice, error);
     if (espUuid.isEmpty() || rootUuid.isEmpty()) return false;
 
-    QString rootLuksUuid, homeUuid, varUuid, swapLuksUuid;
+    QString rootLuksUuid, homeUuid, varUuid, swapLuksUuid, lvmLuksUuid;
     if (!rootLuks.isEmpty()) {
         rootLuksUuid = uuidFor(rootLuks, error);
         if (rootLuksUuid.isEmpty()) return false;
@@ -895,6 +1128,10 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
     if (!swapLuks.isEmpty()) {
         swapLuksUuid = uuidFor(swapLuks, error);
         if (swapLuksUuid.isEmpty()) return false;
+    }
+    if (!lvmLuks.isEmpty()) {
+        lvmLuksUuid = uuidFor(lvmLuks, error);
+        if (lvmLuksUuid.isEmpty()) return false;
     }
 
     QByteArray fstab;
@@ -941,7 +1178,7 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
     if (!error->isEmpty() || !writeFile(root + QStringLiteral("/etc/fstab"), fstab, error)) return false;
 
     QByteArray unlockKey = "none";
-    if (!rootLuks.isEmpty()) {
+    if (!rootLuks.isEmpty() || !lvmLuks.isEmpty()) {
         QTemporaryFile key(root + QStringLiteral("/crypto_keyfile.XXXXXX"));
         QFile entropy(QStringLiteral("/dev/urandom"));
         if (!key.open() || !entropy.open(QIODevice::ReadOnly)) {
@@ -953,7 +1190,7 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
             *error = QObject::tr("Could not write the encrypted boot key.");
             return false;
         }
-        for (const QString& device : {rootLuks, homeLuks, varLuks, swapLuks}) {
+        for (const QString& device : {rootLuks, homeLuks, varLuks, swapLuks, lvmLuks}) {
             if (!device.isEmpty() && !runPath(QStringLiteral("cryptsetup"),
                     {QStringLiteral("luksAddKey"), QStringLiteral("--pbkdf"), QStringLiteral("argon2id"),
                      QStringLiteral("--key-file"), QStringLiteral("-"), device, key.fileName()},
@@ -976,6 +1213,26 @@ bool applyConfig(const InstallationPlan& plan, const QString& root, const QStrin
     QByteArray crypttab;
     if (!rootLuks.isEmpty())
         crypttab += "nx_root UUID=" + rootLuksUuid.toLatin1() + " " + unlockKey + " luks,initramfs\n";
+    if (!lvmLuks.isEmpty())
+        crypttab += "nx_lvm UUID=" + lvmLuksUuid.toLatin1() + " " + unlockKey + " luks,initramfs\n";
+    QSet<QString> configuredLvmPvs;
+    if (plan.partitioningMode == PartitioningMode::Lvm) {
+        for (const QVariant& value : plan.storageLayout) {
+            const QVariantMap volume = value.toMap().value(QStringLiteral("logicalVolume")).toMap();
+            for (const QVariant& physicalVolume : volume.value(QStringLiteral("physicalVolumes")).toList()) {
+                const QString partition = LvmStorage::unlockedLuksPhysicalVolumePartition(
+                    physicalVolume.toMap().value(QStringLiteral("device")).toString());
+                if (partition.isEmpty() || configuredLvmPvs.contains(partition)) continue;
+                const QString luksUuid = uuidFor(partition, error);
+                if (luksUuid.isEmpty()) return false;
+                QString mapperSuffix = luksUuid;
+                mapperSuffix.remove(QLatin1Char('-'));
+                crypttab += "nx_lvm_" + mapperSuffix.toLatin1() + " UUID=" + luksUuid.toLatin1()
+                    + " none luks,initramfs\n";
+                configuredLvmPvs.insert(partition);
+            }
+        }
+    }
     if (!homeLuks.isEmpty()) crypttab += "nx_home UUID=" + homeUuid.toLatin1() + " " + unlockKey + " luks\n";
     if (!varLuks.isEmpty()) crypttab += "nx_var_lib UUID=" + varUuid.toLatin1() + " " + unlockKey + " luks\n";
     if (!swapLuks.isEmpty())
@@ -1135,6 +1392,10 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         *error = QObject::tr("The target disk path changed after authorization.");
         return false;
     }
+    if (plan.encryptLvm && QFileInfo::exists(QStringLiteral("/dev/mapper/nx_lvm"))) {
+        *error = QObject::tr("The LUKS mapping name nx_lvm became unavailable after authorization.");
+        return false;
+    }
 
     const QVariantMap originalDiskInfo = plan.partitioningMode == PartitioningMode::Shared
         ? SystemDiscovery::inspectTargetDisk(disk, plan.imagePath) : QVariantMap{};
@@ -1150,6 +1411,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
     if (!lvmMode && !runPath(QStringLiteral("swapoff"), {QStringLiteral("--all")}, {}, nullptr, error))
         return false;
     if (!createPartitions(plan, error)) return false;
+    CryptMapperGuard mapperGuard;
     LvmActivationGuard lvmGuard;
     if (lvmMode) {
         for (const auto& value : plan.storageLayout) {
@@ -1210,9 +1472,15 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         }
     }
     if (plan.partitioningMode != PartitioningMode::Manual && !lvmMode) {
+        if (plan.partitioningMode == PartitioningMode::AutomatedLvm
+            && !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)) return false;
         if (!runPath(QStringLiteral("blockdev"), {QStringLiteral("--rereadpt"), disk}, {}, nullptr, error)
             || !runPath(QStringLiteral("udevadm"), {QStringLiteral("settle")}, {}, nullptr, error)) return false;
     }
+
+    if (plan.partitioningMode == PartitioningMode::AutomatedLvm
+        && !createLvmVolumes(plan, &lvmGuard, &mapperGuard, error))
+        return false;
 
     const QString esp = deviceForRole(plan, QStringLiteral("/boot/efi"));
     const QString rootPartition = deviceForRole(plan, QStringLiteral("/"));
@@ -1367,7 +1635,6 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
         return false;
 
     const QString passphrase = plan.encryptionPassphrase;
-    CryptMapperGuard mapperGuard;
     const auto openEncrypted = [&](bool encrypted, const QString& partition, const QString& mapper) -> bool {
         if (!encrypted)
             return true;
@@ -1443,9 +1710,17 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
             extracted = runPath(QStringLiteral("dwarfsextract"), {QStringLiteral("-i"), plan.imagePath,
                         QStringLiteral("-o"), root}, {}, nullptr, error);
         if (!extracted) break;
-        if (lvmMode && (!QFileInfo(root + QStringLiteral("/usr/sbin/lvm")).isExecutable()
-            || !QFileInfo(root + QStringLiteral("/usr/share/initramfs-tools/hooks/lvm2")).isExecutable())) {
-            *error = QObject::tr("The installation image must contain LVM2 and its initramfs-tools activation support.");
+        const bool encryptedExistingLvm = lvmMode && std::any_of(plan.storageLayout.cbegin(), plan.storageLayout.cend(),
+            [](const QVariant& value) {
+                return value.toMap().value(QStringLiteral("logicalVolume")).toMap()
+                    .value(QStringLiteral("encrypted")).toBool();
+            });
+        if (((lvmMode || plan.partitioningMode == PartitioningMode::AutomatedLvm)
+                && (!QFileInfo(root + QStringLiteral("/usr/sbin/lvm")).isExecutable()
+                    || !QFileInfo(root + QStringLiteral("/usr/share/initramfs-tools/hooks/lvm2")).isExecutable()))
+            || (encryptedExistingLvm
+                && !QFileInfo(root + QStringLiteral("/usr/share/initramfs-tools/hooks/cryptroot")).isExecutable())) {
+            *error = QObject::tr("The installation image is missing LVM or encrypted-volume initramfs support.");
             break;
         }
         if (plan.swapChoice == SwapChoice::File) {
@@ -1477,7 +1752,9 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
                 encryptRoot ? rootPartition : QString(),
                 encryptHome ? homePartition : QString(),
                 encryptVarLib ? varPartition : QString(),
-                encryptSwap ? swapPartition : QString(), error)) break;
+                encryptSwap ? swapPartition : QString(),
+                plan.encryptLvm ? rowForRole(plan, QStringLiteral("lvm-pv")).value(QStringLiteral("device")).toString() : QString(),
+                error)) break;
         QString hwclockError;
         if (!chrootRun(root, {QStringLiteral("/usr/sbin/hwclock"), QStringLiteral("--systohc"),
                 QStringLiteral("--utc")}, {}, &hwclockError))
@@ -1491,7 +1768,7 @@ bool InstallationExecutor::execute(const InstallationPlan& plan, const ProgressC
             || !chrootRun(root, {QStringLiteral("/usr/sbin/plymouth-set-default-theme"),
                 QStringLiteral("bgrt")}, {}, error)
             || !writeFile(root + QStringLiteral("/etc/initramfs-tools/conf.d/nitrux-initramfs.conf"),
-                          encryptRoot ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
+                          (encryptRoot || plan.encryptLvm) ? "MODULES=dep\nUMASK=0077\n" : "MODULES=dep\n", error)
             || !chrootRun(root, {QStringLiteral("/usr/sbin/update-initramfs"), QStringLiteral("-u"), QStringLiteral("-k"), QStringLiteral("all")}, {}, error)) break;
         if (QFileInfo::exists(root + QStringLiteral("/etc/init.d/gpu-vendor-check"))
             && QFileInfo::exists(root + QStringLiteral("/etc/runlevels/default/gpu-vendor-check"))) {
@@ -1670,9 +1947,9 @@ printf '%s\n' "$entries" | sed "/^[[:space:]]*menuentry /s/'gnulinux-/'nitrux-se
     report(success ? 96 : 0, success ? QObject::tr("Finishing") : QObject::tr("Installation stopped"),
            success ? QObject::tr("Unmounting the target filesystems…") : *error);
     const bool unmounted = unmountAll(&mounts, error);
-    const bool mappingsClosed = unmounted && mapperGuard.close(error);
-    const bool volumesClosed = mappingsClosed && lvmGuard.close(error);
-    if (!success || !unmounted || !mappingsClosed || !volumesClosed) {
+    const bool volumesClosed = unmounted && lvmGuard.close(error);
+    const bool mappingsClosed = volumesClosed && mapperGuard.close(error);
+    if (!success || !unmounted || !volumesClosed || !mappingsClosed) {
         if (unmounted)
             QDir(root).removeRecursively();
         return false;

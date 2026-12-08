@@ -299,7 +299,29 @@ bool LvmStorage::unusedBlockDevice(const QString& device, QString* error)
     return true;
 }
 
-bool LvmStorage::validateVolume(const QVariantMap& volume, bool requireActive, QString* error)
+QString LvmStorage::unlockedLuksPhysicalVolumePartition(const QString& device)
+{
+    const QString canonical = QFileInfo(device).canonicalFilePath();
+    const QString name = QFileInfo(canonical).fileName();
+    if (canonical.isEmpty() || !name.startsWith(QStringLiteral("dm-"))) return {};
+    const QString sysfs = QStringLiteral("/sys/class/block/%1").arg(name);
+    if (!textFile(sysfs + QStringLiteral("/dm/uuid")).startsWith(QStringLiteral("CRYPT-LUKS2-"))) return {};
+    const QStringList backingDevices = QDir(sysfs + QStringLiteral("/slaves"))
+        .entryList(QDir::Dirs | QDir::System | QDir::NoDotAndDotDot);
+    if (backingDevices.size() != 1) return {};
+    const QString backing = backingDevices.constFirst();
+    const QString backingSysfs = QStringLiteral("/sys/class/block/%1").arg(backing);
+    struct stat status {};
+    const QString partition = QStringLiteral("/dev/") + backing;
+    if (!QFileInfo::exists(backingSysfs + QStringLiteral("/partition"))
+        || textFile(backingSysfs + QStringLiteral("/ro")) != QStringLiteral("0")
+        || ::stat(QFile::encodeName(partition).constData(), &status) != 0 || !S_ISBLK(status.st_mode))
+        return {};
+    return QFileInfo(partition).canonicalFilePath();
+}
+
+bool LvmStorage::validateVolume(const QVariantMap& volume, bool requireActive, QString* error,
+                                bool allowEncryptedPhysicalVolume)
 {
     if (!volume.value(QStringLiteral("reason")).toString().isEmpty()) {
         *error = volume.value(QStringLiteral("reason")).toString();
@@ -316,11 +338,15 @@ bool LvmStorage::validateVolume(const QVariantMap& volume, bool requireActive, Q
         const QString canonical = QFileInfo(device).canonicalFilePath();
         const QString name = QFileInfo(canonical).fileName();
         struct stat status {};
+        const QString sysfs = QStringLiteral("/sys/class/block/%1").arg(name);
+        const bool acceptedEncryptedMapper = allowEncryptedPhysicalVolume
+            && !unlockedLuksPhysicalVolumePartition(device).isEmpty();
         if (canonical.isEmpty() || ::stat(QFile::encodeName(canonical).constData(), &status) != 0
-            || !S_ISBLK(status.st_mode) || name.startsWith(QStringLiteral("dm-"))
+            || !S_ISBLK(status.st_mode)
+            || (name.startsWith(QStringLiteral("dm-")) && !acceptedEncryptedMapper)
             || name.startsWith(QStringLiteral("md")) || name.startsWith(QStringLiteral("loop"))
-            || textFile(QStringLiteral("/sys/class/block/%1/ro").arg(name)) != QStringLiteral("0")) {
-            *error = QObject::tr("All physical volumes must be present on writable, unencrypted disks or partitions.");
+            || textFile(sysfs + QStringLiteral("/ro")) != QStringLiteral("0")) {
+            *error = QObject::tr("All physical volumes must be present on writable disks or partitions; encrypted volumes must be unlocked LUKS2 mappings on one partition.");
             return false;
         }
     }
@@ -373,7 +399,12 @@ QVariantMap LvmStorage::discover()
     for (auto& value : volumes) {
         auto volume = value.toMap();
         QString reason;
-        if (!validateVolume(volume, false, &reason)) volume.insert(QStringLiteral("reason"), reason);
+        if (!validateVolume(volume, false, &reason, true)) volume.insert(QStringLiteral("reason"), reason);
+        bool encrypted = false;
+        for (const auto& physicalVolume : volume.value(QStringLiteral("physicalVolumes")).toList())
+            encrypted = encrypted || !unlockedLuksPhysicalVolumePartition(
+                physicalVolume.toMap().value(QStringLiteral("device")).toString()).isEmpty();
+        volume.insert(QStringLiteral("encrypted"), encrypted);
         value = volume;
     }
     QVariantList disks;
@@ -384,5 +415,12 @@ QVariantMap LvmStorage::discover()
         const auto disk = SystemDiscovery::inspectTargetDisk(device, {}, true);
         if (disk.value(QStringLiteral("gpt")).toBool()) disks.append(disk);
     }
-    return {{QStringLiteral("volumes"), volumes}, {QStringLiteral("bootDisks"), disks}};
+    QStringList groupNames;
+    const auto reports = QJsonDocument::fromJson(vgs).object().value(QStringLiteral("report")).toArray();
+    for (const auto& reportValue : reports) {
+        for (const auto& value : reportValue.toObject().value(QStringLiteral("vg")).toArray())
+            groupNames.append(field(value.toObject(), "vg_name"));
+    }
+    return {{QStringLiteral("volumes"), volumes}, {QStringLiteral("bootDisks"), disks},
+            {QStringLiteral("volumeGroups"), groupNames}};
 }

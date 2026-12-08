@@ -672,7 +672,8 @@ void InstallationPlanController::setTargetDisk(const QString& value)
     m_sharedSpaceMiB = 0;
     m_sharedSpaceStartSector = 0;
     m_sharedResizeDevice.clear();
-    if (m_partitioningMode != QStringLiteral("automated") && m_partitioningMode != QStringLiteral("lvm")
+    if (m_partitioningMode != QStringLiteral("automated") && m_partitioningMode != QStringLiteral("lvm-automated")
+        && m_partitioningMode != QStringLiteral("lvm")
         && !m_targetDiskInfo.value(QStringLiteral("gpt")).toBool())
         m_partitioningMode = QStringLiteral("automated");
     if (m_partitioningMode == QStringLiteral("automated") && m_swapChoice == QStringLiteral("None"))
@@ -918,7 +919,7 @@ bool InstallationPlanController::hibernationAvailable() const
     constexpr quint64 MiB = 1024ULL * 1024;
     constexpr quint64 GiB = 1024ULL * MiB;
     quint64 areaBytes = 0;
-    if (m_partitioningMode == QStringLiteral("automated")) {
+    if (m_partitioningMode == QStringLiteral("automated") || m_partitioningMode == QStringLiteral("lvm-automated")) {
         areaBytes = m_targetDiskInfo.value(QStringLiteral("sizeBytes")).toULongLong();
     } else if (m_partitioningMode == QStringLiteral("share")) {
         if (m_sharedSpaceMiB > 0 && m_sharedSpaceMiB <= std::numeric_limits<quint64>::max() / MiB) {
@@ -998,7 +999,9 @@ bool InstallationPlanController::hibernationAvailable() const
         }
     }
     const quint64 requiredBytes = 100 * MiB + rootRequired + homeRequired + varLibRequired
-        + hibernationSwapBytes + 3 * MiB;
+        + hibernationSwapBytes + 3 * MiB
+        + (m_partitioningMode == QStringLiteral("lvm-automated")
+            ? LvmStorage::guidedOverheadBytes(m_encryptInstallation) : 0);
     return areaBytes >= requiredBytes;
 }
 void InstallationPlanController::setSwapChoice(const QString& value)
@@ -1130,6 +1133,9 @@ QVariantMap InstallationPlanController::validatedPlanMap() const
     case PartitioningMode::Automated:
         partitioningMode = QStringLiteral("automated");
         break;
+    case PartitioningMode::AutomatedLvm:
+        partitioningMode = QStringLiteral("lvm-automated");
+        break;
     case PartitioningMode::Shared:
         partitioningMode = QStringLiteral("share");
         break;
@@ -1176,10 +1182,10 @@ QVariantMap InstallationPlanController::validatedPlanMap() const
         {QStringLiteral("hostname"), plan.hostname},
         {QStringLiteral("userPassword"), plan.userPassword},
         {QStringLiteral("passwordConfirmation"), m_passwordConfirmation},
-        {QStringLiteral("encryptionPassphrase"), plan.partitions.at(0).encrypted
+        {QStringLiteral("encryptionPassphrase"), plan.encryptLvm || plan.partitions.at(0).encrypted
                 || plan.partitions.at(1).encrypted || plan.partitions.at(2).encrypted || plan.encryptSwap
             ? plan.encryptionPassphrase : QString()},
-        {QStringLiteral("encryptionPassphraseConfirmation"), plan.partitions.at(0).encrypted
+        {QStringLiteral("encryptionPassphraseConfirmation"), plan.encryptLvm || plan.partitions.at(0).encrypted
                 || plan.partitions.at(1).encrypted || plan.partitions.at(2).encrypted || plan.encryptSwap
             ? m_encryptionPassphraseConfirmation : QString()},
         {QStringLiteral("acknowledgeDiskErasure"), plan.acknowledgeDiskErasure},
@@ -1198,6 +1204,7 @@ QVariantMap InstallationPlanController::validatedPlanMap() const
         {QStringLiteral("partitioningMode"), partitioningMode},
         {QStringLiteral("swapChoice"), swapChoice},
         {QStringLiteral("encryptSwap"), plan.encryptSwap},
+        {QStringLiteral("encryptLvm"), plan.encryptLvm},
         {QStringLiteral("partitions"), partitions},
         {QStringLiteral("efiMountPoint"), plan.efiMountPoint},
         {QStringLiteral("efiRecommendedSizeMiB"), plan.efiRecommendedSizeMiB},
@@ -1275,15 +1282,20 @@ bool InstallationPlanController::validateAndBuildPlan()
     plan.hostname = m_hostname;
     plan.userPassword = m_userPassword;
     const bool manualMode = m_partitioningMode == QStringLiteral("manual");
-    const bool encryptRoot = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptRoot = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptRoot && m_manualAssignments.values().contains(QVariant(QStringLiteral("/"))) : m_encryptInstallation);
-    const bool encryptHome = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptHome = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptHome && m_manualAssignments.values().contains(QVariant(QStringLiteral("/home"))) : m_encryptInstallation);
-    const bool encryptVarLib = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptVarLib = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptVarLib && m_manualAssignments.values().contains(QVariant(QStringLiteral("/var/lib"))) : m_encryptInstallation);
-    const bool encryptSwap = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptSwap = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptSwap && m_manualAssignments.values().contains(QVariant(QStringLiteral("swap"))) : m_encryptInstallation);
-    plan.encryptionPassphrase = (encryptRoot || encryptHome || encryptVarLib || encryptSwap)
+    plan.encryptLvm = m_partitioningMode == QStringLiteral("lvm-automated") && m_encryptInstallation;
+    plan.encryptionPassphrase = (plan.encryptLvm || encryptRoot || encryptHome || encryptVarLib || encryptSwap)
         ? m_encryptionPassphrase : QString();
     plan.encryptSwap = encryptSwap;
     plan.acknowledgeDiskErasure = m_acknowledgeDiskErasure;
@@ -1297,8 +1309,8 @@ bool InstallationPlanController::validateAndBuildPlan()
     plan.automaticLogin = m_automaticLogin;
     plan.allowWeakPassword = m_allowWeakPassword;
     plan.targetDevice = m_targetDisk;
-    plan.partitioningMode = m_partitioningMode == QStringLiteral("automated")
-        ? PartitioningMode::Automated
+    plan.partitioningMode = m_partitioningMode == QStringLiteral("lvm-automated") ? PartitioningMode::AutomatedLvm
+        : m_partitioningMode == QStringLiteral("automated") ? PartitioningMode::Automated
         : (m_partitioningMode == QStringLiteral("share")
             ? PartitioningMode::Shared : (m_partitioningMode == QStringLiteral("lvm")
                 ? PartitioningMode::Lvm : PartitioningMode::Manual));
@@ -1414,14 +1426,19 @@ void InstallationPlanController::runStoragePreflight()
     const QString imageFormat = m_imageFormat;
     const QString swapChoice = m_swapChoice;
     const bool manualMode = m_partitioningMode == QStringLiteral("manual");
-    const bool encryptRoot = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptRoot = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptRoot && m_manualAssignments.values().contains(QVariant(QStringLiteral("/"))) : m_encryptInstallation);
-    const bool encryptHome = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptHome = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptHome && m_manualAssignments.values().contains(QVariant(QStringLiteral("/home"))) : m_encryptInstallation);
-    const bool encryptVarLib = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptVarLib = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptVarLib && m_manualAssignments.values().contains(QVariant(QStringLiteral("/var/lib"))) : m_encryptInstallation);
-    const bool encryptSwap = m_partitioningMode != QStringLiteral("lvm") && (manualMode
+    const bool encryptSwap = m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated") && (manualMode
         ? m_encryptSwap && m_manualAssignments.values().contains(QVariant(QStringLiteral("swap"))) : m_encryptInstallation);
+    const bool encryptLvm = m_partitioningMode == QStringLiteral("lvm-automated") && m_encryptInstallation;
     const QString partitioningMode = m_partitioningMode;
     const QVariantMap manualAssignments = m_manualAssignments;
     const QVariantList manualPartitionLayout = m_manualPartitionLayout;
@@ -1436,11 +1453,11 @@ void InstallationPlanController::runStoragePreflight()
     const QPointer<InstallationPlanController> guard(this);
     QThreadPool::globalInstance()->start(QRunnable::create(
         [guard, generation, fingerprint, targetDisk, imagePath, imageFormat,
-         swapChoice, encryptRoot, encryptHome, encryptVarLib, encryptSwap, partitioningMode, manualAssignments,
+         swapChoice, encryptRoot, encryptHome, encryptVarLib, encryptSwap, encryptLvm, partitioningMode, manualAssignments,
          manualPartitionLayout, partitionLabels, partitionSizesMiB, sharedSpaceMiB, sharedSpaceStartSector, sharedResizeDevice] {
             const StoragePreflightResult result = SystemDiscovery::preflightStorage(
                 targetDisk, imagePath, imageFormat, swapChoice, encryptRoot, encryptHome, encryptVarLib,
-                encryptSwap, partitioningMode, manualAssignments, manualPartitionLayout, partitionLabels, partitionSizesMiB, sharedSpaceMiB,
+                encryptSwap, encryptLvm, partitioningMode, manualAssignments, manualPartitionLayout, partitionLabels, partitionSizesMiB, sharedSpaceMiB,
                 sharedSpaceStartSector, sharedResizeDevice);
             if (!guard)
                 return;
@@ -1557,11 +1574,13 @@ void InstallationPlanController::updateValidation()
     if (!m_debugMode) {
         if (!m_acknowledgeDiskErasure)
             errors.append(tr("Confirm the selected storage changes."));
-        const bool needsEncryption = m_partitioningMode != QStringLiteral("lvm") && ((m_partitioningMode != QStringLiteral("manual") && m_encryptInstallation)
+        const bool needsEncryption = (m_partitioningMode == QStringLiteral("lvm-automated") && m_encryptInstallation)
+            || (m_partitioningMode != QStringLiteral("lvm")
+            && m_partitioningMode != QStringLiteral("lvm-automated") && ((m_partitioningMode != QStringLiteral("manual") && m_encryptInstallation)
             || (m_encryptRoot && m_manualAssignments.values().contains(QVariant(QStringLiteral("/"))))
             || (m_encryptHome && m_manualAssignments.values().contains(QVariant(QStringLiteral("/home"))))
             || (m_encryptVarLib && m_manualAssignments.values().contains(QVariant(QStringLiteral("/var/lib"))))
-            || (m_encryptSwap && m_manualAssignments.values().contains(QVariant(QStringLiteral("swap")))));
+            || (m_encryptSwap && m_manualAssignments.values().contains(QVariant(QStringLiteral("swap"))))));
         if (needsEncryption
             && (m_encryptionPassphrase.size() < 12 || m_encryptionPassphrase.size() > 128
                 || m_encryptionPassphrase.contains(QRegularExpression(QStringLiteral("[\\x00-\\x1F\\x7F]")))
@@ -1576,7 +1595,8 @@ void InstallationPlanController::updateValidation()
     if (m_partitioningMode != QStringLiteral("automated")
         && m_partitioningMode != QStringLiteral("share")
         && m_partitioningMode != QStringLiteral("manual")
-        && m_partitioningMode != QStringLiteral("lvm"))
+        && m_partitioningMode != QStringLiteral("lvm")
+        && m_partitioningMode != QStringLiteral("lvm-automated"))
         errors.append(tr("Select a valid partitioning method."));
 
     if (m_debugMode && m_partitioningMode == QStringLiteral("manual")) {

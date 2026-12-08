@@ -57,6 +57,7 @@ public:
                                                    bool encryptHome,
                                                    bool encryptVarLib,
                                                    bool encryptSwap,
+                                                   bool encryptLvm,
                                                    const QString& partitioningMode,
                                                    const QVariantMap& manualAssignments,
                                                    const QVariantList& manualPartitionLayout,

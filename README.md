@@ -14,20 +14,28 @@ Squiddy is a graphical installer for Nitrux built with **[MauiKit](https://mauik
 
 ## Features
 
-  - Designed specifically for the Nitrux architecture using pure C++ direct calls to specialized tooling and MauiKit; no legacy QtWidgets, KPMCore, or any Python/C++ interop.
-  - Guided setup for installation, including suspend options, encryption, and recommended partitioning schemes.
-  - Check installation requirements before committing changes to the disk.
-  - Support Nitrux images using DwarFS or SquashFS.
-  - Use PolicyKit to authorize installation instead of plain `sudo`.
-  - No support for Legacy items; neither BIOS firmware nor MBR disks are supported.
-  - Optimized for OpenRC; no systemd support.
-  - Build-time optimizations for x86-64-v3 and support for ARM64 builds.
-  - Automatic optimized kernel selection depending on the CPU vendor.
-  - Support for RAID arrays and LVM volumes as installation targets.
-  - Install to existing writable linear or striped LVM logical volumes, with an existing FAT EFI System Partition on a GPT disk. 
-    - Selected logical volumes are formatted; other volumes, volume groups, and the EFI filesystem are preserved.
-      - Note: _Thin volumes, snapshots, LVM layout editing, and encrypted physical volumes are not supported._
-  - Fully integrated support for Secure Boot with Nitrux.
+### Installation
+
+- Guided and manual installation, with suspend options and LUKS2 encryption for supported Nitrux partitions.
+- Check installation requirements before changing the disk.
+- Install Nitrux images in DwarFS or SquashFS format.
+- UEFI and GPT only; BIOS and MBR are unsupported.
+
+### Storage
+
+- Install to partitions, RAID arrays, or LVM logical volumes.
+- Guided LVM setup erases the selected disk and creates an EFI partition, a volume group, and logical volumes for Nitrux. The LVM physical volume can be encrypted with LUKS2.
+- Use existing writable linear or striped LVM logical volumes on a GPT disk with a FAT EFI System Partition. Squiddy formats selected logical volumes and preserves the others, their volume groups, and the EFI filesystem.
+- Existing LVM support accepts LUKS2 physical volumes that have already been unlocked. The installed system prompts for their passphrases at boot. Thin volumes, snapshots, and changes to existing LVM layouts are unsupported.
+- Manual partitioning can create, format, delete, and keep partitions. Kept supported Linux filesystems and swap can be moved without formatting. XFS and F2FS can be grown but not shrunk; FAT and NTFS cannot be moved while keeping their contents.
+
+### Platform
+
+- Built with MauiKit and C++, using PolicyKit for installation authorization.
+- Designed for OpenRC.
+- x86-64-v3 optimizations on supported CPUs and ARM64 support.
+- Selects an optimized kernel based on the CPU vendor.
+- Integrates with Nitrux Secure Boot.
 
 ## Requirements
 

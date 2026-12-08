@@ -30,7 +30,7 @@ ColumnLayout {
             options.push({
                 text: qsTr("%1 • %2 GiB%3").arg(entry.device)
                     .arg((entry.sizeBytes / 1073741824).toFixed(2))
-                    .arg(entry.reason ? " • " + entry.reason : ""),
+                    .arg(entry.reason ? " • " + entry.reason : entry.encrypted ? " • " + qsTr("LUKS2") : ""),
                 device: entry.device,
                 reason: entry.reason || ""
             })
@@ -99,6 +99,8 @@ ColumnLayout {
             || (installationPlan.encryptSwap && hasAssignment("swap")))
 
     function encryptionDescription() {
+        if (installationPlan.partitioningMode === "lvm-automated")
+            return qsTr("The LVM physical volume is encrypted; the EFI partition remains unencrypted.")
         if (installationPlan.partitioningMode !== "manual")
             return installationPlan.encryptInstallation
                 ? qsTr("Shared by encrypted partitions.")
@@ -244,6 +246,7 @@ ColumnLayout {
                     { text: qsTr("Install alongside existing partitions"), value: "share" },
                     { text: qsTr("Manual partitioning"), value: "manual" }
                 ].concat(installationPlan.debugMode ? [] : [
+                    { text: qsTr("Erase disk and use LVM"), value: "lvm-automated" },
                     { text: qsTr("Use existing LVM logical volumes"), value: "lvm" }
                 ])
                 textRole: "text"
@@ -265,7 +268,7 @@ ColumnLayout {
                 flat: false
                 iconSource: "drive-harddisk"
                 label1.text: qsTr("Existing Logical Volumes")
-                label2.text: qsTr("Selected logical volumes will be formatted. Unselected volumes, volume groups, and the EFI filesystem will be preserved. Only unencrypted linear or striped volumes are supported.")
+                label2.text: qsTr("Selected logical volumes will be formatted. Unselected volumes, volume groups, and the EFI filesystem will be preserved. Unlock encrypted LVM physical volumes before continuing. The installed system prompts for their passphrases at boot. Linear and striped volumes are supported.")
                 label2.wrapMode: Text.WordWrap
                 Button {
                     text: qsTr("Refresh Volumes")
@@ -320,7 +323,7 @@ ColumnLayout {
 
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
-                visible: installationPlan.partitioningMode === "lvm"
+                visible: installationPlan.partitioningMode === "lvm" || installationPlan.partitioningMode === "lvm-automated"
                 enabled: installationPlan.targetDisk.length > 0
                 flat: true
                 label1.text: qsTr("Swap")
@@ -332,9 +335,11 @@ ColumnLayout {
                     model: [
                         { text: qsTr("No swap"), value: "None" },
                         { text: qsTr("Swap file"), value: "File" },
-                        { text: qsTr("Selected logical volume"), value: "Small" }
+                        { text: installationPlan.partitioningMode === "lvm-automated"
+                            ? qsTr("New logical volume") : qsTr("Selected logical volume"), value: "Small" }
                     ].concat(installationPlan.hibernationAvailable
-                        ? [{ text: qsTr("Hibernation using selected volume"), value: "Suspend" }] : [])
+                        ? [{ text: installationPlan.partitioningMode === "lvm-automated"
+                            ? qsTr("Hibernation using a new volume") : qsTr("Hibernation using selected volume"), value: "Suspend" }] : [])
                     textRole: "text"
                     valueRole: "value"
                     currentIndex: model.findIndex(choice => choice.value === installationPlan.swapChoice)
@@ -475,7 +480,7 @@ ColumnLayout {
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
                 flat: true
-                visible: installationPlan.partitioningMode !== "manual" && installationPlan.partitioningMode !== "lvm"
+                visible: installationPlan.partitioningMode === "automated" || installationPlan.partitioningMode === "share"
                 enabled: installationPlan.targetDisk.length > 0
                 label1.text: qsTr("Suspend mode")
                 label2.text: qsTr("Choose swap space for suspension or hibernation.")
@@ -536,15 +541,20 @@ ColumnLayout {
                 text1: qsTr("Encryption")
                 text2: installationPlan.partitioningMode === "manual"
                     ? qsTr("Set LUKS2 encryption for assigned partitions.")
-                    : qsTr("Optionally encrypt Nitrux partitions with LUKS2.")
+                    : installationPlan.partitioningMode === "lvm-automated"
+                        ? qsTr("Optionally encrypt the LVM physical volume with LUKS2.")
+                        : qsTr("Optionally encrypt Nitrux partitions with LUKS2.")
             }
 
             Maui.FlexSectionItem {
                 Layout.fillWidth: true
                 flat: true
                 visible: installationPlan.partitioningMode !== "manual"
-                label1.text: qsTr("Encrypt the Nitrux installation")
-                label2.text: qsTr("System, data, and swap are encrypted; EFI stays unencrypted.")
+                label1.text: installationPlan.partitioningMode === "lvm-automated"
+                    ? qsTr("Encrypt the LVM physical volume") : qsTr("Encrypt the Nitrux installation")
+                label2.text: installationPlan.partitioningMode === "lvm-automated"
+                    ? qsTr("All logical volumes are protected; the EFI partition remains unencrypted.")
+                    : qsTr("System, data, and swap are encrypted; EFI stays unencrypted.")
                 label2.wrapMode: Text.WordWrap
 
                 template.content: Switch {

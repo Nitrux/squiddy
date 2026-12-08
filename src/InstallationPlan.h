@@ -21,7 +21,8 @@ enum class PartitioningMode {
     Automated,
     Shared,
     Lvm,
-    Manual
+    Manual,
+    AutomatedLvm
 };
 
 enum class SwapChoice {
@@ -75,6 +76,7 @@ struct InstallationPlan {
     quint64 sharedSpaceStartSector = 0;
     QString sharedResizeDevice;
     bool encryptSwap = false;
+    bool encryptLvm = false;
     PartitioningMode partitioningMode = PartitioningMode::Automated;
     SwapChoice swapChoice = SwapChoice::Small;
     std::vector<PlannedPartition> partitions;

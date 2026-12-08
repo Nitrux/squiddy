@@ -107,7 +107,7 @@ Maui.PopupPage {
                 originalFilesystem: partition.filesystem,
                 tableId: "",
                 mountPoint: "",
-                filesystemLabel: "",
+                filesystemLabel: partition.filesystemLabel || "",
                 encrypted: false,
                 format: false
             }))
@@ -130,7 +130,7 @@ Maui.PopupPage {
                 originalAttributes: partition.attributes,
                 originalFilesystem: partition.filesystem,
                 mountPoint: role,
-                filesystemLabel: role ? (labels[role] || defaultLabel(role)) : "",
+                filesystemLabel: role ? (labels[role] || defaultLabel(role)) : (partition.filesystemLabel || ""),
                 encrypted: role === "/" ? installationPlan.encryptRoot
                     : role === "/home" ? installationPlan.encryptHome
                     : role === "/var/lib" ? installationPlan.encryptVarLib
@@ -200,6 +200,10 @@ Maui.PopupPage {
             if (partition.action === "delete")
                 extents.push({startSector: Number(partition.originalStartSector),
                     sectorCount: Number(partition.originalSectorCount)})
+            else if (partition.action === "resize" && (partition.format
+                     || Number(partition.startSector) !== Number(partition.originalStartSector)))
+                extents.push({startSector: Number(partition.originalStartSector),
+                    sectorCount: Number(partition.originalSectorCount)})
             else if (partition.action === "resize"
                      && Number(partition.sectorCount) < Number(partition.originalSectorCount))
                 extents.push({startSector: Number(partition.startSector) + Number(partition.sectorCount),
@@ -230,6 +234,19 @@ Maui.PopupPage {
             }
         }
         return result
+    }
+
+    function partitionPlacementAvailable(index, startSector, sectorCount) {
+        if (!diskGeometryAvailable || index < 0 || index >= draft.length
+                || !Number.isSafeInteger(startSector) || !Number.isSafeInteger(sectorCount)
+                || startSector < 2048 || sectorCount < 1)
+            return false
+        const endSector = startSector + sectorCount
+        const usableEnd = Math.floor(Number(diskInfo.sizeBytes) / Number(diskInfo.sectorSize)) - 33
+        return Number.isSafeInteger(endSector) && endSector <= usableEnd
+            && !draft.some((row, rowIndex) => rowIndex !== index && row.action !== "delete"
+                && startSector < Number(row.startSector) + Number(row.sectorCount)
+                && Number(row.startSector) < endSector)
     }
 
     function nextPartitionNumber() {
@@ -575,7 +592,7 @@ Maui.PopupPage {
                                         x: parent.width * partitionTableContent.labelStart
                                         width: parent.width * partitionTableContent.labelWidth
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: mountPoint ? filesystemLabel : label
+                                        text: filesystemLabel || label
                                         elide: Text.ElideRight
                                     }
                                     Label {
@@ -731,13 +748,21 @@ Maui.PopupPage {
         property string contentValue: "keep"
         property string mountPointValue: ""
         property string sizeText: ""
+        property string startText: ""
         property string labelText: ""
         property bool encryptedValue: false
+        readonly property real requestedStartSector: Number(startText) * 1048576 / Number(dialog.diskInfo.sectorSize)
+        readonly property real requestedSectorCount: contentValue === "keep"
+            && Number(sizeText) === Math.floor(Number(dialog.draft[dialog.selectedIndex]?.sectorCount || 0)
+                * Number(dialog.diskInfo.sectorSize) / 1048576)
+            ? Number(dialog.draft[dialog.selectedIndex]?.sectorCount || 0)
+            : Math.floor(Number(sizeText) * 1048576 / Number(dialog.diskInfo.sectorSize))
         readonly property bool validEncryptionPassphrase: installationPlan.encryptionPassphrase.length >= 12
             && installationPlan.encryptionPassphrase.length <= 128
             && !/[\x00-\x1F\x7F]/.test(installationPlan.encryptionPassphrase)
             && installationPlan.encryptionPassphrase === installationPlan.encryptionPassphraseConfirmation
         readonly property bool canApply: Number(sizeText) > 0
+            && dialog.partitionPlacementAvailable(dialog.selectedIndex, requestedStartSector, requestedSectorCount)
             && (contentValue !== "format"
                 || (mountPointValue.length > 0 && labelText.trim().length > 0))
             && (contentValue !== "format" || !encryptedValue || validEncryptionPassphrase)
@@ -751,6 +776,7 @@ Maui.PopupPage {
             contentValue = row.format || row.action === "create" ? "format" : "keep"
             mountPointValue = row.mountPoint || ""
             sizeText = String(Math.floor(Number(row.sectorCount) * Number(dialog.diskInfo.sectorSize) / 1048576))
+            startText = String(Number(row.startSector) * Number(dialog.diskInfo.sectorSize) / 1048576)
             labelText = row.mountPoint ? (row.filesystemLabel || "") : (row.label || "")
             encryptedValue = !!row.encrypted
         }
@@ -758,26 +784,28 @@ Maui.PopupPage {
             if (!canApply || dialog.selectedIndex < 0 || dialog.selectedIndex >= dialog.draft.length)
                 return
             const row = dialog.draft[dialog.selectedIndex]
-            const sizeMiB = Number(sizeText)
-            const sectorCount = contentValue === "keep"
-                && sizeMiB === Math.floor(Number(row.sectorCount) * Number(dialog.diskInfo.sectorSize) / 1048576)
-                ? Number(row.sectorCount) : Math.floor((sizeMiB * 1048576) / Number(dialog.diskInfo.sectorSize))
+            const sectorCount = requestedSectorCount
             if (sectorCount < 1)
                 return
             const formatPartition = contentValue === "format"
+            const startSector = requestedStartSector
             const role = mountPointValue
             const encrypted = formatPartition && !!role && role !== "/boot/efi" && encryptedValue
             const action = row.action === "create" ? "create"
-                : (sectorCount !== Number(row.originalSectorCount) ? "resize" : row.action)
+                : (startSector !== Number(row.originalStartSector)
+                    || sectorCount !== Number(row.originalSectorCount) ? "resize" : "keep")
             const label = formatPartition ? (labelText || (role ? dialog.defaultLabel(role) : ""))
                 : row.originalLabel
             dialog.updateRow(dialog.selectedIndex, {
                 mountPoint: role,
+                startSector: startSector,
                 sectorCount: sectorCount,
                 sizeBytes: sectorCount * Number(dialog.diskInfo.sectorSize),
                 action: action,
                 label: label,
-                filesystemLabel: role ? label : "",
+                filesystemLabel: formatPartition ? (role ? label : "")
+                    : ((dialog.diskInfo.partitions || []).find(partition =>
+                        partition.device === row.device)?.filesystemLabel || ""),
                 encrypted: encrypted,
                 format: formatPartition && !!role,
                 plannedTypeGuid: formatPartition && role ? dialog.typeForRole(role, encrypted) : row.typeGuid
@@ -835,6 +863,36 @@ Maui.PopupPage {
                 enabled: dialog.diskInfo.gpt || dialog.newPartitionTableConfirmed
                 onToggled: if (checked) editPartitionDialog.contentValue = "format"
             }
+        }
+
+        Maui.SectionItem {
+            flat: true
+            Layout.fillWidth: true
+            label1.text: qsTr("Start (MiB)")
+            label2.text: editPartitionDialog.contentValue === "format"
+                ? qsTr("Position from the beginning of the disk. Existing contents will be erased.")
+                : qsTr("Position from the beginning of the disk. Changing the start moves existing data; the filesystem and label are preserved.")
+            label2.wrapMode: Text.Wrap
+        }
+
+        Maui.TextField {
+            Layout.fillWidth: true
+            text: editPartitionDialog.startText
+            inputMethodHints: Qt.ImhFormattedNumbersOnly
+            validator: RegularExpressionValidator { regularExpression: /^[0-9]{1,12}(\.[0-9]{1,12})?$/ }
+            onTextChanged: editPartitionDialog.startText = text
+            placeholderText: qsTr("MiB")
+        }
+
+        Maui.FlexSectionItem {
+            Layout.fillWidth: true
+            visible: !dialog.partitionPlacementAvailable(dialog.selectedIndex,
+                editPartitionDialog.requestedStartSector, editPartitionDialog.requestedSectorCount)
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: qsTr("Partition position or size unavailable")
+            label2.text: qsTr("Choose a sector-aligned start and size within the disk without overlapping another partition. Delete or shrink adjacent partitions to make room.")
+            label2.wrapMode: Text.Wrap
         }
 
         Maui.SectionItem {

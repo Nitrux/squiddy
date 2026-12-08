@@ -3,6 +3,7 @@
 
 #include "SystemDiscovery.h"
 #include "LvmStorage.h"
+#include "ManualPartitionMoves.h"
 
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -644,6 +645,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                                                          bool encryptHome,
                                                          bool encryptVarLib,
                                                          bool encryptSwap,
+                                                         bool encryptLvm,
                                                          const QString& partitioningMode,
                                                          const QVariantMap& manualAssignments,
                                                          const QVariantList& manualPartitionLayout,
@@ -672,8 +674,21 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     }
 
     const bool lvmMode = partitioningMode == QStringLiteral("lvm");
-    const QVariantMap lvmDiscovery = lvmMode ? LvmStorage::discover() : QVariantMap{};
-    if (lvmMode && !lvmDiscovery.value(QStringLiteral("error")).toString().isEmpty()) {
+    const bool createLvm = partitioningMode == QStringLiteral("lvm-automated");
+    if (encryptLvm && !createLvm) {
+        result.errors.append(QObject::tr("LVM physical-volume encryption is available only when creating a new LVM layout."));
+        return result;
+    }
+    if (encryptLvm && QFileInfo::exists(QStringLiteral("/dev/mapper/nx_lvm"))) {
+        result.errors.append(QObject::tr("The LUKS mapping name nx_lvm is already in use. Close that mapping before installation."));
+        return result;
+    }
+    if (createLvm && (encryptRoot || encryptHome || encryptVarLib || encryptSwap)) {
+        result.errors.append(QObject::tr("Guided LVM encryption must apply to the physical volume."));
+        return result;
+    }
+    const QVariantMap lvmDiscovery = (lvmMode || createLvm) ? LvmStorage::discover() : QVariantMap{};
+    if ((lvmMode || createLvm) && !lvmDiscovery.value(QStringLiteral("error")).toString().isEmpty()) {
         result.errors.append(lvmDiscovery.value(QStringLiteral("error")).toString());
         return result;
     }
@@ -721,11 +736,14 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     if (QStandardPaths::findExecutable(QStringLiteral("mkfs.fat")).isEmpty()
         && QStandardPaths::findExecutable(QStringLiteral("mkfs.vfat")).isEmpty())
         result.errors.append(QObject::tr("Neither mkfs.fat nor mkfs.vfat is available for EFI filesystem creation."));
-    if (swapChoice == QStringLiteral("File"))
+    if (swapChoice == QStringLiteral("File")) {
         addMissingTool(&result.errors, QStringLiteral("fallocate"), QObject::tr("swap file creation"));
+        if (createLvm)
+            addMissingTool(&result.errors, QStringLiteral("mkswap"), QObject::tr("swap file creation"));
+    }
     addMissingTool(&result.errors, QStringLiteral("mkfs.xfs"), QObject::tr("XFS creation"));
     addMissingTool(&result.errors, QStringLiteral("mkfs.f2fs"), QObject::tr("F2FS creation"));
-    if (encryptRoot || encryptHome || encryptVarLib || encryptSwap)
+    if (encryptRoot || encryptHome || encryptVarLib || encryptSwap || encryptLvm)
         addMissingTool(&result.errors, QStringLiteral("cryptsetup"), QObject::tr("LUKS2 encryption"));
     if (swapChoice == QStringLiteral("Small") || swapChoice == QStringLiteral("Suspend")
         || ((partitioningMode == QStringLiteral("manual") || lvmMode)
@@ -737,10 +755,10 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         || !kernelSupports(QStringLiteral("xfs"), QStringLiteral("xfs"))
         || !kernelSupports(QStringLiteral("f2fs"), QStringLiteral("f2fs")))
         result.errors.append(QObject::tr("The live kernel lacks support for one or more required filesystems (VFAT, XFS, F2FS)."));
-    if ((encryptRoot || encryptHome || encryptVarLib || encryptSwap)
+    if ((encryptRoot || encryptHome || encryptVarLib || encryptSwap || encryptLvm)
         && !kernelModuleAvailable(QStringLiteral("dm-crypt")))
         result.errors.append(QObject::tr("The live kernel does not provide device-mapper encryption support."));
-    if ((encryptRoot || encryptHome || encryptVarLib || encryptSwap)
+    if ((encryptRoot || encryptHome || encryptVarLib || encryptSwap || encryptLvm)
         && !QFileInfo::exists(QStringLiteral("/dev/mapper/control")))
         result.errors.append(QObject::tr("The device-mapper control interface is unavailable."));
     const bool zstdCompressionAvailable = f2fsZstdCompressionAvailable();
@@ -773,13 +791,14 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         return result;
 
     const quint64 configuredDiskMinimum = quint64(15) * GiB + quint64(21) * (GiB / 100);
-    const quint64 imageRootMinimum = result.imageRootBytes > std::numeric_limits<quint64>::max() - 600 * MiB
-        ? std::numeric_limits<quint64>::max() : result.imageRootBytes + 600 * MiB;
     if (!lvmMode && result.diskBytes < configuredDiskMinimum) {
         result.errors.append(QObject::tr("Installation requires at least 15.21 GiB of disk space."));
         return result;
     }
-    const quint64 rootRequired = imageRootMinimum;
+    const quint64 swapFileBytes = createLvm && swapChoice == QStringLiteral("File") ? 512 * MiB : 0;
+    const quint64 rootAllowance = 600 * MiB + swapFileBytes;
+    const quint64 rootRequired = result.imageRootBytes > std::numeric_limits<quint64>::max() - rootAllowance
+        ? std::numeric_limits<quint64>::max() : result.imageRootBytes + rootAllowance;
     const quint64 homeRequired = result.imageHomeBytes > std::numeric_limits<quint64>::max() - GiB
         ? std::numeric_limits<quint64>::max() : result.imageHomeBytes + GiB;
     const quint64 varLibRequired = result.imageVarLibBytes > std::numeric_limits<quint64>::max() - GiB
@@ -799,7 +818,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
             || encryptRoot || encryptHome || encryptVarLib || encryptSwap
             || (swapChoice != QStringLiteral("None") && swapChoice != QStringLiteral("File")
                 && swapChoice != QStringLiteral("Small") && swapChoice != QStringLiteral("Suspend"))) {
-            result.errors.append(QObject::tr("LVM installation requires an existing GPT EFI disk, unchanged volume layouts, and no additional LUKS encryption."));
+            result.errors.append(QObject::tr("LVM installation requires an existing GPT EFI disk, unchanged volume layouts, and no additional LUKS encryption. Unlock existing encrypted physical volumes before continuing."));
             return result;
         }
         addMissingTool(&result.errors, QStringLiteral("lvm"), QObject::tr("logical-volume installation"));
@@ -895,7 +914,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         return result;
     }
     if ((partitioningMode == QStringLiteral("manual") && swapChoice != QStringLiteral("None"))
-        || (partitioningMode != QStringLiteral("manual")
+        || (!createLvm && partitioningMode != QStringLiteral("manual")
             && swapChoice != QStringLiteral("Small") && swapChoice != QStringLiteral("Suspend"))) {
         result.errors.append(QObject::tr("The suspend setting does not match the partitioning method."));
         return result;
@@ -1002,9 +1021,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 || row.value(QStringLiteral("originalLabel")).toString()
                     != originalRow.value(QStringLiteral("label")).toString()
                 || row.value(QStringLiteral("originalFilesystem")).toString()
-                    != originalRow.value(QStringLiteral("filesystem")).toString()
-                || row.value(QStringLiteral("startSector")).toULongLong()
-                    != originalRow.value(QStringLiteral("startSector")).toULongLong()) {
+                    != originalRow.value(QStringLiteral("filesystem")).toString()) {
                 result.errors.append(QObject::tr("An existing partition changed after the editor was opened."));
                 return result;
             }
@@ -1017,9 +1034,11 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 return result;
             }
             if (action == QStringLiteral("keep")
-                && row.value(QStringLiteral("sectorCount")).toULongLong()
-                    != originalRow.value(QStringLiteral("sectorCount")).toULongLong()) {
-                result.errors.append(QObject::tr("A kept partition cannot change size."));
+                && (row.value(QStringLiteral("sectorCount")).toULongLong()
+                        != originalRow.value(QStringLiteral("sectorCount")).toULongLong()
+                    || row.value(QStringLiteral("startSector")).toULongLong()
+                        != originalRow.value(QStringLiteral("startSector")).toULongLong())) {
+                result.errors.append(QObject::tr("A partition with changed geometry must be marked for resizing or moving."));
                 return result;
             }
             if (action == QStringLiteral("delete"))
@@ -1061,28 +1080,45 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
             }
             if (action == QStringLiteral("resize") && !row.value(QStringLiteral("format")).toBool()) {
                 const QString filesystem = row.value(QStringLiteral("originalFilesystem")).toString();
-                if (filesystem == QStringLiteral("swap") && !row.value(QStringLiteral("format")).toBool()) {
+                const quint64 originalCount = row.value(QStringLiteral("originalSectorCount")).toULongLong();
+                const bool resizing = count != originalCount;
+                const bool shrinking = count < originalCount;
+                const bool moving = start != row.value(QStringLiteral("originalStartSector")).toULongLong();
+                if (moving && (filesystem == QStringLiteral("ntfs") || filesystem == QStringLiteral("vfat"))) {
+                    result.errors.append(QObject::tr("Moving %1 without formatting is unsupported; its boot-sector offsets require filesystem-specific handling.").arg(filesystem));
+                    return result;
+                }
+                const QStringList supportedFilesystems = {QStringLiteral("ext2"), QStringLiteral("ext3"), QStringLiteral("ext4"),
+                    QStringLiteral("btrfs"), QStringLiteral("ntfs"), QStringLiteral("vfat"), QStringLiteral("swap"),
+                    QStringLiteral("xfs"), QStringLiteral("f2fs")};
+                if (!supportedFilesystems.contains(filesystem)) {
+                    result.errors.append(QObject::tr("Squiddy cannot move or resize the existing %1 filesystem.").arg(filesystem));
+                    return result;
+                }
+                if (resizing && filesystem == QStringLiteral("swap")) {
                     result.errors.append(QObject::tr("A resized swap partition must be reformatted."));
                     return result;
                 }
-                if (filesystem != QStringLiteral("ext2") && filesystem != QStringLiteral("ext3")
-                    && filesystem != QStringLiteral("ext4") && filesystem != QStringLiteral("btrfs")
-                    && filesystem != QStringLiteral("ntfs") && filesystem != QStringLiteral("vfat")
-                    && filesystem != QStringLiteral("swap")) {
-                    result.errors.append(QObject::tr("Squiddy cannot safely resize the existing %1 filesystem.").arg(filesystem));
+                if (shrinking && (filesystem == QStringLiteral("xfs") || filesystem == QStringLiteral("f2fs"))) {
+                    result.errors.append(QObject::tr("Squiddy supports moving and growing %1, but not shrinking it.").arg(filesystem));
                     return result;
                 }
-                if (filesystem == QStringLiteral("ext2") || filesystem == QStringLiteral("ext3")
-                    || filesystem == QStringLiteral("ext4")) {
+                if (resizing && (filesystem == QStringLiteral("ext2") || filesystem == QStringLiteral("ext3")
+                    || filesystem == QStringLiteral("ext4"))) {
                     addMissingTool(&result.errors, QStringLiteral("e2fsck"), QObject::tr("ext filesystem resizing"));
                     addMissingTool(&result.errors, QStringLiteral("resize2fs"), QObject::tr("ext filesystem resizing"));
                     addMissingTool(&result.errors, QStringLiteral("dumpe2fs"), QObject::tr("ext filesystem resizing"));
-                } else if (filesystem == QStringLiteral("btrfs")) {
+                } else if (resizing && filesystem == QStringLiteral("btrfs")) {
                     addMissingTool(&result.errors, QStringLiteral("btrfs"), QObject::tr("Btrfs filesystem resizing"));
-                } else if (filesystem == QStringLiteral("ntfs")) {
+                } else if (resizing && filesystem == QStringLiteral("ntfs")) {
                     addMissingTool(&result.errors, QStringLiteral("ntfsresize"), QObject::tr("NTFS filesystem resizing"));
-                } else if (filesystem == QStringLiteral("vfat")) {
+                } else if (resizing && filesystem == QStringLiteral("vfat")) {
                     addMissingTool(&result.errors, QStringLiteral("fatresize"), QObject::tr("FAT filesystem resizing"));
+                } else if (resizing && filesystem == QStringLiteral("f2fs")) {
+                    addMissingTool(&result.errors, QStringLiteral("fsck.f2fs"), QObject::tr("F2FS filesystem checking"));
+                    addMissingTool(&result.errors, QStringLiteral("resize.f2fs"), QObject::tr("F2FS filesystem growth"));
+                } else if (resizing && filesystem == QStringLiteral("xfs")) {
+                    addMissingTool(&result.errors, QStringLiteral("xfs_growfs"), QObject::tr("XFS filesystem growth"));
                 }
             }
         }
@@ -1104,6 +1140,39 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         for (qsizetype index = 1; index < extents.size(); ++index) {
             if (extents.at(index).start < extents.at(index - 1).end) {
                 result.errors.append(QObject::tr("Manual partitions overlap."));
+                return result;
+            }
+        }
+        std::vector<ManualPartitionGeometry> preserved;
+        for (const auto& value : manualPartitionLayout) {
+            const auto row = value.toMap();
+            if (row.value(QStringLiteral("action")).toString() == QStringLiteral("delete")
+                || row.value(QStringLiteral("action")).toString() == QStringLiteral("create")
+                || row.value(QStringLiteral("format")).toBool()) continue;
+            preserved.push_back({row.value(QStringLiteral("partitionNumber")).toInt(),
+                row.value(QStringLiteral("originalStartSector")).toULongLong(),
+                row.value(QStringLiteral("originalSectorCount")).toULongLong(),
+                row.value(QStringLiteral("startSector")).toULongLong(),
+                row.value(QStringLiteral("sectorCount")).toULongLong()});
+        }
+        std::vector<int> moveOrder;
+        if (!planManualPartitionMoves(preserved, &moveOrder)) {
+            result.errors.append(QObject::tr("The kept partitions cannot be moved without overwriting other kept data. Free temporary space or stage separate moves."));
+            return result;
+        }
+        if (!moveOrder.empty()) {
+            QProcess capabilities;
+            capabilities.start(QStandardPaths::findExecutable(QStringLiteral("sfdisk")), {QStringLiteral("--help")});
+            if (!capabilities.waitForStarted() || !capabilities.waitForFinished(5000)) {
+                capabilities.kill();
+                capabilities.waitForFinished();
+                result.errors.append(QObject::tr("Could not verify partition-moving support in sfdisk."));
+                return result;
+            }
+            const QByteArray help = capabilities.readAllStandardOutput();
+            if (capabilities.exitStatus() != QProcess::NormalExit || capabilities.exitCode() != 0
+                || !help.contains("--move-data") || !help.contains("--move-use-fsync")) {
+                result.errors.append(QObject::tr("The installed sfdisk does not support moving partition data safely."));
                 return result;
             }
         }
@@ -1278,7 +1347,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
         result.valid = result.errors.isEmpty();
         return result;
     }
-    if (partitioningMode != QStringLiteral("automated") && partitioningMode != QStringLiteral("share")) {
+    if (partitioningMode != QStringLiteral("automated") && partitioningMode != QStringLiteral("share") && !createLvm) {
         result.errors.append(QObject::tr("The partitioning mode is invalid."));
         return result;
     }
@@ -1286,6 +1355,17 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     const quint64 sector = result.logicalBlockSize;
     const quint64 gptReservation = sector * 34;
     quint64 usableEnd = alignDown(result.diskBytes - gptReservation, Alignment);
+    const quint64 pvPartitionEnd = usableEnd;
+    if (createLvm) {
+        addMissingTool(&result.errors, QStringLiteral("lvm"), QObject::tr("LVM creation"));
+        addMissingTool(&result.errors, QStringLiteral("wipefs"), QObject::tr("LVM physical-volume preparation"));
+        const quint64 overhead = LvmStorage::guidedOverheadBytes(encryptLvm);
+        if (usableEnd <= overhead) {
+            result.errors.append(QObject::tr("The disk is too small for LVM metadata."));
+            return result;
+        }
+        usableEnd -= overhead;
+    }
     quint64 efiStart = alignUp(2 * MiB, Alignment);
     const quint64 efiSize = 100 * MiB;
     QVariantMap resizeRow;
@@ -1485,12 +1565,6 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
     if (varLibSize < varLibRequired)
         result.errors.append(QObject::tr("The proposed /var/lib partition is smaller than the image's estimated requirement (%1 GiB needed).")
                                  .arg(double(varLibRequired) / GiB, 0, 'f', 2));
-    if (swapChoice == QStringLiteral("File")) {
-        const quint64 fileSwapRequired = rootRequired > std::numeric_limits<quint64>::max() - 512 * MiB
-            ? std::numeric_limits<quint64>::max() : rootRequired + 512 * MiB;
-        if (rootSize < fileSwapRequired)
-            result.errors.append(QObject::tr("The root partition lacks the configured 512 MiB swap-file allowance."));
-    }
     if (swapChoice == QStringLiteral("Small") && swapSize < Alignment)
         result.errors.append(QObject::tr("The selected disk is too small to allocate the configured small swap partition."));
 
@@ -1542,6 +1616,45 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
             {QStringLiteral("compressed"), false},
             {QStringLiteral("note"), QObject::tr("Created within the root filesystem.")}
         });
+    }
+
+    if (createLvm && result.errors.isEmpty()) {
+        const QString baseName = QStringLiteral("nitrux-") + QFileInfo(devicePath).fileName();
+        const QStringList groups = lvmDiscovery.value(QStringLiteral("volumeGroups")).toStringList();
+        QString group = baseName;
+        for (int suffix = 1; groups.contains(group); ++suffix)
+            group = baseName + QLatin1Char('-') + QString::number(suffix);
+        QVariantList logicalVolumes;
+        for (qsizetype index = 1; index < result.layout.size(); ++index) {
+            QVariantMap row = result.layout.at(index).toMap();
+            // A swap file belongs to root and is not a logical volume.
+            if (row.value(QStringLiteral("partitionNumber")).toInt() == 0) {
+                logicalVolumes.append(row);
+                continue;
+            }
+            const QString role = row.value(QStringLiteral("mountPoint")).toString();
+            const QString name = role == QStringLiteral("/") ? QStringLiteral("root")
+                : role == QStringLiteral("/home") ? QStringLiteral("home")
+                : role == QStringLiteral("/var/lib") ? QStringLiteral("var_lib") : QStringLiteral("swap");
+            row.insert(QStringLiteral("partitionNumber"), 0);
+            row.insert(QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(0));
+            row.insert(QStringLiteral("device"), QStringLiteral("/dev/") + group + QLatin1Char('/') + name);
+            row.insert(QStringLiteral("volumeGroup"), group);
+            row.insert(QStringLiteral("logicalVolumeName"), name);
+            row.insert(QStringLiteral("action"), QStringLiteral("create-lv"));
+            row.insert(QStringLiteral("note"), QObject::tr("Create logical volume %1 in volume group %2.").arg(name, group));
+            logicalVolumes.append(row);
+        }
+        result.layout = {result.layout.constFirst()};
+        const QString pvType = encryptLvm ? QStringLiteral("ca7d7ccb-63ed-4c53-861c-1742536059cc")
+            : QStringLiteral("e6d6d379-f507-44c2-a23c-238f2a3df928");
+        QVariantMap physicalVolume = partitionRow(2, pvType,
+            QStringLiteral("LVM"), QStringLiteral("lvm-pv"), encryptLvm ? QStringLiteral("LUKS2")
+                : QStringLiteral("LVM2_member"),
+            dataStart, pvPartitionEnd - dataStart, sector, 0, 0, encryptLvm, false);
+        physicalVolume.insert(QStringLiteral("volumeGroup"), group);
+        result.layout.append(physicalVolume);
+        result.layout.append(logicalVolumes);
     }
 
     QSet<int> usedNumbers;

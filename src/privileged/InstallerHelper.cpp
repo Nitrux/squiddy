@@ -162,7 +162,7 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         QStringLiteral("sharedSpaceMiB"), QStringLiteral("sharedSpaceStartSector"),
         QStringLiteral("sharedResizeDevice"),
         QStringLiteral("partitioningMode"),
-        QStringLiteral("swapChoice"), QStringLiteral("encryptSwap"), QStringLiteral("partitions"),
+        QStringLiteral("swapChoice"), QStringLiteral("encryptSwap"), QStringLiteral("encryptLvm"), QStringLiteral("partitions"),
         QStringLiteral("efiMountPoint"), QStringLiteral("efiRecommendedSizeMiB"),
         QStringLiteral("storageLayout"), QStringLiteral("targetDiskBytes"),
         QStringLiteral("logicalBlockSize")
@@ -254,7 +254,8 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     if (partitioningMode != QStringLiteral("automated")
         && partitioningMode != QStringLiteral("share")
         && partitioningMode != QStringLiteral("manual")
-        && partitioningMode != QStringLiteral("lvm"))
+        && partitioningMode != QStringLiteral("lvm")
+        && partitioningMode != QStringLiteral("lvm-automated"))
         return QObject::tr("The partitioning mode is invalid.");
     if (!hasType(payload, QStringLiteral("manualAssignments"), QMetaType::QVariantMap)
         || !hasType(payload, QStringLiteral("manualPartitionLayout"), QMetaType::QVariantList)
@@ -332,8 +333,11 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         return QObject::tr("The selected target failed the read-only disk preflight.");
 
     bool encryptSwap = false;
-    if (!readBool(payload, QStringLiteral("encryptSwap"), &encryptSwap))
-        return QObject::tr("The swap encryption setting is malformed.");
+    bool encryptLvm = false;
+    if (!readBool(payload, QStringLiteral("encryptSwap"), &encryptSwap)
+        || !readBool(payload, QStringLiteral("encryptLvm"), &encryptLvm)
+        || (encryptLvm && partitioningMode != QStringLiteral("lvm-automated")))
+        return QObject::tr("The encryption settings are malformed.");
 
     const QVariant partitionsValue = payload.value(QStringLiteral("partitions"));
     if (partitionsValue.metaType().id() != QMetaType::QVariantList)
@@ -399,7 +403,7 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         root.value(QStringLiteral("encrypted")).toBool(),
         home.value(QStringLiteral("encrypted")).toBool(),
         varLib.value(QStringLiteral("encrypted")).toBool(),
-        encryptSwap, partitioningMode,
+        encryptSwap, encryptLvm, partitioningMode,
         assignments, manualLayout, labels, sizes, sharedSpaceMiB, sharedSpaceStartSector, sharedResizeDevice);
     if (!storage.valid)
         return QObject::tr("The privileged storage preflight failed: %1")
@@ -412,8 +416,9 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     validator.setEncryptHome(home.value(QStringLiteral("encrypted")).toBool());
     validator.setEncryptVarLib(varLib.value(QStringLiteral("encrypted")).toBool());
     validator.setEncryptSwap(encryptSwap);
-    if (partitioningMode == QStringLiteral("automated") || partitioningMode == QStringLiteral("share"))
-        validator.setEncryptInstallation(root.value(QStringLiteral("encrypted")).toBool());
+    if (partitioningMode == QStringLiteral("automated") || partitioningMode == QStringLiteral("share")
+        || partitioningMode == QStringLiteral("lvm-automated"))
+        validator.setEncryptInstallation(encryptLvm || root.value(QStringLiteral("encrypted")).toBool());
     validator.setAcknowledgeDiskErasure(acknowledgeDiskErasure);
     validator.acceptStoragePreflightResult(storage);
 

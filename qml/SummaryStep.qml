@@ -6,6 +6,9 @@ import org.mauikit.controls as Maui
 ColumnLayout {
     id: summaryStep
     spacing: Maui.Style.space.big
+    readonly property bool movingKeptPartitions: installationPlan.partitioningMode === "manual"
+        && installationPlan.manualPartitionLayout.some(row => row.action !== "delete" && row.action !== "create"
+            && !row.format && Number(row.startSector) !== Number(row.originalStartSector))
 
     function hasAssignment(role) {
         const assignments = installationPlan.manualAssignments
@@ -152,6 +155,7 @@ ColumnLayout {
                 flat: true
                 label1.text: qsTr("Partitioning")
                 label2.text: installationPlan.partitioningMode === "lvm" ? qsTr("Use existing LVM logical volumes")
+                    : installationPlan.partitioningMode === "lvm-automated" ? qsTr("Erase disk and use LVM")
                     : installationPlan.partitioningMode === "automated" ? qsTr("Use the whole disk")
                     : (installationPlan.partitioningMode === "share" ? qsTr("Install alongside existing partitions")
                         : qsTr("Manual partitioning"))
@@ -162,9 +166,9 @@ ColumnLayout {
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
                 visible: installationPlan.partitioningMode !== "manual"
-                label1.text: installationPlan.partitioningMode === "lvm" ? qsTr("Swap") : qsTr("Suspend mode")
+                label1.text: (installationPlan.partitioningMode === "lvm" || installationPlan.partitioningMode === "lvm-automated") ? qsTr("Swap") : qsTr("Suspend mode")
                 label2.text: installationPlan.swapChoice === "Suspend"
-                    ? qsTr("Hibernation") : installationPlan.partitioningMode === "lvm"
+                    ? qsTr("Hibernation") : (installationPlan.partitioningMode === "lvm" || installationPlan.partitioningMode === "lvm-automated")
                         ? (installationPlan.swapChoice === "File" ? qsTr("Swap file")
                             : installationPlan.swapChoice === "None" ? qsTr("No swap") : qsTr("Logical volume"))
                         : qsTr("Suspension")
@@ -176,7 +180,15 @@ ColumnLayout {
                 flat: true
                 label1.text: qsTr("Encryption")
                 label2.text: {
-                    if (installationPlan.partitioningMode === "lvm") return qsTr("Off")
+                    if (installationPlan.partitioningMode === "lvm") {
+                        const encryptedLvm = installationPlan.storageLayout.some(row =>
+                            row.logicalVolume && row.logicalVolume.encrypted)
+                        return encryptedLvm
+                            ? qsTr("Existing encrypted LVM; passphrase required at boot.") : qsTr("Off")
+                    }
+                    if (installationPlan.partitioningMode === "lvm-automated")
+                        return installationPlan.encryptInstallation
+                            ? qsTr("LVM physical volume encrypted; EFI remains unencrypted.") : qsTr("Off")
                     if (installationPlan.partitioningMode !== "manual")
                         return installationPlan.encryptInstallation
                             ? qsTr("All Nitrux partitions encrypted; EFI remains unencrypted.")
@@ -215,7 +227,8 @@ ColumnLayout {
             }
 
             Repeater {
-                model: installationPlan.partitioningMode === "lvm" ? installationPlan.storageLayout : []
+                model: installationPlan.partitioningMode === "lvm" || installationPlan.partitioningMode === "lvm-automated"
+                    ? installationPlan.storageLayout.filter(row => row.mountPoint !== "lvm-pv") : []
                 delegate: Maui.SectionItem {
                     required property var modelData
                     Layout.fillWidth: true
@@ -231,7 +244,7 @@ ColumnLayout {
 
             ColumnLayout {
                 id: partitionMap
-                visible: installationPlan.partitioningMode !== "lvm"
+                visible: installationPlan.partitioningMode !== "lvm" && installationPlan.partitioningMode !== "lvm-automated"
                 Layout.columnSpan: reviewGrid.columns
                 Layout.fillWidth: true
                 Layout.leftMargin: storageHeader.leftPadding
@@ -304,7 +317,7 @@ ColumnLayout {
                                     horizontalAlignment: Text.AlignHCenter
                                     wrapMode: Text.Wrap
                                     textFormat: Text.PlainText
-                                    text: [modelData.label || modelData.filesystemLabel || modelData.device,
+                                    text: [modelData.filesystemLabel || modelData.label || modelData.device,
                                         [modelData.mountPoint, modelData.filesystem].filter(value => value).join(" • "),
                                         modelData.sizeBytes < 1073741824
                                             ? qsTr("%1 MiB").arg(Math.round(modelData.sizeBytes / 1048576))
@@ -322,9 +335,9 @@ ColumnLayout {
             Layout.fillWidth: true
             visible: !installationPlan.debugMode
             checked: installationPlan.acknowledgeDiskErasure
-            text: installationPlan.partitioningMode === "lvm"
+            text: (installationPlan.partitioningMode === "lvm"
                 ? qsTr("I understand that installing will format the selected logical volumes and install boot files on the selected EFI partition.")
-                : installationPlan.partitioningMode === "automated"
+                : installationPlan.partitioningMode === "automated" || installationPlan.partitioningMode === "lvm-automated"
                 ? qsTr("I understand that installing will erase all data on %1.")
                     .arg(installationPlan.targetDisk || qsTr("the selected disk"))
                 : (installationPlan.partitioningMode === "share"
@@ -334,7 +347,8 @@ ColumnLayout {
                         ? qsTr("I understand that installing will replace the partition table and format assigned partitions on %1.")
                             .arg(installationPlan.targetDisk || qsTr("the selected disk"))
                         : qsTr("I understand that installing will apply the selected partition changes on %1 and install files. Only partitions marked Format will be formatted.")
-                            .arg(installationPlan.targetDisk || qsTr("the selected disk"))))
+                            .arg(installationPlan.targetDisk || qsTr("the selected disk"))))) + (summaryStep.movingKeptPartitions
+                ? " " + qsTr("Kept partition data will be moved. Interrupting a move can cause data loss.") : "")
             onToggled: installationPlan.acknowledgeDiskErasure = checked
         }
     }
