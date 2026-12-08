@@ -1638,7 +1638,7 @@ StoragePreflightResult SystemDiscovery::preflightStorage(const QString& devicePa
                 : role == QStringLiteral("/var/lib") ? QStringLiteral("var_lib") : QStringLiteral("swap");
             row.insert(QStringLiteral("partitionNumber"), 0);
             row.insert(QStringLiteral("startSector"), QVariant::fromValue<qulonglong>(0));
-            row.insert(QStringLiteral("device"), QStringLiteral("/dev/") + group + QLatin1Char('/') + name);
+            row.insert(QStringLiteral("device"), QString(QStringLiteral("/dev/") + group + QLatin1Char('/') + name));
             row.insert(QStringLiteral("volumeGroup"), group);
             row.insert(QStringLiteral("logicalVolumeName"), name);
             row.insert(QStringLiteral("action"), QStringLiteral("create-lv"));
