@@ -230,3 +230,6 @@ target_precompile_headers(squiddy-installer-helper PRIVATE
     <QObject>
     <QString>
 )
+
+# Generated translation catalogs.
+include("${CMAKE_CURRENT_SOURCE_DIR}/translations/Translations.cmake" OPTIONAL)
