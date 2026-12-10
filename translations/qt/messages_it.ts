@@ -5,236 +5,236 @@
         <message>
             <source>English (United States)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["683f72b9f25e133497ca552507fbe2106a3411de7819017b0befc26047dba981", "contextual:a6f31beb12c303991818fbe5ed6be59d76f7daea7220b48063fa47196a236ee7"]]</translatorcomment>
+TolkTolk records: [["683f72b9f25e133497ca552507fbe2106a3411de7819017b0befc26047dba981", "contextual:04582a2137c5ca2b15f99a7e46195505413c3f60583db133857569116a6c207c"]]</translatorcomment>
             <translation>Inglese (Stati Uniti)</translation>
         </message>
         <message>
             <source>Spanish (Mexico)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["69931d2e57ca3387a232e37d892606aebe7c1f2d6d3c735dbe7c294491819840", "contextual:a6f31beb12c303991818fbe5ed6be59d76f7daea7220b48063fa47196a236ee7"]]</translatorcomment>
+TolkTolk records: [["69931d2e57ca3387a232e37d892606aebe7c1f2d6d3c735dbe7c294491819840", "contextual:04582a2137c5ca2b15f99a7e46195505413c3f60583db133857569116a6c207c"]]</translatorcomment>
             <translation>Spagnolo (Messico)</translation>
         </message>
         <message>
             <source>English (US)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["683f72b9f25e133497ca552507fbe2106a3411de7819017b0befc26047dba981", "contextual:502db45961c424bc034ab7b2caba0323cb32e684dde7f42fb6af9160ef50b821"]]</translatorcomment>
+TolkTolk records: [["683f72b9f25e133497ca552507fbe2106a3411de7819017b0befc26047dba981", "contextual:c009f2bcdeb966ed264401f85cc04856c6357908233df7d6ae44700cfc32f7bf"]]</translatorcomment>
             <translation>Inglese (Stati Uniti)</translation>
         </message>
         <message>
             <source>Spanish (Latin American)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["701f114e2ac37818438744f375bef012216719098c3c3f86944151eaa6225a1b", "contextual:502db45961c424bc034ab7b2caba0323cb32e684dde7f42fb6af9160ef50b821"]]</translatorcomment>
+TolkTolk records: [["701f114e2ac37818438744f375bef012216719098c3c3f86944151eaa6225a1b", "contextual:c009f2bcdeb966ed264401f85cc04856c6357908233df7d6ae44700cfc32f7bf"]]</translatorcomment>
             <translation>Spagnolo (Latino America)</translation>
         </message>
         <message>
             <source>English (US, international)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c661f8d84f3709a08c948da93ed83755a767b1a2a1ac1ce3c7deb422b2233743", "contextual:8f013dc605fd355a0b5997dd976783c1c0e193c5f221120f6d8cda3842e38d22"]]</translatorcomment>
-            <translation>Inglese (Internazionale)</translation>
+TolkTolk records: [["cfd1bb519eb85a4412db12c0ee23d471cae51de02ae696d2532eaf008a800f2d", "contextual:0a2ac9f0fdec385831243f7bd3d3b189cfec0978242d14fd6349508aa27a7346"]]</translatorcomment>
+            <translation>Inglese (internazionale)</translation>
         </message>
         <message>
             <source>Generic 105-key PC</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3172275d4359e293ebbc52c1b6305c3307a272f4d1707602c2b3a4236d779d53", "contextual:1065a77e59ce7de4f3848fe0a9ec397c9f40d642bf3dfce8fd3d2fccc1dfc63b"]]</translatorcomment>
+TolkTolk records: [["3172275d4359e293ebbc52c1b6305c3307a272f4d1707602c2b3a4236d779d53", "contextual:2d8e699b6e44c7d097370426de798dfb4ce1d4c8fc12b628aa409dac8e8415d9"]]</translatorcomment>
             <translation>PC con tastiera standard da 105 tasti</translation>
         </message>
         <message>
             <source>Right Alt as Compose</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d36808316ad62c43aa8f011aa1f5429b7b692da508860d377309a811424b1b6a", "contextual:b84b04e700d71f19d02d7fcc0e6bda184e0985f58f3aa65f750befbd7564d3bc"]]</translatorcomment>
-            <translation>Utilizzare Maiusc+Alt come combinazione di tasti per l’inserimento di caratteri speciali</translation>
+TolkTolk records: [["4cc514e5c14f00fa79d410e66067527ed5f03fcf532f91dcdeae1c82555c13b6", "contextual:2e59b31efe06a61584ace41ded6ae43995975b5629b850eca4462418dd9d2018"]]</translatorcomment>
+            <translation>Fare clic con il tasto Destro Alt come Composizione</translation>
         </message>
         <message>
             <source>Debug virtual disk (64 GiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2c0fe264e43132120778012138cb5ce899fb98537d1ffcfab14f604c38dc1d34", "contextual:28ed369c1c683e82e952b18d6416d16ecf2e1879e48b34ee39299245eff82322"]]</translatorcomment>
-            <translation>Disco virtuale di debug (64 GiB)</translation>
+TolkTolk records: [["1d04390fee0c0cd03fecccd7a84ed7c658c68446e1f36757dc6749b54db245eb", "contextual:fed70ba4f5afe3d59633f696dfa6cf9017136b062ac54ac91852e44e246b1001"]]</translatorcomment>
+            <translation>Disco virtuale di debug (64 GiB)}</translation>
         </message>
         <message>
             <source>Debug virtual disk (128 GiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a83a59f45d67e109ea7ff16ca5d6a508d73e17ed2bb3dbc9e70ad8402b5701eb", "contextual:28ed369c1c683e82e952b18d6416d16ecf2e1879e48b34ee39299245eff82322"]]</translatorcomment>
-            <translation>Disco virtuale di debug (128 GiB)</translation>
+TolkTolk records: [["d9eece5a6bb0aae161d3b449e0bbd4119fadfb7f0409d8892c5d2a0825520d02", "contextual:fed70ba4f5afe3d59633f696dfa6cf9017136b062ac54ac91852e44e246b1001"]]</translatorcomment>
+            <translation>Disco virtuale di debug (128 GiB)}</translation>
         </message>
         <message>
             <source>Debug virtual disk (64 GiB, existing partitions)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4bff78b813629bdf8559acd7223b1b2bcd92c86c6e29a344dda9b249186ce19d", "contextual:eb394b6ba91f271bc8db17c2dc64c92a285197f174bfb4951315ed47a746a385"]]</translatorcomment>
+TolkTolk records: [["4bff78b813629bdf8559acd7223b1b2bcd92c86c6e29a344dda9b249186ce19d", "contextual:b33e4d8f4e40cacf1eb286941b0dda3fca9a3cb33af3c430a383c21b52a6c12b"]]</translatorcomment>
             <translation>Disco virtuale di debug (64 GiB, con partizioni esistenti)</translation>
         </message>
         <message>
             <source>Debug User</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2c89888ff9be30a5b3287bff386e194085f290cd27983ed184ab225c695b5e03", "contextual:c4d491dee969c0683fbb677c26b86122374d9c19874654f1b0a7b8c7ceae88dc"]]</translatorcomment>
+TolkTolk records: [["2c89888ff9be30a5b3287bff386e194085f290cd27983ed184ab225c695b5e03", "contextual:05e1cc15182e3c710cf919096994e80e492cbb94e913b8418d478eaa72e21470"]]</translatorcomment>
             <translation>Utente di debug</translation>
         </message>
         <message>
             <source>UTC</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c", "contextual:c76623d31435895bb0e3162cb29fea897231609e4eb851a613f4972efe66b1df"]]</translatorcomment>
+TolkTolk records: [["7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c", "contextual:92b0057251835e1531c269807101297ab41d9629aa06d7109d80051f087f72af"]]</translatorcomment>
             <translation>UTC</translation>
         </message>
         <message>
             <source>Other time zones</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0437556a7b5bd11cd4f01d1d75d9893672c9a6f003136e2a58344b28710ee2a8", "contextual:d8ef0debf78289d2765d09f45d03704dbcfc7aff2a87ddff8caddc730bb89f84"]]</translatorcomment>
+TolkTolk records: [["0437556a7b5bd11cd4f01d1d75d9893672c9a6f003136e2a58344b28710ee2a8", "contextual:cf143da92bc3637d876c0105c9d8fb8b281103878496b22c0defca320b70ab8d"]]</translatorcomment>
             <translation>Altre fusi orari</translation>
         </message>
         <message>
             <source>Password must be 1–64 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["579edc2fdcc6e202123e1276522b58867e97b863c89f0689c2ed63765a66e114", "contextual:de3e2572f4674b10d0e2415ffe93995e1065bfdd1054992ffab1538b2a031588"]]</translatorcomment>
-            <translation>La password deve avere da 1 a 64 caratteri.</translation>
+TolkTolk records: [["f7c1768ae946bc5b0a165c516381d8d6619402a19320ccf5824192d0aab15554", "contextual:267f37d9867161f8f60b4308955f438bb6b57ec3f85bea54b0564c7efd47b3e1"]]</translatorcomment>
+            <translation>La password deve contenere da 1 a 64 caratteri.</translation>
         </message>
         <message>
             <source>Password must be 12–64 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e1982a6ab9ca574c3609b6ab77bb994a3698c0a456a55a0b8b991e7c12476ad4", "contextual:13a2db5b5f26e39babdab8356ac38144f2e424aa6b9126ae1fcc68c4ea824bf0"]]</translatorcomment>
-            <translation>La password deve avere da 12 a 64 caratteri.</translation>
+TolkTolk records: [["25816afe877d5ec587b096528e0d8f78f65be2680335be81f56d26dd4bf90590", "contextual:9f66a60c9134083be94553037d4c7a8d8d5f4a8de7e8214e4d1cced4e00cbb8e"]]</translatorcomment>
+            <translation>La password deve contenere da 12 a 64 caratteri.</translation>
         </message>
         <message>
             <source>Password cannot contain control characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["25d98e02e7ddfa46f7158ddf9e055cd5d699e2c0c34322289961a56471d303ca", "contextual:5481ab5a7ad6dab4b0c1847f0013565fd26c3bcd0e259accb52e4ee91912fbb5"]]</translatorcomment>
+TolkTolk records: [["25d98e02e7ddfa46f7158ddf9e055cd5d699e2c0c34322289961a56471d303ca", "contextual:28e6e74857cad146eb25001dd812324e5e53b2cdf617345675348bb6d53bc0d5"]]</translatorcomment>
             <translation>La password non può contenere caratteri di controllo.</translation>
         </message>
         <message>
             <source>Passwords do not match.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["976f4672693daf048d8d3b9db310eca2c64bc290c14c9b03adbf8c0dff88833f", "contextual:04821b34d8d4d60402799beb3111c96c94f789f75475b248320804809987acf2"]]</translatorcomment>
+TolkTolk records: [["976f4672693daf048d8d3b9db310eca2c64bc290c14c9b03adbf8c0dff88833f", "contextual:9b57c230afbe4415a1d111fb9d0c0f730c705eee2be4cb5ef885e584306e5109"]]</translatorcomment>
             <translation>I password non corrispondono.</translation>
         </message>
         <message>
             <source>A supported installation image has not been detected.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6531d826cf14963d0858b8090d0d75a154126b08598667533d2ed69482096e50", "contextual:37416c1c195a3a2732aff4133805b44a11a3e1ab9399e4418bb0fedf398caf18"]]</translatorcomment>
-            <translation>Non è stata rilevata un’immagine di installazione supportata.</translation>
+TolkTolk records: [["17b8e518302f2ffb2d60928bb9863225a63790912aef2a95c257b8bdfae3485c", "contextual:96b528ffdc3d1b30c6ce961f9b13d536748acb1b4bd1cd55bd5747d2adbe81f0"]]</translatorcomment>
+            <translation>Non è stata rilevata alcuna immagine di installazione supportata.</translation>
         </message>
         <message>
             <source>The detected installation image format is not supported.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7475420529149fcef0d2c4ecbfe7abb351d47d45c8eeebffa5ce50ba4533a033", "contextual:ab0ad50ff75d4747868079936c85f17e0fd078eeb8dc8fcd423f6f2183d15404"]]</translatorcomment>
-            <translation>Il formato dell’immagine di installazione rilevato non è supportato.</translation>
+TolkTolk records: [["1863c4e7dcdf3cb59985571a2df84c7910eaa79a3029574db0a3f18a81463131", "contextual:07eaa9d300b272ad6d4b0477c81a33aeb543c211792b453a96decaeddb5e1a92"]]</translatorcomment>
+            <translation>Il formato dell’immagine di installazione rilevata non è supportato.</translation>
         </message>
         <message>
             <source>The installation image is not a readable file.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b5518dc516094b23206a6bf6eb6a66861d5af816d6f07a6a8b739c3c1c804555", "contextual:27e533d62184e3903dafbb479a2895860c3ae0c6076d742ea83a31fe6a4932e0"]]</translatorcomment>
+TolkTolk records: [["b5518dc516094b23206a6bf6eb6a66861d5af816d6f07a6a8b739c3c1c804555", "contextual:b3c5e8e1fe92b95f14058bb6e0fdcc3bbc91d20b56b62b9cf2fb194fd4dda9da"]]</translatorcomment>
             <translation>L’immagine di installazione non è un file leggibile.</translation>
         </message>
         <message>
             <source>A UEFI boot environment has not been verified.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e23db9ef062139e4a1c889548a770d627a4f073f55fe0360d2a503ac227f3c42", "contextual:0ba02649e16bca6369bf2c8f1ad9906790609f6ce53f7ac93eb32036bb83b62e"]]</translatorcomment>
+TolkTolk records: [["e23db9ef062139e4a1c889548a770d627a4f073f55fe0360d2a503ac227f3c42", "contextual:03512e861d99881cef914bbb5111a166882453ab82720f699823f78c26bdf3a2"]]</translatorcomment>
             <translation>Un ambiente di avvio UEFI non è stato verificato.</translation>
         </message>
         <message>
             <source>Language</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:0dfdc9ba76e325b3d8302b1573b18547f6e7c55a1375b567132aea1c5c274e1b"]]</translatorcomment>
+TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:5e0288e80c4a46d8910082058da3a47cac28868b0d3b84ae4edf554547b668f1"]]</translatorcomment>
             <translation>Lingua</translation>
         </message>
         <message>
             <source>Locale</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dc10bfbb77d9f626f9daa4e3c002117f49c238312be50f69a5de57279b7d6ad3", "contextual:302eaf7684e6b7db1fe7575f7758c0f679714d9187677d3f14b6cac12121b1fa"]]</translatorcomment>
-            <translation>Regione linguistica</translation>
+TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:0a8c8a3519eb7d1cc6ce00f13d65c9e70bf9c23884e8bbcc16f5035fbce7d10e"]]</translatorcomment>
+            <translation>Lingua</translation>
         </message>
         <message>
             <source>Time zone</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fb8bc4e335c4ffdbb80606b751ceac9de18679f7d4ebf3d9a13cddc1604fe7f4", "contextual:8f871006cfd656f920a483f4d679d0071d3bf9340c1057aca3c5a79834124033"]]</translatorcomment>
+TolkTolk records: [["fb8bc4e335c4ffdbb80606b751ceac9de18679f7d4ebf3d9a13cddc1604fe7f4", "contextual:efd43bc03ccee231f7e0c5431c65dd402c94c418a3d8fe54976b2ed3d1ff415a"]]</translatorcomment>
             <translation>Fuso orario</translation>
         </message>
         <message>
             <source>Keyboard layout</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5ca2399bda7e444b91c4ea1a775d09579b7b93fd86558ffd46782a9614f40917", "contextual:4ce8defd445f3a69ef8bd28667fd799e821bfcafd1652903697bf7f6689f051a"]]</translatorcomment>
-            <translation>Impostazione della disposizione della tastiera</translation>
+TolkTolk records: [["4cbeaee5dbc4c7b26ee2c7496c13ff3cc86aee28965a11f19d40a5ba20449cad", "contextual:1311a88d16182b7c221885aed82dbe27b112be6b063ee5271e9bf73d7714976f"]]</translatorcomment>
+            <translation>Impostazione tastiera</translation>
         </message>
         <message>
             <source>Target disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4523ba515d8ba8c5cbbb44d4de46567ff7b519282df9b057075ffb49c05b9a58", "contextual:fae3090187b77f2adab1476e97caa7025d4f7fe05dd846d43495433dcf737dec"]]</translatorcomment>
-            <translation>Disco target</translation>
+TolkTolk records: [["b24d1eaae04db758d39821d84b7c8e881e8b5680b46146dab73629b1b3aaa7f1", "contextual:e840633d4ff619e137e250ad6049935a9c0f9e94e477450e83e3ce70f38218c4"]]</translatorcomment>
+            <translation>Disco di destinazione</translation>
         </message>
         <message>
             <source>The selected disk is no longer suitable: it must be writable, unmounted, large enough for the image and EFI partition, and a whole disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a75603ea7481473732116f348c9f6a7c47b4b52e3e7454e2ddac3f6dd0689880", "contextual:a73bbb8a632cf2d2a38951dad45710b5d9e5d4323404a1ddb253aed47d57d1e5"]]</translatorcomment>
+TolkTolk records: [["a75603ea7481473732116f348c9f6a7c47b4b52e3e7454e2ddac3f6dd0689880", "contextual:f41dc94b55a5b6cef4d712bf600ca9104ca3016387f982624ba74c154bf69b54"]]</translatorcomment>
             <translation>Il disco selezionato non è più idoneo: deve essere scrivibile, dismontato, abbastanza grande per l’immagine e la partizione EFI, e essere un disco intero.</translation>
         </message>
         <message>
             <source>Enter a valid full name.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c587b8c74af50e3ef39af45a4e4c92253b6a9adeb5a762f3728d98323b6fbd90", "contextual:13472c829d835401997e7bca809cce18a35343f45bbdcf6e2dbe50ecb0880f3c"]]</translatorcomment>
+TolkTolk records: [["c587b8c74af50e3ef39af45a4e4c92253b6a9adeb5a762f3728d98323b6fbd90", "contextual:de5980ae3a46c780f393dccf1c1cf04185a16023a21915f8803eea09980630f4"]]</translatorcomment>
             <translation>Inserisci un nome completo valido.</translation>
         </message>
         <message>
             <source>Username must use lowercase letters, digits, underscores, or hyphens, with an optional trailing $.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4c6d0b8ffa0cae63a829c32087bab3aa7d23c604ffd242634f70ca4af8e69244", "contextual:ff0aa6430f8dc6f4f27bbe02780e453d2b11bc96e439f22ae7abec0225df2ec7"]]</translatorcomment>
-            <translation>Il nome utente deve contenere lettere minuscole, cifre, trattini o punti sospesi, e può includere un punto finale opzionale.</translation>
+TolkTolk records: [["390907710fe9f64af06be42dd749177fd53370cef9915abee014b9e9699cc3d6", "contextual:82a15cda5fe6170d619e8bbeb5679e75481b052e07c9bd2c96f1a5b2e8c1f17c"]]</translatorcomment>
+            <translation>Il nome utente deve essere composto da lettere minuscole, cifre, trattini o punti sottolineati, e può includere un punto finale opzionale.</translation>
         </message>
         <message>
             <source>That username is reserved.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["24e983b8905427ffb93ab15e82d4b0d50ada2c022d27e26a6e237e4697446a85", "contextual:6176a1deb78d0c21dda445dce9e0961cd6e4f2c75932960e77b94765fa8ba324"]]</translatorcomment>
-            <translation>Quel nome utente è già riservato.</translation>
+TolkTolk records: [["159edabdaaa409b1f35f155e3962ccdf16f5f0cc0c25f980b2866e3e76705471", "contextual:be2b84fcd5a19a857aaaa488dd43fbc375fa058f845c60a41fa3618f4b446c85"]]</translatorcomment>
+            <translation>Quel nome utente è riservato.</translation>
         </message>
         <message>
             <source>Enter a valid computer name (1–63 letters, digits, hyphens, or underscores).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["82669f0822f6b61832e817c84c48e1a4fcd7dcb0a8735c7ea782f62b6de33fac", "contextual:1d42eba91d4af5fac7bdc27ee711dff9d8f82f8fb9a1f2224bbcf3feaacba279"]]</translatorcomment>
-            <translation>Inserisci un nome di computer valido che contenga da 1 a 63 caratteri, cifre, trattini o punti sospesi.</translation>
+TolkTolk records: [["df4894bb836629c66b200a39e26d3bd4a71667c823b733cf777c254b8f7bb1ad", "contextual:92323480224bd3fae4cfc81d801098f666d13b504572974604c9c5f033418d2e"]]</translatorcomment>
+            <translation>Inserisci un nome di computer valido (da 1 a 63 caratteri, numeri, trattini o underscore).</translation>
         </message>
         <message>
             <source>localhost cannot be used as the computer name.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5b06c3a2e54ee27ca119f526bfb4d34bb91daf88a0de7c3b0e87196961d2a15f", "contextual:71377aec0428bfcaed3e58d3bd134114eaa834452f296c5c89711ff76316c850"]]</translatorcomment>
+TolkTolk records: [["5b06c3a2e54ee27ca119f526bfb4d34bb91daf88a0de7c3b0e87196961d2a15f", "contextual:49953b925bdd171837261420f8de217aa3d4366e2d7f1a51e175136e2ff820df"]]</translatorcomment>
             <translation>Non è possibile utilizzare ‘localhost’ come nome del computer.</translation>
         </message>
         <message>
             <source>Confirm the selected storage changes.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3a82c2eb99e30a6c0fc027efad1f669770ffc2bdaaa27a51ce790a5a8a53ddc1", "contextual:c5a44cea2e28994b7ce8c5d838bc11ea129f67aa680fe7cbbf0570e1d33cbec6"]]</translatorcomment>
-            <translation>Conferma i cambiamenti selezionati per la memorizzazione dei dati.</translation>
+TolkTolk records: [["2e3a09887fb8f74f4febc1a9b727107e2f966c8b34bcd53e38616016abd37d16", "contextual:dabc1850a5c708551ec866d33265674be5ba430ad144260ae2818abad7ba2b7e"]]</translatorcomment>
+            <translation>Conferma i cambiamenti apportati alle impostazioni di archiviazione.</translation>
         </message>
         <message>
             <source>Enter matching encryption passphrases of 12–128 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7ccc9fef68df197078a539678f53f1229cf8ebf71f80f18af0e53ca08a386c3b", "contextual:5bf65a574a6773b249c90d60aa6b5bc33aa145bceaa02b18c130144f3a0ea4a4"]]</translatorcomment>
-            <translation>Inserisci due frasi di crittografia uguali, composte da 12 a 128 caratteri.</translation>
+TolkTolk records: [["ffe17a9f36d59bff7da22d67a923a274f9f7b9b44ba7e55d2990223833733b5e", "contextual:cd7ca711e171a47a5bf271005892fb848fadcec362efd651915592220f1da8c1"]]</translatorcomment>
+            <translation>Inserisci frasi di crittografia corrispondenti da 12 a 128 caratteri.</translation>
         </message>
         <message>
             <source>Run the read-only storage preflight from the summary before installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7928602ae326f017a3ad23ba6d7246e821232f9a91683172c558ada4bf5f95e5", "contextual:e0f53ca72b6cba3dc1e003fc7adae200c6b7f93b9e291808c93fbd0d382b6cfe"]]</translatorcomment>
-            <translation>Esegui il controllo preliminare della memoria prima dell’installazione.</translation>
+TolkTolk records: [["ab1dd0dbee1bf3d7086aba4e348b2ad2b35ff9e823137fca1f10e2c0849f926f", "contextual:8b8721793eefe442ea1dac5e8c4ef1cf89314a7fae86ee3844f6ca8f32568d3d"]]</translatorcomment>
+            <translation>Eseguire il controllo preliminare dello storage in modalità sola lettura prima dell’installazione.</translation>
         </message>
         <message>
             <source>Select a valid partitioning method.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4eb0d543c4f496efbd0965eb4cd5e5059d51ce9f983e926affcc60b7fb1cfbe3", "contextual:ee13b7754af7ccda964076e8d62c33e8c652999fb3cfc5537995eb2682e789a6"]]</translatorcomment>
-            <translation>Scegli un metodo valido per la partizionamento del disco.</translation>
+TolkTolk records: [["d0e4a94bb9210b392e99a9fcc9499d1c1c622fe80c3f5af5ea8b91b7c6cf73cc", "contextual:f540a3d0be757234827c42ed0f06e6ab49f273cd9d6e0f7e0a1b4eb319f8ce7a"]]</translatorcomment>
+            <translation>Scegli un metodo di partizionamento valido.</translation>
         </message>
         <message>
             <source>Assign an EFI System Partition to /boot/efi.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d6630fb1beb8a83a5a950bae316cfc37ab59c079da81ed90bd01200dd2b3a0df", "contextual:319b8ea6b13fd6c08ae797f138282f5b1b1f3faf58990275a16e0982395bfeeb"]]</translatorcomment>
-            <translation>Assegna una partizione EFI al percorso /boot/efi.</translation>
+TolkTolk records: [["c2aa214a8d610f110a582d13a78dc13ca87191e184ba7edd9b42ae49cf48c678", "contextual:5bdab05a1a20ab000a351dd281476b1aa06308b8d8df4d6a05d024cb2e03be5a"]]</translatorcomment>
+            <translation>Assegnare una partizione di sistema EFI a /boot/efi.</translation>
         </message>
         <message>
             <source>Assign a partition to /.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["88faac1b40eb3268dcb99cdbbb6f4e8ca78ba9413a81f64973210225f8d49081", "contextual:c2b129c35d4138f49bcd78ca681371c541465143b9b6bbd79861ee775e7847bd"]]</translatorcomment>
+TolkTolk records: [["88faac1b40eb3268dcb99cdbbb6f4e8ca78ba9413a81f64973210225f8d49081", "contextual:856f096e8f1e4193046e29c5d9678a5c474326aeabf9a9e38f82b85bc0878f17"]]</translatorcomment>
             <translation>Assegnare una partizione a /.</translation>
         </message>
         <message>
             <source>Select a valid swap option.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ecf9753cfea33160a8a26ad15bef1296eabc94fde82401ccffcac061681e70f1", "contextual:dfd0dcd851a72054bd41ab5f03f5e9ce62210ea8af2812cf7441227d56bb9bcc"]]</translatorcomment>
-            <translation>Scegliere un’opzione di swap valida.</translation>
+TolkTolk records: [["dfbd7c194d1860a962e5cd0150b3ef3cc19c32799828e3f3cb1a5fc4032adbb8", "contextual:e5060af7964730dfe2449e4ed60386d03beb8dc52e4dac91cf2ba5ac8f14d521"]]</translatorcomment>
+            <translation>Scegli un’opzione di swap valida.</translation>
         </message>
     </context>
     <context>
@@ -242,115 +242,115 @@ TolkTolk records: [["ecf9753cfea33160a8a26ad15bef1296eabc94fde82401ccffcac061681
         <message>
             <source>Prepare storage</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["114cbeda30927bdd3cfb67f18faaca12ff47aaa87856dfa358c06d28ee23a88e", "contextual:ca4c0fc4eed4e2ce5afbd8302f505f327b5b8eead700c1bfc93ac02fb42a038d"]]</translatorcomment>
+TolkTolk records: [["114cbeda30927bdd3cfb67f18faaca12ff47aaa87856dfa358c06d28ee23a88e", "contextual:ce090f9b6d548460e39f976f6d75c10cf41f4333f90c51c8f32003828d6ea426"]]</translatorcomment>
             <translation>Preparare lo spazio di archiviazione</translation>
         </message>
         <message>
             <source>Install the base system</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e0f8575980fa8c0db32eb5590a89ba68e013179a462cbbd4a5c351b94b3026de", "contextual:799b39d2dc1e8d12633d8576ab4f955b26d9010c50cfc9ebfd272fd4f12751c3"]]</translatorcomment>
+TolkTolk records: [["e0f8575980fa8c0db32eb5590a89ba68e013179a462cbbd4a5c351b94b3026de", "contextual:5d2ec674daa176e920cc2b5e0d86d6fb4d86466bd6cd77b5af95ba2ab5f8541a"]]</translatorcomment>
             <translation>Installare il sistema di base</translation>
         </message>
         <message>
             <source>Configure locale, keyboard, and storage</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5896315fc655ec3f04adcbbb3494af747160330c687fa772dabc2ed60aef8e89", "contextual:d134a7737bc99f5b194f5c553783a13263081dd412d44b12083bf5194d45b893"]]</translatorcomment>
-            <translation>Configurare la lingua, la tastiera e lo spazio di archiviazione</translation>
+TolkTolk records: [["b5a038c5113254aff411a887971a60c8977c4d7e2a4f098c4992df6b5b0922fa", "contextual:56c1b68a084422b2836553d42cce4272238543b010c451e8f1f7a1c38356f74f"]]</translatorcomment>
+            <translation>Configura la lingua, la tastiera e lo spazio di archiviazione</translation>
         </message>
         <message>
             <source>Configure the installed system</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["37fdc731d6a4ec88399943b0bc31fa0645bd9ad4495611060b2ba840d83fc8b8", "contextual:e0a0db3a553214ad2b1345aecb710bf1c5113ee616d0d8819f106669f1570026"]]</translatorcomment>
+TolkTolk records: [["37fdc731d6a4ec88399943b0bc31fa0645bd9ad4495611060b2ba840d83fc8b8", "contextual:7e0a36e44943b6e2637a2c693e2af84c61ba4e60f9ad34c52ae800ad06d988f3"]]</translatorcomment>
             <translation>Configurare il sistema installato</translation>
         </message>
         <message>
             <source>Configure the kernel and initramfs</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff6370f5d71c2982f0683c544b1fc6f9c982b3f1f8477c7e3318b323555be1f3", "contextual:f8ec8885dcfe050161159e31d39a3c79d684fd62de967e58ef0170137d84d039"]]</translatorcomment>
-            <translation>Configurare il kernel e l’initramfs</translation>
+TolkTolk records: [["900c5553dd0dc4e177d17d2448dcc998d0cf392fe01c176e53ea65b03966206d", "contextual:7059013d2eb8f83e833fa5fbdcfbeae9899a34d3ce13db2487f7ba004259b307"]]</translatorcomment>
+            <translation>Configurare il kernel e l'initramfs</translation>
         </message>
         <message>
             <source>Configure UEFI boot</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e36c551d3b68eba89509c22fae2768aa2180dc6c64ccc971f2e071e5413cfa76", "contextual:47b585081484af911692fcf929611a6d61642b65bfd4e6300c43954ff14ad872"]]</translatorcomment>
-            <translation>Configurare l’avvio UEFI</translation>
+TolkTolk records: [["b2866ae062db45040bcb7fec0e1252d3ea8b483867aa05aad848b3e60ece04c7", "contextual:c910fd8f02fc2a0ccc0f457eadd2aafe82f879e2905e30b41d3cb96a9a0f2b41"]]</translatorcomment>
+            <translation>Configurare l'avvio UEFI</translation>
         </message>
         <message>
             <source>Finalize</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["60240510e08f151de00ab81109dfa729988b843c936ed41b30a114fe10afe255", "contextual:25f0fe71c26b9f8c764e1a0fc5377e489e8d84e09aa4a40308e1a0142a225aa4"]]</translatorcomment>
-            <translation>Concludere l’installazione</translation>
+TolkTolk records: [["d40d58612078fae28b5ca12b34dfa9e2cfe85aeac6922af53a9bae1e1183bfd5", "contextual:09923e8b1527df0f7f2806ad03c643c4c663ed3cad664376276d55b78095b67d"]]</translatorcomment>
+            <translation>Concludere</translation>
         </message>
         <message>
             <source>Finish and report success</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a943c13b5f4a18e66b288845f199b1489b085810ba91aa6852128163fe443f1f", "contextual:25f4f46d57e3db05bbd021b38346711f49bc6a6a0f955ce052e36f1ed7786e1e"]]</translatorcomment>
-            <translation>Terminare l’operazione e segnalare il successo</translation>
+TolkTolk records: [["6ed695aadc27b5a21c13fb2b73c5bbd83d1c2a6a33143ee4482e43431413c176", "contextual:5bc64a2973d5855dc8b3180cb884f9a7d68fc7bc02ec6bfe577c7a9c218901b6"]]</translatorcomment>
+            <translation>Concludi e segnala il successo</translation>
         </message>
         <message>
             <source>Simulation stopped</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9fbbb3b0f83e4bbf5faea04d95ceb8bf4e015b406a7e8dcc9a32158140f31fb8", "contextual:e8b0d3f3f04e5e950744258efad5a492f2e71ef389acb32c13d9639878ea63c6"]]</translatorcomment>
+TolkTolk records: [["9fbbb3b0f83e4bbf5faea04d95ceb8bf4e015b406a7e8dcc9a32158140f31fb8", "contextual:8b8ad1f9993d7b495ec64fc05402ac52c154847bbe42513835950c11a12dea60"]]</translatorcomment>
             <translation>Simulazione sospesa</translation>
         </message>
         <message>
             <source>Simulation complete</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c28f60064a2412e20c6f107f7fbe47c5f429874bee8fe2a142562778279d479a", "contextual:7f133e4a4db5ea8a85fb580e8005871284076c1dc5adf784bcc3ae08963d4537"]]</translatorcomment>
+TolkTolk records: [["c28f60064a2412e20c6f107f7fbe47c5f429874bee8fe2a142562778279d479a", "contextual:551b8a759c19a19f41dcdc282eaa94ba31d1ec077650e1658c86b30b6f4e8e29"]]</translatorcomment>
             <translation>Simulazione completata</translation>
         </message>
         <message>
             <source>Preparing installation…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c240d3eb119d7f6c5ef14ef380c6b449a8cbccc3de4b85f552214020f945c78a", "contextual:47f0c3c00a7bd40a8a3fb314abc825977f6245d5ad5800c715a5dfe6381b67d8"]]</translatorcomment>
-            <translation>Si sta preparando l’installazione…</translation>
+TolkTolk records: [["25cd20e1659629d81288feacce3fc63f9d4f53f5bdc4eb7f09a1c12e0d9968f9", "contextual:18b8c63bbd15374b4170117de7765d04d3f5f472727d729d178d5f4f464495a8"]]</translatorcomment>
+            <translation>Preparando l’installazione…</translation>
         </message>
         <message>
             <source>Installation completed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["337f42d2faefa5b17d008f4ce7211a2306dfcdc503fcf7eaa51396f64001ebb3", "contextual:a0e27fc02f68d4593c7cd04ce9862c08975589e54039b445dd3921a2a78b0931"]]</translatorcomment>
+TolkTolk records: [["337f42d2faefa5b17d008f4ce7211a2306dfcdc503fcf7eaa51396f64001ebb3", "contextual:0579dafde9728e46112105db96d71710d1a6e3d10f881e19fcc58cf378b28350"]]</translatorcomment>
             <translation>Installazione completata.</translation>
         </message>
         <message>
             <source>An error occurred; see the debug output for details</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["17ad73ff6b581aa52beeff67c222d04d152813dc465a3efa87f35b57bf8bf29a", "contextual:a1ac3034502582b2efb7b2716ab8308fa93f9795eb1f1447ce0b37c90722d820"]]</translatorcomment>
-            <translation>È occorso un errore; consulta l’output di debug per maggiori dettagli</translation>
+TolkTolk records: [["aafdff6ef13cefc14fa6a53d5e43074af49d1de0f5de84091c8cc33bd706058f", "contextual:bed4ca142459ecee6a7c355f7385ac40e2f45d843a63e8d45b671171f0e4a9bb"]]</translatorcomment>
+            <translation>Si è verificato un errore; consulta l’output di debug per maggiori dettagli.</translation>
         </message>
         <message>
             <source>%1%</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5c43294297944e10fb5fcdea937b13d1baa1a2ae6d2779ef01f8ce82150092aa", "contextual:a25d200bb289cb8d7d6b0f8fd781fc4379cd794fe3696ee5ce7f6d3ba35de786"]]</translatorcomment>
+TolkTolk records: [["5c43294297944e10fb5fcdea937b13d1baa1a2ae6d2779ef01f8ce82150092aa", "contextual:655311c61afc5040cc7f4935bcdf11f937563881cc842471cbd9af5d71f0c815"]]</translatorcomment>
             <translation>%1%</translation>
         </message>
         <message>
             <source>Approve the Nitrux certificates in MokManager at reboot using your account password.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["11d816446dc80614af014d817056a77383ddacff8e7bfab9aa51607021469524", "contextual:e1932f1751b2ffd4116b584f2a8ef0ad0303a6e525030156ab09a8774996e61f"]]</translatorcomment>
-            <translation>Approva i certificati Nitrux in MokManager al riavvio utilizzando la tua password di account</translation>
+TolkTolk records: [["3a276a4f02d33f1ba4bc95250ea279aa3c21187b02680d791a74df7865a4c611", "contextual:506f1f8cb7fa00b9d4e25ecfd4c0ea44e4f7ee8eeb1eeef5c9fe387997d21767"]]</translatorcomment>
+            <translation>Approvare i certificati di Nitrux in MokManager al riavvio utilizzando la propria password.</translation>
         </message>
         <message>
             <source>Show install output</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b0520804982aaafae6affa009c9c733e1213c2afef2eb048e77179eb44305efe", "contextual:4f7ff28efec55f149d7e4f588730ab5053f38062672e76932bcd30604a07b7ef"]]</translatorcomment>
+TolkTolk records: [["b0520804982aaafae6affa009c9c733e1213c2afef2eb048e77179eb44305efe", "contextual:2da9c213bcd1c8eff015e0abf730c735281d3a4c7aa5ac7ae20d9266bbf58422"]]</translatorcomment>
             <translation>Mostra l’output dell’installazione</translation>
         </message>
         <message>
             <source>View messages from each installation phase.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a2c484463c7bbfc825901b66a049e07620a1ae079f103f1b7e2bcdb40e4b9938", "contextual:362afe955fa282414c36867488fe1bccd3fdce147bf97ff500606b2ddf217ee0"]]</translatorcomment>
-            <translation>Visualizza i messaggi relative a ciascuna fase dell’installazione</translation>
+TolkTolk records: [["5f105e758623da423b320d8c0ed5dcf735e7572e9d87f83158ed67a8df76bb51", "contextual:f4ac284c92c8879f8ee2f9818ad926507c068d88ed39e33019c197dd2d21cc0d"]]</translatorcomment>
+            <translation>Visualizza i messaggi relative a ciascuna fase dell’installazione.</translation>
         </message>
         <message>
             <source>Test log fallback</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["35d54cc828134ace65135c2f6a6c4f789e585d413b04b9a750787ab57ca2fc88", "contextual:9571a5f9d9b19417b5246cbcb56b8805d8b21be7a5c48e7339449f7270a83ee2"]]</translatorcomment>
+TolkTolk records: [["35d54cc828134ace65135c2f6a6c4f789e585d413b04b9a750787ab57ca2fc88", "contextual:35b4161daf68730c625c814ce4e944d47c9a6b398aeb6985d2e3dcb3aeb59921"]]</translatorcomment>
             <translation>Ripristino del registro di test</translation>
         </message>
         <message>
             <source>Installer log</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c0ad753322746c920f5eabbe12dcfd476bf695cb8b012075153f37fbb83700e6", "contextual:342322891ef5f8de337d4e6e1bd44057303e1aef8897cc4a6b3e212278900021"]]</translatorcomment>
+TolkTolk records: [["c0ad753322746c920f5eabbe12dcfd476bf695cb8b012075153f37fbb83700e6", "contextual:45f4e65425b621547cd7e16a168ab0a1783123475e3dd278a67af0b47c8cbdac"]]</translatorcomment>
             <translation>Log di installazione</translation>
         </message>
     </context>
@@ -359,74 +359,74 @@ TolkTolk records: [["c0ad753322746c920f5eabbe12dcfd476bf695cb8b012075153f37fbb83
         <message>
             <source>Installer disconnected; stopping after the current phase finishes.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ceee8eb1a1234e70176021a90a438df4ef77437d45bb84a90236ed3e33c2414", "contextual:76b23a114f556947e8a18f1c2a8bb288cba508abb54d34bcab89022209f50298"]]</translatorcomment>
-            <translation>Installatore disconnesso; si sta interrompendo dopo la conclusione della fase attuale.</translation>
+TolkTolk records: [["12346623fda5f0a2be937846f989af1df6ef8c57075f3ec422a86341e17b3886", "contextual:b6abf7d29ba5fe2d48c035c7ea0ff33215fd2b984f9c70ebd9e26ab47f758e93"]]</translatorcomment>
+            <translation>Installatore disconnesso; si sta interrompendo al termine della fase attuale.</translation>
         </message>
         <message>
             <source>Could not write the installer log to either log file.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b33aba2a42ecc2d51134dc8b8a5c08a412a73cd897cb3ec1e5516237dee2751a", "contextual:27c1016c59cca401dc3f35ff2b982583ebc3daf2bfe960c75714cacb529aa376"]]</translatorcomment>
-            <translation>Non è stato possibile scrivere il log di installazione in nessuno dei file di log.</translation>
+TolkTolk records: [["174cc02657f9a86a0c146b999be736970885eff719cd2ac7db40ed4347ea4fd8", "contextual:f9da93808df39a0af6a0d6c015647127eef9a17f763bb6fb06ca8981819a1fd4"]]</translatorcomment>
+            <translation>Non è stato possibile scrivere il log dell’installatore in nessuno dei file di log.</translation>
         </message>
         <message>
             <source>Only the active installer may request a stop.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["52ae03a7319f4ed53856fdff7c59e59d0d141e6292266a269d209fda8a8709c4", "contextual:f0589428fd1aedb4dec2c2013c056288b2aca6bffe7eb652b8bac23d65d6dffc"]]</translatorcomment>
-            <translation>Solo l’installatore attivo può richiedere di interrompere l’operazione.</translation>
+TolkTolk records: [["bc540f568cd71c806e936c0e8eb6c3faae9fcd012e1c54db1152816fbd8e286a", "contextual:d1e7eee19a8b0b8266c861f4296c637f58a84c0317d000fee988046f47611d2e"]]</translatorcomment>
+            <translation>Solo l'installatore attivo può richiedere di fermarsi.</translation>
         </message>
         <message>
             <source>Stop requested; waiting for the current phase to finish.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9a8393ac680bc027ca2ff6db77d45bc6a07e14d31426229624c47f564c51966d", "contextual:38dbd39da889b6864199b3b1c51fcf072e32b697cb9750a64314e3385ef68d51"]]</translatorcomment>
-            <translation>Richiesta di interruzione; si sta attendendo la conclusione della fase attuale.</translation>
+TolkTolk records: [["37c01904972c6ed17eb346a4692a03244e2fd858d8eac9fc8abf4875dfc264a3", "contextual:43da3bc88bfe8c12e32ad3aded939b272bcb896d024afd983b8aade077e8946c"]]</translatorcomment>
+            <translation>Richiesta di arresto; in attesa che la fase attuale termini.</translation>
         </message>
         <message>
             <source>Only the installer that completed installation may restart the computer.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3a03aa358bce61c99e05658141b57ed206e22a0f04b61fd0045520f0739e53d1", "contextual:69ea9d73acde0ee504a5adabd54ce08346d284d35e2efa265458b955e42865f7"]]</translatorcomment>
-            <translation>Solo l’installatore che ha completato l’operazione può riavviare il computer.</translation>
+TolkTolk records: [["f0fa21aaba8285d9cbb68196de4032a89a0b660d18673a9e57025381a9fe2427", "contextual:31a2ad68c983435e5480adc12aaa050627aaf3e31c31ac8ec43476f3e81dee7b"]]</translatorcomment>
+            <translation>Solo l'installatore che ha completato l'installazione può riavviare il computer.</translation>
         </message>
         <message>
             <source>Could not start the restart command.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6eb3db7ad6463f5940abd76d07444be3b00adf00eac964c6c0491f0252fd2191", "contextual:9e7a05fd525951ad22a9d19bc2739ce64984bd46976a8fefe4fe036cef23cf58"]]</translatorcomment>
+TolkTolk records: [["6eb3db7ad6463f5940abd76d07444be3b00adf00eac964c6c0491f0252fd2191", "contextual:58045c6c16763927c63bd362c95db5f994d9618298337c1d8de3d549a8f18bda"]]</translatorcomment>
             <translation>Non è stato possibile avviare il comando di riavvio.</translation>
         </message>
         <message>
             <source>The live installation image is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["04811147bfdde98336d75bd195d0ad49358913d52308b31369c847b6db0db320", "contextual:97f3dd6c15af08e864ccb2f96af62547292fb040255e358409c6cd2bac9a4cd3"]]</translatorcomment>
-            <translation>L’immagine di installazione live non è disponibile.</translation>
+TolkTolk records: [["8d0294aac13e097a53dcdf8231d851f147a5755f1c20bffda48e17adb5084749", "contextual:8919f3f1774876863d69bf356e2faeb5859d88bc67e580e9c2a1fe93d31541df"]]</translatorcomment>
+            <translation>L’immagine di installazione in tempo reale non è disponibile.</translation>
         </message>
         <message>
             <source>A fresh Polkit authorization is required.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8aa77db0f405633eaee386afea6d0065af29ee149ac9f72ad523adc4c3c6a2d2", "contextual:9628eb05a3e6d5ef29b01c3728d6655c7217b3aeadc9a055e89def31e9e2c2c4"]]</translatorcomment>
+TolkTolk records: [["8aa77db0f405633eaee386afea6d0065af29ee149ac9f72ad523adc4c3c6a2d2", "contextual:1cd56838378b66492f4757e85d00174ad4c3e65186efc92058f53ac6838e9036"]]</translatorcomment>
             <translation>È necessaria un’autorizzazione Polkit aggiornata.</translation>
         </message>
         <message>
             <source>The fallback log must be a writable regular file opened for appending.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["184ced15d0ee678da14f5d871f96663405d9b013ec19872695662684431c9e10", "contextual:0902b588c9d1285ab1673cc2c9c4d67f872df81b1c4f83273b6b02c8809d3774"]]</translatorcomment>
+TolkTolk records: [["184ced15d0ee678da14f5d871f96663405d9b013ec19872695662684431c9e10", "contextual:2cd2ce7588601fcac30d551250a0e01c715b899956d63feacbffeaa52cdbeef6"]]</translatorcomment>
             <translation>Il registro di backup deve essere un file regolare scrivibile, aperto per l’aggiunta di nuovi dati.</translation>
         </message>
         <message>
             <source>The request did not originate on D-Bus.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["78c74aef59ae9d9208cc1a3d5a46f50d18e5cdb4e44e48af5244c494f0e774db", "contextual:7fdc98339d49e60a9da39360f94c0b69806f083af12a237bea2de349d9aad988"]]</translatorcomment>
+TolkTolk records: [["78c74aef59ae9d9208cc1a3d5a46f50d18e5cdb4e44e48af5244c494f0e774db", "contextual:ef11d2d255188ef89e6b611b156b530c75c5d6c36f034166cac143e22bf524e1"]]</translatorcomment>
             <translation>La richiesta non è partita da D-Bus.</translation>
         </message>
         <message>
             <source>An installation is already running or being validated.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e5cee75f68ac321dd23c7ec1231d9631cc2b74aea861558532073bdb0b3fbce0", "contextual:7f9d59abf842218a3a73c6ec3dd21ffc16664c79b42f819dd3bb2fd60522dfb6"]]</translatorcomment>
-            <translation>Un’installazione è già in corso o in fase di verifica.</translation>
+TolkTolk records: [["512289ec9dc0dff31039f90e98177884765a6d31f8a28b301e0e53f4f138f326", "contextual:28b6569a24be165cd73722c2954e83a98d1eb4df6f783759eeca4401395913df"]]</translatorcomment>
+            <translation>Un'installazione è già in corso o in fase di validazione.</translation>
         </message>
         <message>
             <source>Validating the installation plan…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9f2bf3c7839a3efd459a39b2e04590b02624c1eb2a952aa9e6426cc61c84f36d", "contextual:b4a92fcb7b8c3c54aa53393d4db582443dfca49c6b07b587bbb9a2dbe7e4cf19"]]</translatorcomment>
-            <translation>Si sta verificando il piano di installazione…</translation>
+TolkTolk records: [["7a0f7509d7ed40552b37d44ff3bc002abcf2b1908540ddda71b6b6d821fca963", "contextual:818c51313b5167d1791aed172e08010021d91e2abea272b2d2313ed379c64bcf"]]</translatorcomment>
+            <translation>Verificando il piano di installazione…</translation>
         </message>
     </context>
     <context>
@@ -434,536 +434,536 @@ TolkTolk records: [["9f2bf3c7839a3efd459a39b2e04590b02624c1eb2a952aa9e6426cc61c8
         <message>
             <source>Manual Partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:6a34537039cd6a670fbf8b404da42afd931a6290a537f7904b76531ac741ffb9"]]</translatorcomment>
-            <translation>Partizionamento manuale</translation>
+TolkTolk records: [["06bec0b7e7cc2428aa563b64d8a2994fd89a68bd0b553f637db2f5ef1142079e", "contextual:e399d38061c8c05e5177cfe2f2bc6ceae5fec6cf3251f1349681a2df37f808e4"]]</translatorcomment>
+            <translation>Partizionamento Manuale</translation>
         </message>
         <message>
             <source>Cancel</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["18c9d912a21072ddff188e816624629685101130d7b2abd498114a8a45236727", "contextual:2287a556b0d34861a21930569e23674d1412c677691b474729970f441e428195"]]</translatorcomment>
+TolkTolk records: [["18c9d912a21072ddff188e816624629685101130d7b2abd498114a8a45236727", "contextual:463f1af6a73fd821bc8b1bf444142b289b9866c40150e2e0db1f6d8e9e9aa605"]]</translatorcomment>
             <translation>Annulla</translation>
         </message>
         <message>
             <source>Apply</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7a1ff7ffd286abd118ea1a7ddd11884cbae846877d3c828bfd2783a2763e0af7", "contextual:ed30cb9760bc852c00e40dd7cf36860062702b8531c645606d1872791a9c2d4e"]]</translatorcomment>
+TolkTolk records: [["7a1ff7ffd286abd118ea1a7ddd11884cbae846877d3c828bfd2783a2763e0af7", "contextual:fa1354ded6f78e40a316622295db9f3b367d60d42d20ce4dcbe834547d3e6985"]]</translatorcomment>
             <translation>Applica</translation>
         </message>
         <message>
             <source>Unknown</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["43d7b5eae9c8583bc3a8e9d9d8907359c8dade72130c767a6af6f8ca6d017d04", "contextual:69b60b5e3b792e463be2b48b3dff6a341ed5e5cd3dff739b50d4701e4344c9e8"]]</translatorcomment>
+TolkTolk records: [["43d7b5eae9c8583bc3a8e9d9d8907359c8dade72130c767a6af6f8ca6d017d04", "contextual:24cfb88859e3322b46653ad4762fdee0b7e60758bf335f2dec4b1506c51e6a52"]]</translatorcomment>
             <translation>Sconosciuto</translation>
         </message>
         <message>
             <source>%1 GiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["39c9ab1ed6ae961e4fb02b7c147a767621cf59878cc75b52e1b0217f8d5a556c", "contextual:0c75f39a754c2830c8657562131f9ac653542c9485b54f12d73d32f1157db290"]]</translatorcomment>
+TolkTolk records: [["39c9ab1ed6ae961e4fb02b7c147a767621cf59878cc75b52e1b0217f8d5a556c", "contextual:076d2ae1239a2235c4e9087989beea8615c27d5b63a8bdcd3186690668651857"]]</translatorcomment>
             <translation>%1 GiB</translation>
         </message>
         <message>
             <source>%1 MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d35b8a94a766df096900a22091b95dfa81d193bced53ef368d72d314cdbd49a5", "contextual:c9bfe8c83a5d319fdd21c5a41703a4b977fffd287679e0c7d2e21cb1785c2fff"]]</translatorcomment>
+TolkTolk records: [["d35b8a94a766df096900a22091b95dfa81d193bced53ef368d72d314cdbd49a5", "contextual:5c74dbebabbdda29fb2b2aa4853286b5d09e9f20a02236c7fbb21ab96d144778"]]</translatorcomment>
             <translation>%1 MiB</translation>
         </message>
         <message>
             <source>/boot/efi</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5a35215e99a389d7773bf110489d3b6392f844ed9827b433688dd55de4aad160", "contextual:47e70bbd4d76700de43a41e91e6ce6ec71a5b774bf8855b0133db111745af044"]]</translatorcomment>
+TolkTolk records: [["5a35215e99a389d7773bf110489d3b6392f844ed9827b433688dd55de4aad160", "contextual:9ce0dda312898c2a53395d0d30980965caa5cc19b209381de61d5a3c1aaa928c"]]</translatorcomment>
             <translation>/boot/efi</translation>
         </message>
         <message>
             <source>/</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1", "contextual:9283f10cfc20c2af8e6b9101c5b17e55e4728bc41de56b65de3a927a2b03fbdc"]]</translatorcomment>
+TolkTolk records: [["8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1", "contextual:214d0b901d4ba3c44db9d5adaf815e89e45f313d3ef0224249ed3da31303147b"]]</translatorcomment>
             <translation>/</translation>
         </message>
         <message>
             <source>/home</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2cc974af6afc822c42a4e914df05c697348b80420941f6b27561b2bf688587b7", "contextual:f9c5ed296fc5e3cef8a5240c5c7e8cdabdc00648e5c919b29478c5e5adbd55d6"]]</translatorcomment>
+TolkTolk records: [["2cc974af6afc822c42a4e914df05c697348b80420941f6b27561b2bf688587b7", "contextual:6d5ef2bbbf65329d9bc31b25a39768f7fdb40e773d099ef6830c855e74d7ce43"]]</translatorcomment>
             <translation>/home</translation>
         </message>
         <message>
             <source>/var/lib</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4d1c92e5acdddc508b52e156d0b8e18f63946e86a2ab21d35d9d597a9d8d165", "contextual:baa795ee7becf4bbd5c747f01d8cd60c0f5270488d254d59c811b862ad47f65d"]]</translatorcomment>
-            <translation>Varia libreria</translation>
+TolkTolk records: [["018076f20178b3bf76d8270b980ca52fcb8d4d20b397e43df5db5d59874fbf58", "contextual:bff16b9552f26277682044125196ccf3e02b5698e54124ef741a5c9c62eed3fd"]]</translatorcomment>
+            <translation>/var/lib</translation>
         </message>
         <message>
             <source>Swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:37fc998267c2fe830a474688a59c93b9882f0c4d7254511d9684a0385f1334ba"]]</translatorcomment>
+TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:48e0daf78d23591178648ad93484037cc860a122ed4b97185e88bb0881278eeb"]]</translatorcomment>
             <translation>Swap</translation>
         </message>
         <message>
             <source>FAT32</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e7b7a9b45ae5f3cbbf4a066cde9b6f3d8d11020d8d80fdcf3d6ba1bbd5b0784a", "contextual:8cb12a486c31988dec8664788dc1ed5be429ad90afc93e5f3f8954454ae010ca"]]</translatorcomment>
+TolkTolk records: [["e7b7a9b45ae5f3cbbf4a066cde9b6f3d8d11020d8d80fdcf3d6ba1bbd5b0784a", "contextual:3576ba25b4f1a5b51163c732b76593a1cb45f27e5be878193b3517c7bb18a0e2"]]</translatorcomment>
             <translation>FAT32</translation>
         </message>
         <message>
             <source>XFS</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5b71826cba3fa796c8a7712be27c45716cf13364c90d01da079dcac314235d8c", "contextual:6e91fff7a17ae6fe8074e56068990b739d48148b5b08be80dbe21b038c7707f1"]]</translatorcomment>
+TolkTolk records: [["5b71826cba3fa796c8a7712be27c45716cf13364c90d01da079dcac314235d8c", "contextual:32c7e96094a2f81d5862dd7e5fa8f6204c007884e676816eb68bd634eed8af93"]]</translatorcomment>
             <translation>XFS</translation>
         </message>
         <message>
             <source>F2FS</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["09b3b0aa683220bf02752f5f816ab972382c4016587f6c09cc9fe24a8f568645", "contextual:98dfc8b1f09472c36627264661a58bba7f8dc87fc246ac41781bf9f44e9936a4"]]</translatorcomment>
+TolkTolk records: [["09b3b0aa683220bf02752f5f816ab972382c4016587f6c09cc9fe24a8f568645", "contextual:3684a1c02c128123b65b5199257da76cd2866bc029a8a464e37842de21286937"]]</translatorcomment>
             <translation>F2FS</translation>
         </message>
         <message>
             <source>Linuxswap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["498fe366db8607f987b63a14156a18d17f22a85e9d8aac106cea04a85dace813", "contextual:bb4b5a7da9eb39a1eed23a721ef8d76bd87f4fe3933de152cf5598a53f9d8a56"]]</translatorcomment>
+TolkTolk records: [["498fe366db8607f987b63a14156a18d17f22a85e9d8aac106cea04a85dace813", "contextual:f60e0a9789eba5795d4d68e196ee90a4a62a20fe4316202cff493c3b074ddca7"]]</translatorcomment>
             <translation>Linuxswap</translation>
         </message>
         <message>
             <source>Changes apply at installation. Removed or formatted partitions lose data.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e9ac6f53da2c9d549e3e1b9b73335e9ec109e40bf0c591edd663dc1bf2a65255", "contextual:f9087695344d19376c0ca4253e44aae376a3cc21132c143e1c4a498bd36d577e"]]</translatorcomment>
-            <translation>Le modifiche verranno apportate durante l’installazione. Le partizioni rimosse o formattate perderanno i loro dati.</translation>
+TolkTolk records: [["be13fa1e6bf92c183ef23af743c903eb017080b2480f9e4000f1110408f46970", "contextual:8e36f22dd76ea0be1ec7c3cad94b4f311d6950852a80f5b906e14c84510055ff"]]</translatorcomment>
+            <translation>I cambiamenti avvengono durante l’installazione. Le partizioni rimosse o formattate perderanno i loro dati.</translation>
         </message>
         <message>
             <source>Revert All Changes</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6c45a41207d7388774d34a763a004581cebc65935c646343c8a3c509d1cb6ca3", "contextual:35e244f5571ebcd3ea5b5cca2452a5bf16a40a3eadd45412a169fd119cffe7ca"]]</translatorcomment>
-            <translation>Annulla tutte le modifiche</translation>
+TolkTolk records: [["224bb63fb6ae34f803542ee6a01bde875eb6516b0c2dd6f158f26c5d8b2fed9c", "contextual:f621c5a10bb9051341f1127a19a5a42a66926c72f84a5f9256483e204be1287a"]]</translatorcomment>
+            <translation>Annulla tutti i cambiamenti</translation>
         </message>
         <message>
             <source>%1 • %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b76ed46973a6d2f584576ae32524d66d1f9a01c52710e6ccb9e3866c51fb283c", "contextual:c9059e0c3c74447ffd4473f612ca7058bd1f62534d346456d631a5d0247aaedc"]]</translatorcomment>
+TolkTolk records: [["b76ed46973a6d2f584576ae32524d66d1f9a01c52710e6ccb9e3866c51fb283c", "contextual:0775ad8bbacad888dacf465502afa47a07d9a3465de7fd75584f512dcaeb16da"]]</translatorcomment>
             <translation>%1 • %2</translation>
         </message>
         <message>
             <source>Name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5086900635fec3efdf730450a45b60a3f56059cf37e68369ac7c4b8eeeca3db5", "contextual:72b033d1da9630a0f35aba66813256b3b70b2164ad619eff1460723b60a5c767"]]</translatorcomment>
+TolkTolk records: [["5086900635fec3efdf730450a45b60a3f56059cf37e68369ac7c4b8eeeca3db5", "contextual:d9a3e6b489e849691d38344911f941d3f660651e3bf498f43d83edbb19224594"]]</translatorcomment>
             <translation>Nome</translation>
         </message>
         <message>
             <source>File System</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e17e42b90738878c17164688cb779477c3741cf454da0cd6da0ea2c0614a32ae", "contextual:a009e33ae26553421cc36a84cfe28933fcc5d8720eea4d41b54537323bff9d5e"]]</translatorcomment>
-            <translation>File System</translation>
+TolkTolk records: [["413692733b96ff27cf2f5bdb18b2d6d78985369bd3d291de640725ad3d14e97d", "contextual:983aa92c5088524777098c4ace54d9ca3e3fb3d49abe9019d2b1409288fe0daf"]]</translatorcomment>
+            <translation>Sistema di file</translation>
         </message>
         <message>
             <source>Label</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9fe5b72aa9003436213f15e41eb27fae74ff48cf9940ee9ad92d1a907466366c", "contextual:8ec0b462a579b4412a2ff7e12267af63e2db47c14505143e4f45c30fdb4cf6d0"]]</translatorcomment>
+TolkTolk records: [["9fe5b72aa9003436213f15e41eb27fae74ff48cf9940ee9ad92d1a907466366c", "contextual:cc7704a0f036c81b7a4e661fab6260346df5012cad21b5705734c515edc3ece1"]]</translatorcomment>
             <translation>Etichetta</translation>
         </message>
         <message>
             <source>Mount Point</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0587435e41ffba689e6caebc2b82fe0fd6000be8edc5d08b698b140c75d021dc", "contextual:3cc46b32c32a0cb2a06bac43f255b7439464f0965f95f57294a863dac2257248"]]</translatorcomment>
+TolkTolk records: [["0587435e41ffba689e6caebc2b82fe0fd6000be8edc5d08b698b140c75d021dc", "contextual:a03e2c87914f058a2fcbfb0a79268212b84c6ffed09bc0009dee50d9e3c35d44"]]</translatorcomment>
             <translation>Punto di montaggio</translation>
         </message>
         <message>
             <source>Size</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d6b7c73e36ffc331ec9bbd93802f15bbf4239f273da1020d8a43492e7d8504f", "contextual:bd5e13823f7ac6cab5801b58b3dee061d2aaa731a52464a4e7283c400e037b4f"]]</translatorcomment>
+TolkTolk records: [["4d6b7c73e36ffc331ec9bbd93802f15bbf4239f273da1020d8a43492e7d8504f", "contextual:27c6b87992bb5c203a74ce5bd130825581b36115049cf05cb4c0a2ed621e505a"]]</translatorcomment>
             <translation>Dimensioni</translation>
         </message>
         <message>
             <source>No partitions are present on this disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d6be3552dd96af37989d64fd75b3467e14b765bd9496c6866d2b5db5508c1314", "contextual:fb257a35ff9e5250340f37066ea167a304fc5d8dc540469b7e08327e80f7e991"]]</translatorcomment>
-            <translation>Non sono presenti partizioni su questo disco.</translation>
+TolkTolk records: [["fc0c8d4a8065bc5df321cb97fed1a5a751e9379598da7b654e8ba1d9a69083bc", "contextual:2862c39b5afe2dac66b3c433bd6dcb421855f5a78bc2bf3e3f5f88523af19cc7"]]</translatorcomment>
+            <translation>Su questo disco non sono presenti partizioni.</translation>
         </message>
         <message>
             <source>No space available for a new partition</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1f048161dbdd973452b7374a65dbce2d78a4917822c3f09307cc2a40fd18659c", "contextual:8c773002925aa005a18fd509d6ae38596a5ea54d0a986211733f5d6dde912cbb"]]</translatorcomment>
-            <translation>Non è disponibile spazio per una nuova partizione</translation>
+TolkTolk records: [["0b6ea0a4644ab7a6584021ea9fe8a1d631af3a8827599b88ef6a48de245b4208", "contextual:cf8d67338dd73c909370536b7f60412fd9f10e542619cf3e2bce99db26a26472"]]</translatorcomment>
+            <translation>Non è disponibile spazio per una nuova partizione.</translation>
         </message>
         <message>
             <source>Disk information is unavailable</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fe24dd61f852612a18086cdb65ab8de9f415ec856401b6e1ceb1fec4c28ffceb", "contextual:18f7ff2cf527a0dcff213b34a10859ea6f218db5d1196a56428c41f512d61db6"]]</translatorcomment>
+TolkTolk records: [["fe24dd61f852612a18086cdb65ab8de9f415ec856401b6e1ceb1fec4c28ffceb", "contextual:d92f6ef88e62875111449a2330e5a1d8e2ee5c5ce0fd6766c5d993a7c1e780a9"]]</translatorcomment>
             <translation>Le informazioni sul disco non sono disponibili</translation>
         </message>
         <message>
             <source>No unallocated region of at least 1 MiB remains in this disk's staged layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff80253f78656094d49a982c2f8f0d195023039fc8b9a0abf5d33b9877dc357b", "contextual:c1b7329814a3bc66efffaae08d73d648408b983e9c288619101b7d52d5c7f1e3"]]</translatorcomment>
-            <translation>In questo disco non rimane alcuna regione non allocata di almeno 1 MiB nella disposizione pianificata.</translation>
+TolkTolk records: [["a778dfc18acbca12900b61886ab83f506ae514d42e7c415041932b3ce2661134", "contextual:3963834940aea298ef42d37e23fd769d819ac015dedcb2471b598c8d1b04c7da"]]</translatorcomment>
+            <translation>Non rimane alcuna regione non allocata di almeno 1 MiB nel layout pianificato di questo disco.</translation>
         </message>
         <message>
             <source>Could not read the selected disk's capacity and sector size.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["40f3e2f93b7c29ef62e9c1579823d168058f78cfe1c5c2bc8f22ebb2b5a85a4e", "contextual:c8ac2492f6b9425fef950bbd94f3d0be568b23316eb348215f42e1bea6bb396e"]]</translatorcomment>
+TolkTolk records: [["40f3e2f93b7c29ef62e9c1579823d168058f78cfe1c5c2bc8f22ebb2b5a85a4e", "contextual:fdd6be733f78d75dba8b2bfa973b0a5bf24c3e20f8733b9a74752c70c4d5434a"]]</translatorcomment>
             <translation>Non è stato possibile leggere la capacità e le dimensioni dei settori del disco selezionato.</translation>
         </message>
         <message>
             <source>New Partition Table</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3d2add34892af98aa9389d6ab59747ba64fd601953eafdbad1b877142e38b956", "contextual:f09a0bc61810b207757f6a582651c117e533020b33932fb99cc749b0087256f2"]]</translatorcomment>
+TolkTolk records: [["3d2add34892af98aa9389d6ab59747ba64fd601953eafdbad1b877142e38b956", "contextual:2885564b1ca3bfa182f0a41703d1cf026f172d0917412d2499c989427ec0f19e"]]</translatorcomment>
             <translation>Nuova Tabella di Partizioni</translation>
         </message>
         <message>
             <source>Create</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9bf626657ea303393eed11226192212741a2e14511c24905b3a691d0089a5f97", "contextual:bb6b67332dc7c638109698b92519d1cea3ecba150c6e5fe147626ad38e3d8aec"]]</translatorcomment>
+TolkTolk records: [["9bf626657ea303393eed11226192212741a2e14511c24905b3a691d0089a5f97", "contextual:39ac08dd8cb45aeef1934b9d92919c1e97f3e549381d848ba6f0d83e45c058da"]]</translatorcomment>
             <translation>Crea</translation>
         </message>
         <message>
             <source>Edit</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["49e493ba9d9cdaee71ba7bb3ab264f727587c1f9fb91372939a98e0d23a8faf7", "contextual:bce056cdd997b8aefe6061ddfb6d49f884b7553fb52dc29b6004e89875e0d8e6"]]</translatorcomment>
+TolkTolk records: [["49e493ba9d9cdaee71ba7bb3ab264f727587c1f9fb91372939a98e0d23a8faf7", "contextual:897a13f25cab2fb8e02481ae09cef7f1420b3e0fc6a03a44848feea651cf5723"]]</translatorcomment>
             <translation>Modifica</translation>
         </message>
         <message>
             <source>Delete</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7efe336bd548c1eb2ddfa0bd4cb809ee7210f0896649795e33cfe51d34e0d8b5", "contextual:f92a99098e529f095bd76ed6bf37db0604359d17b30cbcf5bc24c585a20efe28"]]</translatorcomment>
+TolkTolk records: [["7efe336bd548c1eb2ddfa0bd4cb809ee7210f0896649795e33cfe51d34e0d8b5", "contextual:410208636a005413f8b976e6ddb5aecbf89a863bbfc2b3f88843010f633e9776"]]</translatorcomment>
             <translation>Elimina</translation>
         </message>
         <message>
             <source>EFI</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a9d068d745c59d6886b9b0923c52c4f9d3eab5bc5c5fab6233b5a1c08105a3b4", "contextual:6464f9b25ba83b2df45e8802dedebea2fc53c3e34f05b5ff4ba68bdb61fbd937"]]</translatorcomment>
+TolkTolk records: [["a9d068d745c59d6886b9b0923c52c4f9d3eab5bc5c5fab6233b5a1c08105a3b4", "contextual:f7ce86f06d84c3b93954cc7a1a627a0eb4b09b30ea50d8fba3efa981fc2deb56"]]</translatorcomment>
             <translation>EFI</translation>
         </message>
         <message>
             <source>Linux swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["239055d4053ed4316b8d75ec485877bc1b2c3e3c5ec823bbcbc6aec72a847b23", "contextual:874cc19a6c98b6f39f2f58711076d9de6a65ac79b9c538be3de0ba6b4678159c"]]</translatorcomment>
-            <translation type="unfinished">Linux swap</translation>
+TolkTolk records: [["239055d4053ed4316b8d75ec485877bc1b2c3e3c5ec823bbcbc6aec72a847b23", "contextual:75a9a4a7868f1ee6b0b9016ee3859c397304365f55af8e7bd943937cd2448f15"]]</translatorcomment>
+            <translation>Linux swap</translation>
         </message>
         <message>
             <source>LUKS</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["78c31816216f6ffff20fb11a5255a12170a23b95132700a86e21fd3fab5b8f3d", "contextual:f48a5442f393fa4487653cdb0caeec4bc7b272d7620422223af19382614943d1"]]</translatorcomment>
+TolkTolk records: [["78c31816216f6ffff20fb11a5255a12170a23b95132700a86e21fd3fab5b8f3d", "contextual:4e09b2e211812eee499112371fe2e666530b94bbc2b46e6514866f2c34970c8f"]]</translatorcomment>
             <translation>LUKS</translation>
         </message>
         <message>
             <source>Linux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed", "contextual:1a6e9a56d1dd81fb0e59ac73a7a3ef9a64fb8a1931cdc0b27275a7265007b341"]]</translatorcomment>
+TolkTolk records: [["4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed", "contextual:14f2735fc96e567e0933f877b22ebfff4e224da9538d1ee97ca44a3da868a2c2"]]</translatorcomment>
             <translation>Linux</translation>
         </message>
         <message>
             <source>Other</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["78f5742268e490385f2906f6b3d0bf3c118908f83cee30fa9a8f286063de9c31", "contextual:401989f4d24a315bf498de28c169e5dc3c2b7a4a48f4f93e9b9e5fa0330c125f"]]</translatorcomment>
+TolkTolk records: [["78f5742268e490385f2906f6b3d0bf3c118908f83cee30fa9a8f286063de9c31", "contextual:97ee5df13071d9e2b9fa9f99267623b91f8154ad5692a3e37ea908802b1ad533"]]</translatorcomment>
             <translation>Altro</translation>
         </message>
         <message>
             <source>Create Partition</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e40bfc2e1845c004cd22c0b2742035c61dcde1b8a8acadc661beb064302ca32f", "contextual:9370e910005eb3038aaff5f6c4485155a31ef9726b53efe97f352eeca7fded1d"]]</translatorcomment>
-            <translation>Creare Partizione</translation>
+TolkTolk records: [["6f7dce22c6729c59a810ecf830c96dfba54cbca46a04a03e34996a9148adea31", "contextual:7e9ea1d3c72b7af9f984d9fe4c169648b5916c5056f1a4929c84099e94a673af"]]</translatorcomment>
+            <translation>Crea Partizione</translation>
         </message>
         <message>
             <source>Edit Partition</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e04ff0969cce523ab743077fb2f6bd2fea3da25e7fc9fbecd8001e79d66ed73f", "contextual:9370e910005eb3038aaff5f6c4485155a31ef9726b53efe97f352eeca7fded1d"]]</translatorcomment>
-            <translation>Modificare Partizione</translation>
+TolkTolk records: [["45fabf54f8eb67bb53817ce8f4cda1bd403f7413f5360e594f9a75ba9e727348", "contextual:7e9ea1d3c72b7af9f984d9fe4c169648b5916c5056f1a4929c84099e94a673af"]]</translatorcomment>
+            <translation>Modifica Partizione</translation>
         </message>
         <message>
             <source>Size (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["941b58ef8f23a19d17017b012212a18d6309154a85b1d76518cdb08c20daeb50", "contextual:5380d25a01db3f287ce3902156aba64f8764e1c4b69bacc0f309c84ee63173bb"]]</translatorcomment>
+TolkTolk records: [["941b58ef8f23a19d17017b012212a18d6309154a85b1d76518cdb08c20daeb50", "contextual:1c86e3ee75d29e1edd6af37bd63b97c8e375541d40f024a442a74cf990be9959"]]</translatorcomment>
             <translation>Dimensioni (MiB)</translation>
         </message>
         <message>
             <source>Space to allocate to this partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e728bf593d45528298b628392039e95f691ab203804da17319168b4a5db65954", "contextual:622197029950647a8caaaefe78f1354202e155ab19963428882febfd6725b792"]]</translatorcomment>
+TolkTolk records: [["e728bf593d45528298b628392039e95f691ab203804da17319168b4a5db65954", "contextual:1b455938a3b9e1d1343eda3f36273947ebe58bddb6557edfe99c7162649727de"]]</translatorcomment>
             <translation>Spazio da assegnare a questa partizione.</translation>
         </message>
         <message>
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dea6cb8d5e6496df602a4a3465014249fd62a1d63ff784287d5647ccc0f31701", "contextual:0e35b36bd006ebef1c1f9bee260654261f1878460fc9cf0680e42ba73bcc2f26"]]</translatorcomment>
-            <translation>MiB</translation>
+TolkTolk records: [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7", "contextual:0671bbcbec10bf7f577c4713ee6151f877af13ee6e3473b3d55626841623d54d"]]</translatorcomment>
+            <translation>MB</translation>
         </message>
         <message>
             <source>Content</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["18a65b799b0718a6c133db909c4b2990c1941a71cf11ae403ffc58d9999c493f", "contextual:a84d4e0610e33f5a2b987fa488a74d82de4e01a3aca794fa10082da80c283090"]]</translatorcomment>
+TolkTolk records: [["18a65b799b0718a6c133db909c4b2990c1941a71cf11ae403ffc58d9999c493f", "contextual:b84a181a70c841c2563d32442fe6019b5b70558053fcfcbb7e383ff3e2346c2f"]]</translatorcomment>
             <translation>Contenuto</translation>
         </message>
         <message>
             <source>Keep existing data or erase it by formatting.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b626ec072d69e3c65a95c178ca74e6fe03764ad15bb757f576b2d005f02a7b7f", "contextual:3c7db6587dad1889f53202dfa1204bdee7bace50489e0572f37b0ef78816e65d"]]</translatorcomment>
-            <translation>Conservare i dati esistenti o cancellarli formattandoli</translation>
+TolkTolk records: [["b774c010abf42c633586ac6d12d27d377e9c6243fcc467a213a7600711e178ff", "contextual:2c38241f6043214838d0713e0b5fa4e779e2b49d81a6caf3dc522b895ce35e49"]]</translatorcomment>
+            <translation>Mantieni i dati esistenti o cancellali formattandoli.</translation>
         </message>
         <message>
             <source>Keep</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8eca18a2f94b68b4952879311bf067d12f7a9e6454de5a775d25afb6e061019c", "contextual:ba5c1f8063d42872688818f89e335a422ca1e07622dfd8558579f9df80962605"]]</translatorcomment>
-            <translation>Conservare</translation>
+TolkTolk records: [["bfea1f7528d34f0b2d0eb41f7f8e5c242b87e6a0e1f53754a52fc4722cc18d85", "contextual:75aa8043a1d79e39f68dc60947be3749e52032c6970aac29ae947741166eb7bd"]]</translatorcomment>
+            <translation>Mantieni</translation>
         </message>
         <message>
             <source>Format</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e77e8cbcc602034b78f00689d446e366f761277e742d11089aeccc5d6ac2629c", "contextual:0acfa869aa23d9af802f4355f3343ff332454eeb32b28c8766a86ef150b4d547"]]</translatorcomment>
+TolkTolk records: [["e77e8cbcc602034b78f00689d446e366f761277e742d11089aeccc5d6ac2629c", "contextual:8487e8daf30edb2f62ed6c2ec1c6fb86faeb7f26196f7d94b05a9a4b3a06424c"]]</translatorcomment>
             <translation>Formattare</translation>
         </message>
         <message>
             <source>Start (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["89fc7b8a4f2de900479c432a7ffe8164f5447cddd88432a0851cf0592c617378", "contextual:3b27f26c98008a013244e9fc3554def63bbd58dba8cb74f07d746e4389203840"]]</translatorcomment>
-            <translation>Inizio (MiB)</translation>
+TolkTolk records: [["c3add5d84821406b32dab2d2f8ec6e0722fc76928f7719e15355fdab895ff19c", "contextual:3592da41d05e942f5b4fc2ca141979b710bf84800554cf8d7f4b0e20948b0203"]]</translatorcomment>
+            <translation>Partenza (MiB)</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Existing contents will be erased.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9ca7412c83263a26b8a7a6b2735c0fc3fdb7148c2ef30c032ce4669812ba3c63", "contextual:bdea1236ae9bfc24af19065d8a49f052d9035f8f78d9a21917a497c623433785"]]</translatorcomment>
-            <translation>Posizione dall’inizio del disco. I dati esistenti verranno cancellati</translation>
+TolkTolk records: [["cf9e9dca65ef4b3a3f14aa2a0c02c7975568ae54c17f8a8184d4afc331038bc3", "contextual:a62ee9235cfb07258e4c6c705e1234a341772944fd5e29de4cae2ca7a2f980bd"]]</translatorcomment>
+            <translation>Posizione dall’inizio del disco. I contenuti esistenti verranno cancellati.</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Changing the start moves existing data; the filesystem and label are preserved.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4686c9d553793c985664fd622f361837b98544da0dec9f6c99641379f2297922", "contextual:58a13956dd6a85e32d7b5dc839e2a7d7230b2fc67793d3c58eb7f55b153285d2"]]</translatorcomment>
-            <translation>Posizione dall’inizio del disco. Cambiare l’inizio sposterà i dati esistenti; il file system e l’etichetta saranno conservati</translation>
+TolkTolk records: [["1f98aa32c6e2642926721f9e67c68ca075420c1cdcc010d217816204c7a9840a", "contextual:d4dd76d469c8f20e97bae44b80798c5b88f66b61e324c359cceef98c3c7c5257"]]</translatorcomment>
+            <translation>Posizione dall’inizio del disco. Modificando questa posizione, i dati esistenti verranno spostati; il file system e l’etichetta della partizione rimarranno invariati.</translation>
         </message>
         <message>
             <source>Partition position or size unavailable</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a5143683be3f9c0404be11844a1a2e069b6df4fd6d6f1d03b0f1a5547544d382", "contextual:686feddf55056923fc8a4efe671b2e2eccbae586db6d2ce4f0623644126200fc"]]</translatorcomment>
-            <translation>Posizione o dimensione della partizione non disponibile</translation>
+TolkTolk records: [["a047f3a2a8c5c78647df4ee5f2432e4b5b61ff19c81659722bb31693513a948c", "contextual:83751f43b71e093fca29b5ebe7aa4676e6adeb1a698e54e2c20813ad2942016f"]]</translatorcomment>
+            <translation>Posizione o dimensione della partizione non disponibili</translation>
         </message>
         <message>
             <source>Choose a sector-aligned start and size within the disk without overlapping another partition. Delete or shrink adjacent partitions to make room.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["63516d57c2a76319595151eb0e3a336359db6c16b742aa05122884b14a1462ae", "contextual:38a685142f50d7120ad8f4f52b9dd3d29edaad82d2f820af39ff64f94e2e160c"]]</translatorcomment>
-            <translation>Scegli un inizio e una dimensione allineati ai settori del disco, senza sovrapporsi ad altre partizioni. Elimina o riduci le partizioni adiacenti per liberare spazio.</translation>
+TolkTolk records: [["d2b9c1614cbcf5860e7d555e8f5f74fd6e4b4809c8c063c0b555264ac5896d0a", "contextual:0df8a3faffd2214a8565999283acb7a74d840aec0391e2cff593037da0d498d2"]]</translatorcomment>
+            <translation>Scegli un inizio e una dimensione allineati ai settori del disco in modo che non sovrappongano un’altra partizione. Elimina o riduci le partizioni adiacenti per liberare spazio.</translation>
         </message>
         <message>
             <source>Nitrux uses FAT32 for EFI, XFS for root, F2FS for data, and Linuxswap for swap.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c2c3efa9e5249e7d79c931058b6881512ca826b074651f957f86e9b72c6935a8", "contextual:99b6052cafb95d562c2ed0a5525a7d05a66959ba0240f24c0b8ccaae828fbc51"]]</translatorcomment>
-            <translation>Nitrux utilizza FAT32 per l’EFI, XFS per la radice, F2FS per i dati e Linuxswap per lo swap.</translation>
+TolkTolk records: [["930a7cfc0e128e0a5f56fe3de08274a7b6aff131bf072e0b4ecb11e4b978e2de", "contextual:aa09a47c9778e4592174096bdb2586cc422f44183dfe41d18caf6856d56591b7"]]</translatorcomment>
+            <translation>Nitrux utilizza FAT32 per l’EFI, XFS per la radice del file system, F2FS per i dati e Linuxswap come memoria di scambio.</translation>
         </message>
         <message>
             <source>Choose a file system</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["184ebba26f1449f3e141c971dc0d1ca30480c5bcb5cf4bcd8b8f8109b576fc35", "contextual:4dd69f1fc14b2adfa6d0442fa81b4320ce82c6c28d3ca9c7299cdd144c9549ba"]]</translatorcomment>
-            <translation>Scegli un file system da assegnare alla partizione.</translation>
+TolkTolk records: [["64f227a1552e280599ad42369e76bc4c8932be2704b4ef30adc4b8cc337270f5", "contextual:43f28ee99ba5ed0ccc8509465df40eaad7d835cdd5a4c6376e2058ce459f9c86"]]</translatorcomment>
+            <translation>Scegli un file system</translation>
         </message>
         <message>
             <source>Choosing a mount point also selects its file system.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["722397843055288e13e4a69b21de0f7c0825b69b7e1de3641a106ef66731978c", "contextual:bf4c87ffd87dbf439a609a37b67bbc5f7a2310bffc529b0b5aabba45e60ce419"]]</translatorcomment>
-            <translation>Selezionando un punto di montaggio, si sceglie anche il relativo file system.</translation>
+TolkTolk records: [["787958402714e74ac641342d48c2ac8d8e4da6091c0e76f406664de11797df5e", "contextual:6313f6a8b1f8c1c39641e4f104d893a2310ed4f3f5783a151b57f7315e806bca"]]</translatorcomment>
+            <translation>Selezionare un punto di montaggio significa anche scegliere il suo sistema di file.</translation>
         </message>
         <message>
             <source>Assign the existing file system without formatting or changing its label.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a8fb3dc7fbc7dcabc8d7f8cb37ad5040821f7c530edf75018c99a1f65a758178", "contextual:b5d5a1cfd2f28ca3494b3033dd882830a83db644b5263d60abe8a7f87f8239c8"]]</translatorcomment>
-            <translation>Assegna il file system esistente senza formattarlo o modificarne l’etichetta.</translation>
+TolkTolk records: [["f36aebdb0e7aecb271de867e0c917eee26feb9696966590140fa5ee61fae1414", "contextual:92b28c03ffbd05ea8203019335c9184202a7faaa12eb0c52b6f8fd5922fefb8b"]]</translatorcomment>
+            <translation>Assegnare il file system esistente senza formattarlo o modificarne l’etichetta.</translation>
         </message>
         <message>
             <source>Not used</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["12e99bf1f4d5f8b82b28dc9e228d2a9c3201ccad5148c371f583614e91c345f0", "contextual:cb9274284d016c277eedf1a743c5cebcdbdd7fe58afc26697dc870b355c2eed9"]]</translatorcomment>
+TolkTolk records: [["12e99bf1f4d5f8b82b28dc9e228d2a9c3201ccad5148c371f583614e91c345f0", "contextual:1966e277f11918481d39338a2262fe06e2815db6a91367246cb1aa7452417b26"]]</translatorcomment>
             <translation>Non utilizzato</translation>
         </message>
         <message>
             <source>EFI System Partition (/boot/efi)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d20b3279c45632b2967bc0f09b563f3b95189b9e164481d25289f766d591785f", "contextual:76229372a5e614116076735a45e59a57f9abcfcf9202720e75ec25fb426441ae"]]</translatorcomment>
-            <translation>Partizione di sistema EFI (/boot/efi)</translation>
+TolkTolk records: [["2ec2b9d53aa51d7cdd1631acd63c5ca742a13cdef1de7d9c19a564274a8cb94f", "contextual:5a5c9059c6865d23ad78a420875fe615e91c974642905904a7359343e7ca8775"]]</translatorcomment>
+            <translation>Partizione di sistema EFI (/boot/efi)}</translation>
         </message>
         <message>
             <source>Root (/)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["56fba8f8b4526b1ce3337fe4cae0919b58a2320168eb3fe0c68f963ee2e65707", "contextual:692de909ed262dc999a6e98105dd904083a52d96893445364d37377056e9c3a0"]]</translatorcomment>
-            <translation>Radice (/)</translation>
+TolkTolk records: [["169657868d8ca245da613f2ef89cb81bd93b530f2eeb22546005ca20681910cd", "contextual:54a7c1d94e9f10694ff048ca2164504c7f92b1b8ecfbf2e32f981c6045ec6aa8"]]</translatorcomment>
+            <translation>Root (/)</translation>
         </message>
         <message>
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:f164975ca66400ed8107ca7f38d72676b6e4b8249e8b7fc7e5f2f7311152a0df"]]</translatorcomment>
+TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:bf343b96fda6825330a79d475d5e8fd73dcfb2cbf864fe1a543a0489f0aab744"]]</translatorcomment>
             <translation>Home (/home)}</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4b86612a7bc042b390f4a7965e39ddf1482552afc9e4dcec15225af5b1750559", "contextual:70e79c1bb1ae1fe55bb1aa94ecfcccd3ef0985a20811dffedecc48e13ffe277b"]]</translatorcomment>
+TolkTolk records: [["4b86612a7bc042b390f4a7965e39ddf1482552afc9e4dcec15225af5b1750559", "contextual:68a3bd07dd7eb8b1a5c64b543d246da3d4e64041a53b8e0a359ff4168677a03a"]]</translatorcomment>
             <translation>Dati di sistema (/var/lib)</translation>
         </message>
         <message>
             <source>Partition label</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3ae1aebf215bc5681845bf846b2a0339fbc616a5acbb45e5fdba82f5d8160b56", "contextual:591a684baa72a8edafdb4dd49149bd65053877c65c5f0f1f9214ee582c873925"]]</translatorcomment>
+TolkTolk records: [["3ae1aebf215bc5681845bf846b2a0339fbc616a5acbb45e5fdba82f5d8160b56", "contextual:573a9d25b25236752d6c3abb101dde1632678a1039ffe43a863330a2cbbf2bbc"]]</translatorcomment>
             <translation>Etichetta della partizione</translation>
         </message>
         <message>
             <source>Enter a label for this partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dea7419385210a8334f08d279532fea91b2e2ed902ff7542a72503d5102fbbc4", "contextual:7e26476f80f08baf172cb3323ed39e195ef83d5b6e3580b75a17232378df0d03"]]</translatorcomment>
+TolkTolk records: [["dea7419385210a8334f08d279532fea91b2e2ed902ff7542a72503d5102fbbc4", "contextual:ebf33f3f611ef5c173584ba4c18d7f83ed8115ee894b0d9c6adf5d1881a5c13b"]]</translatorcomment>
             <translation>Inserisci un nome per questa partizione.</translation>
         </message>
         <message>
             <source>Partition label required</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0126a8fad90a27a768d50ea3c90e44665164ac4e39f9a4dceaa55d44730ee5b0", "contextual:5a9706a5744baf48d0c0c3462c5a1c24c708034dd2ccb699c604b9fd001131f3"]]</translatorcomment>
+TolkTolk records: [["0126a8fad90a27a768d50ea3c90e44665164ac4e39f9a4dceaa55d44730ee5b0", "contextual:8ba43dec06b5a0e7afa413023be1054561986b23bfd69b573c98bf19edc5a240"]]</translatorcomment>
             <translation>È richiesto un nome per la partizione</translation>
         </message>
         <message>
             <source>Enter a label before applying this partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["63fc35443cfc7fae3c8e25a9a3b24d7059076daca989a90d2379d18268a7d87a", "contextual:c82d3ab67430d0de4b00b2a58e7e6fb7bea2bff21e6f7c12ee3baf95fac31bcd"]]</translatorcomment>
+TolkTolk records: [["63fc35443cfc7fae3c8e25a9a3b24d7059076daca989a90d2379d18268a7d87a", "contextual:d08df3530dc934727566b61711e06431774061cfc8083906df33189603634a6d"]]</translatorcomment>
             <translation>Inserisci un nome per questa partizione prima di applicarla.</translation>
         </message>
         <message>
             <source>Encrypt</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4f03bf1cdf8e7d1882e5198384139c078fa527857e7371ac6cb2d030dede15a3", "contextual:b0daf16b8fefb1be1a910480f4f753529306108df68afe21dad621d690dca843"]]</translatorcomment>
-            <translation>Encrypt</translation>
+TolkTolk records: [["c17ead774462dda78529d913d94b11bf9295e28e15caf59fa47f0b36ac8ec251", "contextual:bbd9792e92cf4a1dc046607ffea0465711c4618fc56cea887be08f7ef660fe6c"]]</translatorcomment>
+            <translation>Cifrare</translation>
         </message>
         <message>
             <source>Protect this partition with LUKS2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0b8bb2e5d55b5b86224dbc963866e34217d6c297dfb881709c315a5b0d1527a4", "contextual:4a7ca47824c6e71f292b729907a17e1e0d164234d4a82d2d7a9de9d2fe5af0ad"]]</translatorcomment>
+TolkTolk records: [["0b8bb2e5d55b5b86224dbc963866e34217d6c297dfb881709c315a5b0d1527a4", "contextual:3fd4b7054beae1973a3b31cb284a9e1a172d25ee5b40dacf020bf460b365629c"]]</translatorcomment>
             <translation>Proteggi questa partizione con LUKS2.</translation>
         </message>
         <message>
             <source>Shared encryption passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9f5a3ffa271d119ab3a98c2e6eabf692ba2e032b91b78a9ae10ea035cd3ec047", "contextual:957c0b5b293eafed1748750ca81ff2ef347f18ac8c86e579e8ef88831f7e92c2"]]</translatorcomment>
-            <translation>Parola di crittografia condivisa</translation>
+TolkTolk records: [["b0b52461fcac70f35c7111ff0a0023789514529ce1959fc484d77abad4dbf589", "contextual:06343523d95c201e3bc61947b1ca7ed4f242b22a8e9656e2e6c88fdaa45275ac"]]</translatorcomment>
+            <translation>Parola d'accesso crittografica condivisa</translation>
         </message>
         <message>
             <source>Used by encrypted partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1e4e1ba749f33034ddd70908e184a42c0e28f04cdae415f9ea5dfcbe5066fc5f", "contextual:fe4f9dad00588215db2b30dd55defaa9e9df2661033c5cc67525bb02d24e2ffa"]]</translatorcomment>
-            <translation>Utilizzata dalle partizioni crittografate</translation>
+TolkTolk records: [["4d753541b06ee37d9f4decee4556215baf81fe484646cbaf3b4290651656d2fe", "contextual:c840b3166406cc70982031c11aed963449297acb7923372d7b6066127f565582"]]</translatorcomment>
+            <translation>Utilizzato dalle partizioni crittografate.</translation>
         </message>
         <message>
             <source>Passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bee79353b151912063795388ccd69008d841c5e38427fa32ca9724d2664ba59e", "contextual:ba1ca8a78f75df5f152278d3e3ae2a42ab186cfa51b7a1ba90f6e126af2369ea"]]</translatorcomment>
-            <translation>Parola d’accesso</translation>
+TolkTolk records: [["958aa3efeacdb944a825e6af63b6378389343783676b1190b2d17d7933a700e0", "contextual:b61564277f5fa859ee9aa105bc90474a8e432d3b8834fc60f0f2e6daa7b30034"]]</translatorcomment>
+            <translation>Parola d'accesso</translation>
         </message>
         <message>
             <source>Confirm encryption passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["32874a37caa2e5bfc6d79f8596f8158fb7948623c4f85e5c4db53ff0e379bc27", "contextual:b0012b11702b781299d2b5a67e9ceea40a13c1b20fe1ccb15fdbb0ea7e35867c"]]</translatorcomment>
-            <translation>Conferma della parola di crittografia</translation>
+TolkTolk records: [["c9b86a533fea225ea33e76ba9c019fa5926c037294a28160c743ac207c790c5f", "contextual:ce529de6fcd1cc4c1ebc45a7b728ac9e7395be4c88682801f5f255acc0b64645"]]</translatorcomment>
+            <translation>Conferma la frase di passaggio per la crittografia</translation>
         </message>
         <message>
             <source>Enter the same passphrase again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b0f8ca1df7f4cb0dad963962b5b8d51b38df6b92c65a221607d85b0613a6277c", "contextual:7884c743f36bc0a11b0d52b34128d532a0ba2819edd4e3fa07f219849e9dbfa1"]]</translatorcomment>
-            <translation>Inserisci nuovamente la stessa parola d’accesso</translation>
+TolkTolk records: [["7480b6b24fe1256bf61d3c2f04fec168d75ba8dc218e9f9800fc7185945ffb0b", "contextual:cd585d60ad69b4e4d1868f33ab7a1be6a800bd3cf6046106b1eb6319530a5134"]]</translatorcomment>
+            <translation>Inserisci di nuovo la stessa password.</translation>
         </message>
         <message>
             <source>Confirm passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ad204b6bdc02f2b07bf38fe38708888516f57929435a32aa3fe62e922ceb6515", "contextual:fa3b6cfbd6778ec41d9e3f2a18e2710259a4d54d8d09e733688048bd1ce2447b"]]</translatorcomment>
-            <translation>Conferma della parola d’accesso</translation>
+TolkTolk records: [["2c060947e6fef97a572aee5d875363a425f109c28ce64f3ca188a6e787823b43", "contextual:502c5fb819f7f9d3189c5f7b4076601f21fddffffd260be7b9228f9c95095740"]]</translatorcomment>
+            <translation>Conferma la password</translation>
         </message>
         <message>
             <source>Encryption passphrase required</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["66efc167054591e5430bed4002318897acd7c1dd019c3d8c891f8f02ffceb719", "contextual:7e638a7977624712106536c607ccb455b586b0355048361a85a477633cf8bcc7"]]</translatorcomment>
-            <translation>È richiesta una parola di crittografia</translation>
+TolkTolk records: [["babc67b30ccea499e7dfe88176f9f0c3d3e8819abfbd0eb4b6b7e7b8fa02b179", "contextual:ac9df34040cb38db469354c75f2d25ae89b339156ce5314e7bab5c2339072c2a"]]</translatorcomment>
+            <translation>È richiesto una password di crittografia</translation>
         </message>
         <message>
             <source>Passphrases do not match</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7c81e3ad540ef0cb15c036c7b7d5e5358b0acf044b2828ad3f53fafc46f92d90", "contextual:7e638a7977624712106536c607ccb455b586b0355048361a85a477633cf8bcc7"]]</translatorcomment>
-            <translation>Le parole d’accesso non corrispondono</translation>
+TolkTolk records: [["3235501af7f053bf9249eb089cf047232b97ba305686beba5d8f5fc647f519d0", "contextual:ac9df34040cb38db469354c75f2d25ae89b339156ce5314e7bab5c2339072c2a"]]</translatorcomment>
+            <translation>Le parole chiave non corrispondono</translation>
         </message>
         <message>
             <source>Enter the same passphrase in both fields.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7067647610f81a070c0a6ed643d97df5b637dd523dcfec994e0189f11a87532a", "contextual:d23ef65078555efbbe79e9d20c5ffa14ba7121aab906590afd3a6fbe0ca9b6d1"]]</translatorcomment>
+TolkTolk records: [["7067647610f81a070c0a6ed643d97df5b637dd523dcfec994e0189f11a87532a", "contextual:4b8f9c58d8f4a68a7ccbd2fa301b026ab54a5f71956c96c0a4decf107cabf00f"]]</translatorcomment>
             <translation>Inserisci la stessa password in entrambi i campi.</translation>
         </message>
         <message>
             <source>Use a passphrase with at least 12 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5584b1c42c06a0a75ee0600f88768e3412d4e1d1cc72ac115901a8916396ef79", "contextual:61a20f94bb3ceba68c2a85b5757090631028ab5d46323b50919a509f68053254"]]</translatorcomment>
-            <translation>Utilizza una password di almeno 12 caratteri.</translation>
+TolkTolk records: [["ca56a3f61ce5388b7a8f9763b8f2b7e5fef409eea11342ed0fef13fede28c2df", "contextual:07ad33b3b1aa04ec68274e144e334df453b572adda7b15e8eeae7c59387573b0"]]</translatorcomment>
+            <translation>Utilizzare una password composta da almeno 12 caratteri.</translation>
         </message>
         <message>
             <source>Use a passphrase with no more than 128 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["162fbc603a6448150e2ead19bc264e1eda2f3f982c9f6f42a7abd5f21de25a52", "contextual:bbb325be2b42849ae604782a3d172c2c11f90640e9864ed4a53994da7ecf30f4"]]</translatorcomment>
-            <translation>Utilizza una password di non più di 128 caratteri.</translation>
+TolkTolk records: [["c319ca5a89d7afb35639240452a2b6d9746ac6dde6a7a67f9e7e0ab739b0f863", "contextual:5f11b01f32dc66a290c3853ee093ff0f6868ecc2fa2245cec8b7c80bfdbf5764"]]</translatorcomment>
+            <translation>Utilizzare una password composta da non più di 128 caratteri.</translation>
         </message>
         <message>
             <source>The passphrase cannot contain control characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["25d98e02e7ddfa46f7158ddf9e055cd5d699e2c0c34322289961a56471d303ca", "contextual:ec3794fe596cd5a1451a1ca87a99adb26859a0e8e9fba273b5fdba3ccc07bd07"]]</translatorcomment>
+TolkTolk records: [["25d98e02e7ddfa46f7158ddf9e055cd5d699e2c0c34322289961a56471d303ca", "contextual:b42aa1782de6b5e5f8077b32ed2f351aca3ee9ebfbd15b3e9aef2081c03a9a41"]]</translatorcomment>
             <translation>La password non può contenere caratteri di controllo.</translation>
         </message>
         <message>
             <source>The passphrases do not match.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d2a974b109616dcde12b0accf6be79d38549cda347fe1683a52bc5c08b0d05a8", "contextual:6cd916afdc6df0649a9a282a47d4f189a82e032b16b071668ae46221440d969f"]]</translatorcomment>
-            <translation>Le password non corrispondono.</translation>
+TolkTolk records: [["3ea91767cb72eb5c0cfd20f7dac4210fe0c6ff79e5dcca177542a9cfd70d3684", "contextual:1b93dfccf7ac361a6fc42555857163bea376e3cfbe71a9f840ab5ee9a84ec9e7"]]</translatorcomment>
+            <translation>Le parole chiave non corrispondono.</translation>
         </message>
         <message>
             <source>Create a new GPT partition table?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a0e5f49edf478f50199e2fb9f22efa6143954158595f6e66eeb526696027b8c6", "contextual:90a7566ce322f63f197c713798daa95568f9a368bdee7ce92acdbc1aa32ed687"]]</translatorcomment>
-            <translation>Vuoi creare una nuova tabella di partizioni GPT?</translation>
+TolkTolk records: [["b7e7d561f0becdfb2bdb64fa33724f7fc9748d8c48ad7b67e2ea647910b52edb", "contextual:f9f41bd95b2373cd7b9814b20e6cfa905b0e542e9e00c88fa39ab51b7f3d3173"]]</translatorcomment>
+            <translation>Creare una nuova tabella di partizioni GPT?</translation>
         </message>
         <message>
             <source>This removes every existing partition from the staged layout. The changes are applied only when installation starts.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["90763c569827b621c7d49272517615c682b9e5bb0a87692da8431d42dd10ea58", "contextual:5f14d03ff8753dcf9d4505658e2776cfc2dac436f26a4aa0d7d67e5c1d32beca"]]</translatorcomment>
-            <translation>Questo operazione rimuoverà tutte le partizioni esistenti dalla configurazione provvisoria. I cambiamenti verranno applicati solo all’inizio dell’installazione.</translation>
+TolkTolk records: [["de7a2fccc09e80e4dd857abe25db47f0b618608d405cac2c587dcfb65b669fd8", "contextual:ddf811328c29ffb3e7ad704377fa2c8ffee03b57ef20359d9eb810bb997a7255"]]</translatorcomment>
+            <translation>Questo rimuove tutte le partizioni esistenti dalla configurazione provvisoria. I cambiamenti vengono applicati soltanto all’inizio dell’installazione.</translation>
         </message>
         <message>
             <source>Creating a GPT partition table replaces the disk's current partition table. The changes are applied only when installation starts.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1565ece89bf0d0ace6c886a824a66ed48717265d5f003cd90bd6511d56a13007", "contextual:95dfa5c798cb4800da30aed77c693b8fe82231f4742d624a3b06d678cd8b010c"]]</translatorcomment>
-            <translation>La creazione di una nuova tabella di partizioni GPT sostituirà quella attuale del disco. I cambiamenti verranno applicati solo all’inizio dell’installazione.</translation>
+TolkTolk records: [["ff1fd8534a314218593782685c40465a7f101d114fc4b4523f33c5bc7789616e", "contextual:c27bcce52ac481ddc0852f9095dd30f94e21a6608390e1f9e9de7a3bc521daca"]]</translatorcomment>
+            <translation>La creazione di una tabella di partizioni GPT sostituisce la tabella di partizioni attuale del disco. I cambiamenti vengono applicati soltanto all’inizio dell’installazione.</translation>
         </message>
         <message>
             <source>%1 GiB free • starts at %2 GiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f344645c62eddc95d44f27e57f61779c1aa1e243beab733e7d516d2afa07c1ff", "contextual:653156755c1be0b357fc830710ce1fafa371654e4dc98d1025c9628cdcc961fb"]]</translatorcomment>
-            <translation>%1 GiB di spazio libero • inizia da %2 GiB</translation>
+TolkTolk records: [["ffb4931cea17acbc1133b86b5137b8b053941c8bf0ef0ffc7dea9fb21d78cacb", "contextual:0720db43ec094af19fdf28402f3e61e5887c97c96073cbec02518be3400373b8"]]</translatorcomment>
+            <translation>%1 1 GiB disponibile • inizia da %2 GiB</translation>
         </message>
         <message>
             <source>Continue</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["960a6a2f19732c93887afeeff32f5eb63332c855e2ffd634402852bb27f49b65", "contextual:a32e9a225b630dd0a4882c17612d98b835fcd41111b23b8813fb221ce8dc212c"]]</translatorcomment>
+TolkTolk records: [["960a6a2f19732c93887afeeff32f5eb63332c855e2ffd634402852bb27f49b65", "contextual:f736a6ce36142d81f8abf42c95e0b48437e49d8980b80b695b7eeb642e29db5a"]]</translatorcomment>
             <translation>Continua</translation>
         </message>
         <message>
             <source>Free space on %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2e9f1b6958a0fe9d59cbbd3423e266fd8b462477afcf40ee19ecdb621de599c4", "contextual:09e80b8fd907319370cdff4ec2b4f92c9c8bec0fed10f8f9ec93a0e6ef449d8a"]]</translatorcomment>
+TolkTolk records: [["2e9f1b6958a0fe9d59cbbd3423e266fd8b462477afcf40ee19ecdb621de599c4", "contextual:a0c26602536067ea75106e5e3a1c0da7b4e7ec57decfa122b3ce932bd5f4a5f0"]]</translatorcomment>
             <translation>Spazio libero su %1</translation>
         </message>
         <message>
             <source>%1 GiB available. Set the size of the new partition below.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8e58d34720cbe0d091f0a42749093c1a2ec029c035f160ff333f2672674c8bc5", "contextual:3621f6344ce80f3f889ab79050ef0238eaa7c42c659b0246cb3f8478d7f8cc8c"]]</translatorcomment>
-            <translation>%1 GiB disponibile. Imposta le dimensioni della nuova partizione qui sotto.</translation>
+TolkTolk records: [["d35a8c8ffbaa33c386120f4e6fd6c9d8e9cb4cbdc602f1485272f08d9882a4a2", "contextual:62de440cef9fc2982f937c76e1f49e90a7c70c61d2a1870ab161f0ec05627a63"]]</translatorcomment>
+            <translation>Sono disponibili %1 GiB di spazio libero. Impostare le dimensioni della nuova partizione qui sotto.</translation>
         </message>
         <message>
             <source>Choose a free area on this disk for the new partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5920a13af737773e977a5d6264e70d483a632174fdc398579ebce1a0a47fd87a", "contextual:6bd989cce4217857c62cd8e910f131f90c0677b693bc80cd39fff6a7d1bfd53a"]]</translatorcomment>
+TolkTolk records: [["5920a13af737773e977a5d6264e70d483a632174fdc398579ebce1a0a47fd87a", "contextual:60b3a7cd4e01dc5d73cd9b4124d3857f688eb98ec1eb565b6d6d895392d18fe4"]]</translatorcomment>
             <translation>Scegli un’area libera su questo disco per la nuova partizione.</translation>
         </message>
         <message>
             <source>No free space is available for a new partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["876e1666fee41e12ff4338d9a1abfcede02d9af51a07a863c92837e8a2985fb9", "contextual:bd89524c4f3888649fb4005af6238b67622238f1d15011ecd4fd26ab2986097e"]]</translatorcomment>
-            <translation>Non è disponibile spazio libero per una nuova partizione.</translation>
+TolkTolk records: [["0f65bb87954e30386b61d2c79d26be797a44de13422d1700e8a14e4ae0f13b94", "contextual:a7d20248e537db4cda9b352efddfd61016029416f74568d923d538209a448eae"]]</translatorcomment>
+            <translation>Non è disponibile spazio libero per creare una nuova partizione.</translation>
         </message>
         <message>
             <source>Use up to %1 MiB (%2 GiB). Space left over can be used for another partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["82e75780cb2201a4171d0016a1bb6852f89e219094bba6bc6d01df173ae1890c", "contextual:f394c9340a3d7e8bd06e9091282e36f0ee570abe4f7dfb43fb88bbdf2095a9da"]]</translatorcomment>
-            <translation>È possibile utilizzare fino a %1 MiB (%2 GiB). Lo spazio rimanente può essere utilizzato per un’altra partizione.</translation>
+TolkTolk records: [["953444d92410e0cbe84a40a4536b985e8bebd43aa0a69f3a086ac4813dc99291", "contextual:cb013b1d9b9e42628e129c4fc1e9b7e781f3526a935bb66e7a78bd8af51c87e1"]]</translatorcomment>
+            <translation>È possibile utilizzare fino a %1 MiB (%2 GiB) dello spazio disponibile. Lo spazio rimanente può essere utilizzato per creare un’altra partizione.</translation>
         </message>
     </context>
     <context>
@@ -971,482 +971,482 @@ TolkTolk records: [["82e75780cb2201a4171d0016a1bb6852f89e219094bba6bc6d01df173ae
         <message>
             <source>Not assigned</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["81757b3a8fb6231c3d5f17d5d6b4683118eae3f8ce8c4c88ee14ca531c107935", "contextual:3e95788fe9e4181346812bb4cbfde73f24f58eec00680ec6b3c9675bca36a7f2"]]</translatorcomment>
+TolkTolk records: [["81757b3a8fb6231c3d5f17d5d6b4683118eae3f8ce8c4c88ee14ca531c107935", "contextual:7bae3ee4b3b3e6600b55d13176e391dffbc09c5c0246f5477fdea6a2a2851ac7"]]</translatorcomment>
             <translation>Non assegnato</translation>
         </message>
         <message>
             <source>%1 • %2 GiB%3</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["631ac64900a527b1515056fd59bab9783e7ccf3805bf401d056de298fdcae562", "contextual:98878712ef2d0d1851f2db7efa203a041921f2b24c3dbae22ceecedd893cfbc7"]]</translatorcomment>
+TolkTolk records: [["631ac64900a527b1515056fd59bab9783e7ccf3805bf401d056de298fdcae562", "contextual:fb385f39c20287ccede0ca7605b07f98b020f3be3b5182496ef0b7e900566bbb"]]</translatorcomment>
             <translation>%1 • %2 GiB%3</translation>
         </message>
         <message>
             <source>LUKS2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["127d8de024d949c4e952215de844d91b2e755f16e51f8a10af24d68817887c00", "contextual:2d7b9404ea4dbb419861cbf66ac96d5ad42bd6183456de0f95246df638caa177"]]</translatorcomment>
+TolkTolk records: [["127d8de024d949c4e952215de844d91b2e755f16e51f8a10af24d68817887c00", "contextual:41bd36af0cff4082ebf9e4f157fd528c0009c7ab986b4f2bc826ff261ecbb859"]]</translatorcomment>
             <translation>LUKS2</translation>
         </message>
         <message>
             <source>Unallocated • %1 GiB • starts at %2 GiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff8eacbdb518f766dcd04463e1f87b5f30a86c240b5b763d503ee5704f229f87", "contextual:2a0b3a183838a00a851ece8a711b398d22e1864eb6f6c6a20f7ed0d1572592ab"]]</translatorcomment>
+TolkTolk records: [["ff8eacbdb518f766dcd04463e1f87b5f30a86c240b5b763d503ee5704f229f87", "contextual:02a56d3ca71b74e96ac283c473229c7167ebb5b28920b46f60ff9c81f922acd1"]]</translatorcomment>
             <translation>Non assegnato • %1 GiB • inizia da %2 GiB</translation>
         </message>
         <message>
             <source>Shrink %1 (%2) • %3 GiB already free after it</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["814107214d1af40080430668f3b9bc903989c12bbdbe073937022650eddec44a", "contextual:45b73ca54b5d0cbb1fce5f3559cb16c8bb16b45ca219a8c2cb866985dc2fe4ee"]]</translatorcomment>
-            <translation>Riduci la dimensione di %1 (%2) • %3 GiB saranno già liberi dopo l’operazione</translation>
+TolkTolk records: [["7cefbede69b8d329dff05ec0551699f7ac911a2bc073524cfc8a03a7891c7642", "contextual:58030a049635238f52b06239d18ef14c807d4d4372db544cd64e37f8c72987ce"]]</translatorcomment>
+            <translation>Riduci le dimensioni di %1 (%2) • %3 GiB di spazio libero saranno disponibili dopo l’operazione</translation>
         </message>
         <message>
             <source>EFI</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a9d068d745c59d6886b9b0923c52c4f9d3eab5bc5c5fab6233b5a1c08105a3b4", "contextual:61e237932a4cbe5c86ef4462353928f54e399884c26771f06c8d47d6c3316da8"]]</translatorcomment>
+TolkTolk records: [["a9d068d745c59d6886b9b0923c52c4f9d3eab5bc5c5fab6233b5a1c08105a3b4", "contextual:19cdd08a9a8092d0cd4cd5c0527f21c5df650bce604f8b97e62353b7f7f70008"]]</translatorcomment>
             <translation>EFI</translation>
         </message>
         <message>
             <source>Linux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed", "contextual:8360896aa665ba50ac3cda940b58bc71f41bf5a76553c846cde754d0418f5c35"]]</translatorcomment>
+TolkTolk records: [["4828e60247c1636f57b7446a314e7f599c12b53d40061cc851a1442004354fed", "contextual:73690531e31b48d4e916faccff17481ab04ea46ba819e00fbafd204999a59280"]]</translatorcomment>
             <translation>Linux</translation>
         </message>
         <message>
             <source>LUKS</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["78c31816216f6ffff20fb11a5255a12170a23b95132700a86e21fd3fab5b8f3d", "contextual:cd09db109cd78c48a04160c1d80bae61cf25e931220dd22205394273f2531a78"]]</translatorcomment>
+TolkTolk records: [["78c31816216f6ffff20fb11a5255a12170a23b95132700a86e21fd3fab5b8f3d", "contextual:591a88404e7f6289eaea8a1cd81c05751acb851a43788d11b87a65a04a2e4894"]]</translatorcomment>
             <translation>LUKS</translation>
         </message>
         <message>
             <source>Swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:ecf7ccf64767a632d56091916a60a908c5a1d0a1602c84534eb93cf496ad735a"]]</translatorcomment>
+TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:79a6ab3f22540837630482f8805c4f56331fccba95c36d713f57c4290b3c7982"]]</translatorcomment>
             <translation>Swap</translation>
         </message>
         <message>
             <source>Other</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1ad531ed0e2b4cf776ed49891b24d35b41d14428ee16a0ad6262e0dc66b32710", "contextual:3646532f3cafdfbbd1e3088e3097a3f8846c5d59b86cc4a754ba50aea7942f9b"]]</translatorcomment>
-            <translation>Altre</translation>
+TolkTolk records: [["78f5742268e490385f2906f6b3d0bf3c118908f83cee30fa9a8f286063de9c31", "contextual:a5a6efb698183be7524adde95d7577caa9a807b629bd3585c2e876dd40e01dbf"]]</translatorcomment>
+            <translation>Altro</translation>
         </message>
         <message>
             <source>The LVM physical volume is encrypted; the EFI partition remains unencrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a59e3dbd578de1f144d504d6be6cec804ca7b07ad1842a2c6dd8ecddeefb8e88", "contextual:681e7b9086c564a7783738f2cdd7a2a2294b49b4cd964c2bb544b2354224f1bd"]]</translatorcomment>
+TolkTolk records: [["a59e3dbd578de1f144d504d6be6cec804ca7b07ad1842a2c6dd8ecddeefb8e88", "contextual:543e2ede996c3c972e7150ca080b62c43d92f2e541cf37cd6e5ec363dd464432"]]</translatorcomment>
             <translation>Il volume fisico LVM è crittografato; la partizione EFI rimane non crittografata.</translation>
         </message>
         <message>
             <source>Shared by encrypted partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["88399d298a2a24f89afcfc16013cea7ad27ca50c25fce82e45785dcdbaaf7863", "contextual:28c2a57ed728cea44970afc5415a39ba0bdf6a6be6aa20a0427d175bcc3c782a"]]</translatorcomment>
-            <translation>Condiviso da partizioni crittografate.</translation>
+TolkTolk records: [["9bec6fbf9cc29269f4bb504035f4c193a0c3ab6fbe0b2d498231202a745834b1", "contextual:be532ba21bb7c808f8c0be2634799e6f4685732c9521e59c31b138331e028c43"]]</translatorcomment>
+            <translation>Condiviso tra partizioni crittografate.</translation>
         </message>
         <message>
             <source>Encryption is disabled.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4b3e03fecdb0f81f38a14fd2c136114471758228358426f5a941ab2d0ee2cf9b", "contextual:64c989c6b9dffd6bbea11493113c2aa9a4e9a1013282cfdbcfb4a28c7cb4d55b"]]</translatorcomment>
+TolkTolk records: [["4b3e03fecdb0f81f38a14fd2c136114471758228358426f5a941ab2d0ee2cf9b", "contextual:afed2aacac8b3ad24dece7b513e487a77469feb5202250fc016561f398189a48"]]</translatorcomment>
             <translation>La crittografia è disabilitata.</translation>
         </message>
         <message>
             <source>swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:af0bf8a15367ee83f16dcc5ccf5663b4187f9d9f48e75cfe62b4ff7199a29a58"]]</translatorcomment>
+TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:80c0762cc1cc69ed1b459d1f52cec28c9c1be64cd59f41d077bd950f793dd6c3"]]</translatorcomment>
             <translation>Swap</translation>
         </message>
         <message>
             <source>Encrypted partitions: %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["29c23aa31dc4ff27858e1b0ef8d976912cf2da664a0e49d6e20ad333b281dc6f", "contextual:de6de3f5f13bb0ad6ce1d98217b0b1d6ce3cecdfa0696a9b538fb90fc25c2de1"]]</translatorcomment>
+TolkTolk records: [["29c23aa31dc4ff27858e1b0ef8d976912cf2da664a0e49d6e20ad333b281dc6f", "contextual:0688e3f3cff845b4cd5976973a55b0411e2aae749bae7b9fce43d1d121b7a36d"]]</translatorcomment>
             <translation>Partizioni crittografate: %1.</translation>
         </message>
         <message>
             <source>Choose encryption for each assigned partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cccce75513ade7c56de4cd8d4f3883c183695d292299a8d6ac9156e3f1981bf3", "contextual:8d0f2da5fdafb3d1327d7e9522df9e18cc70f56f39ccd767948118d00880f013"]]</translatorcomment>
-            <translation>Scegliere la crittografia per ciascuna partizione assegnata.</translation>
+TolkTolk records: [["662761a90de49c5641294e5bc6e12aa405d65c6fa1f9197e86f19d32f54cbb35", "contextual:cab91f04d48187c854db0934a31e88348994f2a9f4deb1caf49070c33c813ac7"]]</translatorcomment>
+            <translation>Scegli l’opzione di crittografia per ciascuna partizione assegnata.</translation>
         </message>
         <message>
             <source>Where should Nitrux live?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["77f43ae2df3aa574c34d592db6162b76c1dc5b37dd47aa4a93947b9fc710ad5a", "contextual:f75b43a4b172bc59a48215e499790adfb3c9205b7c1542630fa65fac27bcd06a"]]</translatorcomment>
+TolkTolk records: [["77f43ae2df3aa574c34d592db6162b76c1dc5b37dd47aa4a93947b9fc710ad5a", "contextual:e90fd8daf64368b781eab9cbd2d160ba1d36e6b445d3031af95509021eb24426"]]</translatorcomment>
             <translation>Dove dovrebbe essere installato Nitrux?</translation>
         </message>
         <message>
             <source>Select a disk and partitioning method.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2fb5b4765e393c45db6e71490180c1a8d3e6bf82dfe6a6cd21e4a5940b4dc43a", "contextual:7d38eaa2bb37201c8c8ab43ceb121dc9151398ec92abb788a50bb596d60bf812"]]</translatorcomment>
-            <translation>Scegliete un disco e un metodo di partizionamento.</translation>
+TolkTolk records: [["3bc82698844f71c6abd90e776827ab83c25024a9328737b17839957676666af2", "contextual:8a977711ee9a53ee698d17937752efb27bd619472a9c43afdf0c9c6d07215965"]]</translatorcomment>
+            <translation>Scegli un disco e un metodo di partizionamento.</translation>
         </message>
         <message>
             <source>Choose an EFI Disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3a1c07cc5208b542934f8a352fe6b88ccef4ead247ea3e4a14c8f8555ac696a7", "contextual:7b79c76a6cb57f7e68a18259c9eab8cd946c60e26827ae2f28e43101cee026f6"]]</translatorcomment>
-            <translation>Scegliete il disco EFI.</translation>
+TolkTolk records: [["4671b707edf1270aa1baaee9e2fc2519736a5e5208122736869742832e1ec68c", "contextual:16c705d8047c4b6f3d6155b607d77524e5b5745f3dcd62a60b61274deadeed23"]]</translatorcomment>
+            <translation>Scegli un disco EFI</translation>
         </message>
         <message>
             <source>Choose a Disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bed08d1719ef19343a623a7ffb80976eddac9e556494e5e7cd9727fa571d9ab5", "contextual:7b79c76a6cb57f7e68a18259c9eab8cd946c60e26827ae2f28e43101cee026f6"]]</translatorcomment>
-            <translation>Scegliete un disco.</translation>
+TolkTolk records: [["87f40beb585aef6f9885df34e55d643b4bba1d6a8787898557ab7aeac927e92b", "contextual:16c705d8047c4b6f3d6155b607d77524e5b5745f3dcd62a60b61274deadeed23"]]</translatorcomment>
+            <translation>Scegli un disco</translation>
         </message>
         <message>
             <source>Select the GPT disk containing the EFI System Partition. Its partition table will be preserved.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3829b73fd1444e28c0d62f4b3c6206e5e5ffce909a630b9c183d6376e17565eb", "contextual:03a38fcc07538214a011accbf29988ff286259e66b2f72093cccdf1b55ab086f"]]</translatorcomment>
-            <translation>Scegliete il disco GPT che contiene la partizione di sistema EFI. La sua tabella di partizionamento verrà conservata.</translation>
+TolkTolk records: [["5810d2b5f21ca8258312949d11abcc87051f1a6cbac9cdeaaebc7f3682c05337", "contextual:6faeecc7f57bfd2f4cf783d0aaa63ff4754441fa22ead6c82a4c44964b7f3e5a"]]</translatorcomment>
+            <translation>Seleziona il disco GPT che contiene la partizione di sistema EFI. La sua tabella di partizioni verrà conservata.</translation>
         </message>
         <message>
             <source>Writable, unmounted disks are listed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["54c6ac85d4ca234062567fd022607edf07ebd6621c9fafaf3e16a9782a2406fc", "contextual:19558e76ebe4f2ea76d8e30ec4e21a32f94c47e000010ff3ee10474752820272"]]</translatorcomment>
+TolkTolk records: [["54c6ac85d4ca234062567fd022607edf07ebd6621c9fafaf3e16a9782a2406fc", "contextual:f093b89d9dc4606fb324db0745a124616e446df121d7c6d7cbc2a5a0f994b48c"]]</translatorcomment>
             <translation>Sono elencati i dischi scrivibili e non montati.</translation>
         </message>
         <message>
             <source>Device: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3594b08abc6e23a229b61bbc7c67d34191cd6734eabca0016dc022579b69b700", "contextual:db16834a27394ee99322c765c5870501639c8e1b798831551f07c02f7657f2a8"]]</translatorcomment>
-            <translation>Disco: %1</translation>
+TolkTolk records: [["f45a0322827d8cdb0a6abc733524cb5a1f71cdd72a1e5ef7337c6bbb0dca8027", "contextual:9aa932169ae4ec0bc1c58bc6410777b7d808b16c241e61202615d61034eb8e8f"]]</translatorcomment>
+            <translation>Dispositivo: %1</translation>
         </message>
         <message>
             <source>No suitable target disks were found.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["652fefe655d8b05f2ab20da27e92ca858af75b484a05482cb751d756ff4e7248", "contextual:fd6441827d61774c734bf96b5e8680a8503f43aafc7d758f315284ba1a7664ee"]]</translatorcomment>
-            <translation>Non sono stati trovati dischi idonei.</translation>
+TolkTolk records: [["dad63740573561b5e8d39931c1e4d6106915d23cdc931c33feff48e2ac2ee6c5", "contextual:5086d09c4abdfeea5f0b1c4add0ae948e2fea5daa2d7adea2ac9ac7abcbb33c9"]]</translatorcomment>
+            <translation>Non sono stati trovati dischi target idonei.</translation>
         </message>
         <message>
             <source>Partitioning Method</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e63fd60f6c7dfd87c331df5f8a585f32e1a02a1743a1cac1ab1cf53312c527ca", "contextual:44e80c62968ebd17d7d0d7d357957e8dc31857a075d6a9613374d5acb2bb0e41"]]</translatorcomment>
+TolkTolk records: [["e63fd60f6c7dfd87c331df5f8a585f32e1a02a1743a1cac1ab1cf53312c527ca", "contextual:92fc057df3a6f245b3d3ace3c1b8b9e017e8ca3047b79ee819b6d7410c4d4425"]]</translatorcomment>
             <translation>Metodo di partizionamento</translation>
         </message>
         <message>
             <source>Choose how to use this disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7804b4abeda5b48f47935f4bbc479b3b079a4ea1e9807b798e1099bc24062e59", "contextual:81004bcf6e26850858b3cac54099740871af981ef65f5f11ddb54e644f32e943"]]</translatorcomment>
-            <translation>Scegli come utilizzare questo disco</translation>
+TolkTolk records: [["6780f87bf4f5ef41b2ec23e0056c0b88b649f7e31e7179e442fce2cd8f5cbf5c", "contextual:22d245d66c28a956a1f96cd146a56d67a1e7c30d2032499a178fdbacf488977b"]]</translatorcomment>
+            <translation>Scegli come utilizzare questo disco.</translation>
         </message>
         <message>
             <source>Use the whole disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["31a827a360985fb16f8cf48ab634734de44c3d07ce9c7dd75dde7b9a2b10ae56", "contextual:2186d153ef0ba6e31a00e75e4e9f7683147f1f7e369273729622dae208c7231c"]]</translatorcomment>
-            <translation>Utilizzare l’intero disco</translation>
+TolkTolk records: [["5e0530d0cab3d22c96345d8b74bfbb8646014f2c68fb48f828af9c6fc79791a0", "contextual:8f5bd76fb2f9477949366ac0ec2a361855259a8c47e76c5d92601d699d14becc"]]</translatorcomment>
+            <translation>Usare l’intero disco</translation>
         </message>
         <message>
             <source>Install alongside existing partitions</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5b6afc3aaf7b4647724f7aae612a09c38869d674e459b2566d9e26d1f6b32e4f", "contextual:0ba0a3b1f56023dd784ed03e93859242872057a0a09756b671f2c8a566ce156e"]]</translatorcomment>
-            <translation>Installare accanto alle partizioni esistenti</translation>
+TolkTolk records: [["322bc1b669dfb10d6dcbf553b271abdad05bb92c87eccb8e0ac2645387641594", "contextual:a864a09ced359559c36aec7ff60e71322ce1329a4884add24d8e09df64a02389"]]</translatorcomment>
+            <translation>Installare insieme alle partizioni esistenti</translation>
         </message>
         <message>
             <source>Manual partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:5e7f421cb440207a6dd56369d5fa4d10ccf2ed4cc79642377da2d9220ea628e3"]]</translatorcomment>
+TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:a16463be5b840c4885abc983bcc606027c9ada65aa2d827006d1e73df2813658"]]</translatorcomment>
             <translation>Partizionamento manuale</translation>
         </message>
         <message>
             <source>Erase disk and use LVM</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6541470dde3c879f12b3a21919d5fe8827bf2fcb1e501bdffe3ba69452eeb487", "contextual:10701ce58a85d4aff6ff52dc57125d7ee1d6c2d3bdd52e10ba633320beb61705"]]</translatorcomment>
+TolkTolk records: [["6541470dde3c879f12b3a21919d5fe8827bf2fcb1e501bdffe3ba69452eeb487", "contextual:73a84129babdd920f46a7a1fcb5b1e10b010ae2b85252932ade3c98768ac5048"]]</translatorcomment>
             <translation>Cancellare il disco e utilizzare LVM</translation>
         </message>
         <message>
             <source>Use existing LVM logical volumes</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["57158ef79d450e27ec2f8538f292b950edb01c0043748bdded4c77a3d5e20390", "contextual:62a2985668d983690805125c342b46d6e3880df98da2be24c5845c68da78fba1"]]</translatorcomment>
-            <translation>Utilizzare le volumi logici LVM esistenti</translation>
+TolkTolk records: [["a593509760f719f4f8a6d06ee5c6862ea8dcfe4e28348f2a45995cf2234932dd", "contextual:b491e9efd12eda4429297c7a98ebd0130d43b2179259c1bd782dc7b0dd310d7d"]]</translatorcomment>
+            <translation>Usare le volumi logici LVM esistenti</translation>
         </message>
         <message>
             <source>Existing Logical Volumes</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["009c6670ef9821c663d36bfbaee9fcbaad5558eb50bc785b3c20e1aa42e48029", "contextual:3412a6970175a0985a3dec551beddde82bcf4ea6be0b7aed6c644e1ad1ee51aa"]]</translatorcomment>
-            <translation>Volumi logici esistenti</translation>
+TolkTolk records: [["e118e5a6b0356ecadcd460f9d1e9fec9114d7cb714d2dbbbde7d87775c790f29", "contextual:93620e361b1eccb37ca4444df6d782ea1222709129bbca571640c3e8530fafad"]]</translatorcomment>
+            <translation>Volumi Logici Esistenti</translation>
         </message>
         <message>
             <source>Selected logical volumes will be formatted. Unselected volumes, volume groups, and the EFI filesystem will be preserved. Unlock encrypted LVM physical volumes before continuing. The installed system prompts for their passphrases at boot. Linear and striped volumes are supported.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["25a1346ce32babfb8739c74248d663ab1e29af69dd023fa58429f05cefa81ce0", "contextual:13a950a1398c05d9d024e475150cfd0692b4d55e99767321b30da5c361f1236c"]]</translatorcomment>
-            <translation>I volumi logici selezionati verranno formattati. I volumi non selezionati, i gruppi di volumi e il file system EFI saranno conservati. Prima di continuare, è necessario sbloccare i volumi fisici LVM crittografati. Il sistema installato richiederà le loro password al boot. Sono supportati i volumi lineari e a strisce.</translation>
+TolkTolk records: [["5b5f7aeb63643e36755eaad885ed2a916aff2bcd8e129f088862b9a377059fc7", "contextual:7f353d22098e6b1982a90031aadec3bd2b3aad11b0cb77f3ac5248005cdc2c4d"]]</translatorcomment>
+            <translation>I volumi logici selezionati verranno formattati. I volumi non selezionati, i gruppi di volumi e il file system EFI verranno conservati. Prima di continuare, è necessario sbloccare i volumi fisici LVM crittografati. Il sistema installato richiederà le loro password al momento del boot. Sono supportati sia i volumi lineari che quelli a striscia.</translation>
         </message>
         <message>
             <source>Refresh Volumes</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["29d0ff7a9c489ea9140e84011ba0bf23ffbe63fb56507ef7cd0a7a4abcfa0bd9", "contextual:c4764848943674c1750463f3b435d53ee3d8b04c1b5a9578e0f43c1c2e38d42e"]]</translatorcomment>
-            <translation>Aggiorna i volumi</translation>
+TolkTolk records: [["4ecbc7918aad4a2b5b79c53b80389c25962d8f07c42af23bd1099c7dfe457636", "contextual:b51a8819be0417f14d7072d8e9ba15d2b5af6ce7782b3461d6325f2b3ed6c5a4"]]</translatorcomment>
+            <translation>Rinfresca i volumi</translation>
         </message>
         <message>
             <source>LVM discovery failed</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8c2227ac39592129519d833f7202fb5cd4c636461eacc4d38baa546417db7abe", "contextual:327ef5de3282cc11afe8347a032d3541997f60ddcb849dc9e2a5aab2e34b7909"]]</translatorcomment>
-            <translation>La scoperta dei volumi LVM è fallita</translation>
+TolkTolk records: [["228ac013893879b21cd6541cae74277cddef60efdc576d620ca09170a9aa54ca", "contextual:014d7b5a13ba031468974ec7438c50fe4838bb80a550a725a1c6b81e94557abb"]]</translatorcomment>
+            <translation>Rilevamento LVM fallito</translation>
         </message>
         <message>
             <source>Swap logical volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c7a4554a3279260230cd35ea0b90f918bd62a56fb86f371e74476255ee9e5160", "contextual:e3a9bd5074eaff53db7e1305b6aaa2a349d2d3d177fc593189a3604959dbe6c1"]]</translatorcomment>
-            <translation>Volumi logici da utilizzare come swap</translation>
+TolkTolk records: [["b8e2c120f16a9913fe01fc9bff39429681991115ae9c21f5207ca11deb84b41c", "contextual:6ea60df9efb4faf744edb88314131da7c0147f7d5a3da7137e70b0597f1a60ec"]]</translatorcomment>
+            <translation>Volume logico per lo scambio</translation>
         </message>
         <message>
             <source>Reuse an existing EFI System Partition without formatting it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff41a600b09d5d3191f0a30aefe069ac8c2db4636770a6c62179551c9b9acee1", "contextual:5e21ea98332ec20a7b5b751e887a115ad98ac59e2c6f3922853c9d4617836261"]]</translatorcomment>
-            <translation>Riproprio una partizione EFI esistente senza formattarla</translation>
+TolkTolk records: [["e01859c2aaf4edd685f82aa60b9a290e6d6d204379a9d4d84a0a2fac204b40ca", "contextual:2a808f7e5099dc93eee7b15a53fe0770ba7b9220c7f3ec6dac7ca510711c279e"]]</translatorcomment>
+            <translation>Ripristina una partizione di sistema EFI esistente senza formattarla.</translation>
         </message>
         <message>
             <source>Required. Format this logical volume as XFS.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["db144cb29463ebd4402dcc2a9cbbae7321968b2196b9824ccb553a95d66219d3", "contextual:9bc68952e73445554b66ddf839becfc5b8c362181633631b380d829443d8128b"]]</translatorcomment>
-            <translation>È necessario formattare questo volume logico in XFS</translation>
+TolkTolk records: [["9d13cec58614c5add802999ba1a812c56cb986683edcb5ef2e6e0247c2cc0b17", "contextual:17d6ef9f39601dde321bd6983991bdfa7277bf3ba787d22089f1ce1b37a7c947"]]</translatorcomment>
+            <translation>Obbligatorio. Formattare questa partizione logica in XFS.</translation>
         </message>
         <message>
             <source>Optional. Choose a volume and select volume swap below.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7d1aa6d05ef1329192b8671d3223d108a0e94d616cc927a8a70f0358c2f93fab", "contextual:3007bfb23eca471d9b42e2d63a226b35b310a709d308f88594991beb52816921"]]</translatorcomment>
-            <translation>Opzionale: seleziona un volume da utilizzare come swap</translation>
+TolkTolk records: [["402e659704cee81b22b45d3dd9e56e71ae69fa89dcc10f26504aa6a7a38bba25", "contextual:12516521d600f9a821d114ae45241c1df7cc2a44a1cdac54a5d8c83e5a439f8a"]]</translatorcomment>
+            <translation>Opzionale. Scegli un volume e seleziona lo scambio di volumi qui sotto.</translation>
         </message>
         <message>
             <source>Optional. Format as F2FS, or leave unassigned to keep this directory on root.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["69dab9f47c9ed14bae7a055938a8c939667c046e33a22527ff68ca8cd12df393", "contextual:6eb01758b82155548e4e1be2bf33044bb524317d7eda1717afeb2d21cc87eca2"]]</translatorcomment>
-            <translation>Opzionale: formatta questo volume in F2FS, oppure lascialo non assegnato per mantenere questa directory nella root</translation>
+TolkTolk records: [["93582beec5f484e7df3b99c3cb390173e1cb7db7a2920b0558b1c2d1056c1d3c", "contextual:79d3c420ef5bb02fb1f2c60b20750465804b007621c5652aa72a66b37c43f283"]]</translatorcomment>
+            <translation>Opzionale. Formattare come F2FS, oppure lasciare non assegnato per mantenere questa directory nella radice.</translation>
         </message>
         <message>
             <source>Choose how to provide swap for this installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6c6370eb5584f5539b33167d7810085ffb8023295c688bad388f14ea9a31f7e2", "contextual:6a83587156ce519a0c32241a5acfc526d3374eb9d85ca2faecd42c8d1140467b"]]</translatorcomment>
+TolkTolk records: [["6c6370eb5584f5539b33167d7810085ffb8023295c688bad388f14ea9a31f7e2", "contextual:a7cd917a79eeb93fdc686672125e3d92c1a1a6f47341b9796cd54e2e6664c02c"]]</translatorcomment>
             <translation>Scegli come fornire lo spazio di swap per questa installazione.</translation>
         </message>
         <message>
             <source>No swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8a5a307799f7c360f192366ea9a7ddf276947a4a35bf6348fc53f4ebf9403cd2", "contextual:d6316bb3cbb9d2d2cd0b708856898d71d616f7748dc5fe57a3306b71aeec5900"]]</translatorcomment>
-            <translation>Nessuno spazio di swap</translation>
+TolkTolk records: [["a0b0b1e355fa0f37c53004eefb9352171ce215a5bb162c2221ca7d1ee030870f", "contextual:3e516323425d41457c98da28a0818c62309a9586076fc4bda3b6be3ce3879905"]]</translatorcomment>
+            <translation>Nessun scambio di volumi</translation>
         </message>
         <message>
             <source>Swap file</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["03ef8a5daeb268dfff9a55c1d46acbd0db3f81d9fed57e400aceae478556b79f", "contextual:1ef4c1625a3b9c80fa4a361f60fff02255b30631ebfe32103d5100a839f62813"]]</translatorcomment>
+TolkTolk records: [["03ef8a5daeb268dfff9a55c1d46acbd0db3f81d9fed57e400aceae478556b79f", "contextual:f0cc1183acf3552c0aace98000165523cac481c8c29fd88dacec9f0de4b4c3ce"]]</translatorcomment>
             <translation>File di swap</translation>
         </message>
         <message>
             <source>New logical volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e82dd4ad409edfefce875d77f9a0d45cf8b6e26b8db7b73e3f0d30befedfce14", "contextual:12c5c4ba9041b9155b144d2b03ebad7bb5435ed56d6e8267c053462d9b9efd80"]]</translatorcomment>
+TolkTolk records: [["e82dd4ad409edfefce875d77f9a0d45cf8b6e26b8db7b73e3f0d30befedfce14", "contextual:c3ceee9e4444b698847ef2c5c6da531bf8252bda560f3adb89310a02e2c97f06"]]</translatorcomment>
             <translation>Nuovo volume logico</translation>
         </message>
         <message>
             <source>Selected logical volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f22a48fee5282f24f6e6115150fa60e70c2ca7e64d7a9ab6979631045c9a94ef", "contextual:12c5c4ba9041b9155b144d2b03ebad7bb5435ed56d6e8267c053462d9b9efd80"]]</translatorcomment>
+TolkTolk records: [["f22a48fee5282f24f6e6115150fa60e70c2ca7e64d7a9ab6979631045c9a94ef", "contextual:c3ceee9e4444b698847ef2c5c6da531bf8252bda560f3adb89310a02e2c97f06"]]</translatorcomment>
             <translation>Volume logico selezionato</translation>
         </message>
         <message>
             <source>Hibernation using a new volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["667a551a92b7e65e56c41f82e409871f5e16f0f84c51067454baa31863f23ac8", "contextual:6832b20049be462c4b338113c26677f63d515a24418331d9662361d1f0d452ad"]]</translatorcomment>
-            <translation>Avezione usando un nuovo volume</translation>
+TolkTolk records: [["98f13e954e79d8a35ed478ca8eb1f05350e3fa157387123d5eaeeee214933663", "contextual:55d2e3b66e4cc63258a993858dd937b5de2f67fd6b333701061b4bedf12694ca"]]</translatorcomment>
+            <translation>Azione di ibernazione utilizzando un nuovo volume</translation>
         </message>
         <message>
             <source>Hibernation using selected volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1386e4da09370a06690ed1d887ad141a948306b89330379f35966185bb255cee", "contextual:6832b20049be462c4b338113c26677f63d515a24418331d9662361d1f0d452ad"]]</translatorcomment>
-            <translation>Avezione usando il volume selezionato</translation>
+TolkTolk records: [["0099445b1263aafae97a314042f56e0111fe58bb0e1264d6df3a8643c7837106", "contextual:55d2e3b66e4cc63258a993858dd937b5de2f67fd6b333701061b4bedf12694ca"]]</translatorcomment>
+            <translation>Azione di sospensione utilizzando il volume selezionato</translation>
         </message>
         <message>
             <source>Manual Partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:612fc1778eda8a89b18c3984af7c8f1273f1d87229667c0519313c895b5b1d22"]]</translatorcomment>
-            <translation>Partizionamento manuale</translation>
+TolkTolk records: [["06bec0b7e7cc2428aa563b64d8a2994fd89a68bd0b553f637db2f5ef1142079e", "contextual:4e130f9092c1d6197be017eaa97d39088ef3219f74e05ea010a42e8f10ee9ba8"]]</translatorcomment>
+            <translation>Partizionamento Manuale</translation>
         </message>
         <message>
             <source>%1 partition entries in the staged layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f7e1d79a81e6e0409279d1b1c876e0298ecfc69dd316db1d5d7d89f97d0ec04d", "contextual:28c5ffb07e35ea48a9eb18c36cd7829399dd775ee884865809f2516e968b21cf"]]</translatorcomment>
-            <translation>Ci sono %1 voci di partizione nella configurazione attuale.</translation>
+TolkTolk records: [["380dca4c82278bc166591485ff349f655ac00156f861465483a15efa7a5d665e", "contextual:18b8f71c8d8c78c4b903193c77c65d2c4bad20aa873f9cef02a97667540a9731"]]</translatorcomment>
+            <translation>%1 Voci di partizione nella configurazione pianificata.</translation>
         </message>
         <message>
             <source>Assign partitions for Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1453d8326b2caff03cbb8a0a770b04c244db24b6e8bc2f8569455e37b1dc955f", "contextual:9c6828ae73a74a2917a2a8890f92859ece079c6731c68712cd66182e59f22b13"]]</translatorcomment>
-            <translation>Assegnare le partizioni a Nitrux.</translation>
+TolkTolk records: [["a17be9d4bcb94ca1ec6ab423439aaa5fdb6d44420c31f0fea189947bfb294640", "contextual:35661cfeb21cc99bfbe283c47cbe704a6c2024db3d85db68377bbfa75446fccc"]]</translatorcomment>
+            <translation>Assegnare le partizioni per Nitrux.</translation>
         </message>
         <message>
             <source>Edit Partitions</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["452ff209c3371a43d84ec7a5eb41adafb4bb1baa597b1e8e39be458098881554", "contextual:1ceaff7f882f4d8ed7d2a4d3c854c8df325249fddbb6684c99796f8d4ca6ff12"]]</translatorcomment>
-            <translation>Modifica delle partizioni.</translation>
+TolkTolk records: [["6e8e67699650fcc273e1d7aa3633a68e5d2d0ed51c31b5516c085e72622ab106", "contextual:628c9815a0612467eb1f620649f1e69eeb16f6f7492d9cc2b95d2aa674309789"]]</translatorcomment>
+            <translation>Modifica partizioni</translation>
         </message>
         <message>
             <source>Installation location</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3eaa7219c425af24cc70bae60a506937f6b6ce3e47daaf9ef2ebf5e7fa9d1d53", "contextual:626aebd823e7d62e975f10b93ed8ae0e0884580c400ccc20812cc281cb22f1d3"]]</translatorcomment>
-            <translation>Posizione di installazione.</translation>
+TolkTolk records: [["22c52a3560d0460455a64c5e5e27a039981fda99fcbc60ff4cfd53e23bb1c7b7", "contextual:fa4e94a5ef89585be8c32542a5bc2792b994597696077b14a2ceee620c369cc1"]]</translatorcomment>
+            <translation>Posizione di installazione</translation>
         </message>
         <message>
             <source>Choose unallocated space or a partition to shrink.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8e7c7d3bdea77a01b8ac207e73e00cfe93fc7fddfb985041be642d69039bd416", "contextual:6f814b036695192078418509061745f7396ab8a157bc362d2a41d1dd967c4aa1"]]</translatorcomment>
-            <translation>Scegliere uno spazio non assegnato o una partizione da ridimensionare.</translation>
+TolkTolk records: [["2b1a757573626915d4796c2ea0edfcfa43a9947dfdc3d19df8be180706587c08", "contextual:ef5ad8bd246b0f9b51a4566cc71c03a85bed4ee0fbabd85daafe08c6d7c0cb67"]]</translatorcomment>
+            <translation>Scegli uno spazio non assegnato o una partizione da ridurre.</translation>
         </message>
         <message>
             <source>Space allocated to Nitrux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bef2d2d7f68370cca0b80b5e591df3f56d38251ded788db28e819e9d08545c5a", "contextual:d8d22a45125c18db8cd87136e8051f79f630e6be8bf9393bfc7bf2cc55eb4b64"]]</translatorcomment>
+TolkTolk records: [["bef2d2d7f68370cca0b80b5e591df3f56d38251ded788db28e819e9d08545c5a", "contextual:455d76a6c2124ea206e5f3376f2d3e342693e15fbbea512e04930523f4802fe6"]]</translatorcomment>
             <translation>Spazio assegnato a Nitrux</translation>
         </message>
         <message>
             <source>%1 MiB selected.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e61698331e0f5debbe606de689995ad184729320a97a75e149595a04161f3ec0", "contextual:52d3b3d33bb41ce38cdfeeaf3eafd6ba3a8c876ecdf11ca76088ca5cd411eb25"]]</translatorcomment>
-            <translation>È stato selezionato %1 MiB di spazio.</translation>
+TolkTolk records: [["69d0fcb4c77d8ea6fdb254dba58a3b8e38e1c4820dd64d3dfc666913c18abf09", "contextual:0dec1a674eb700ad9e3917a7e9841962541fd3e2abf11929b4f046ba3ce8ecc4"]]</translatorcomment>
+            <translation>%1 MiB sono stati selezionati.</translation>
         </message>
         <message>
             <source>Not enough space</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f7f3882be3c306efce6a1c712bc29f2fd3de12b130b3da8c5cbbd83193b1d3be", "contextual:79f87cc6e54d67ad8322fa2cb769d6da00550ad84adacaf824df31a1b1121d8d"]]</translatorcomment>
-            <translation>Non c’è abbastanza spazio.</translation>
+TolkTolk records: [["c6ff77a17ab553c18e92490fc7eaf52bc38d1a698bfaf52aaba5f33dae9a3dd8", "contextual:2703e82de0cb7ddcc7d05e58c1ea68b9f8128854770ea590090ce368fa90a4ad"]]</translatorcomment>
+            <translation>Non c’è abbastanza spazio</translation>
         </message>
         <message>
             <source>Maximum space selected</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["059603dae2f902a6722a19eccd6fd0eb06b2d17509d3eca232efa32dee9b6c22", "contextual:79f87cc6e54d67ad8322fa2cb769d6da00550ad84adacaf824df31a1b1121d8d"]]</translatorcomment>
+TolkTolk records: [["059603dae2f902a6722a19eccd6fd0eb06b2d17509d3eca232efa32dee9b6c22", "contextual:2703e82de0cb7ddcc7d05e58c1ea68b9f8128854770ea590090ce368fa90a4ad"]]</translatorcomment>
             <translation>Spazio massimo selezionato</translation>
         </message>
         <message>
             <source>No unallocated space or supported partition can provide the required installation area.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0406a7e83dbf42025cecee8789bd3f99a5f5ae9c9a0e097c80881e16192a8c7e", "contextual:040b24a809b6cac88b2fcad8d7e4e801e601e8e6d60798ed92fe0ab28c8068d3"]]</translatorcomment>
-            <translation>Non esiste spazio non assegnato o partizione supportata che possa fornire l’area di installazione necessaria.</translation>
+TolkTolk records: [["77d7caf1b4f97246799e0a0553acd8fbff79ae1028f159f0f1f96a3d0985a7bf", "contextual:0b53689f1b9a0ffd6b74058e04a59854af2b722c0984c327492cdb384a621088"]]</translatorcomment>
+            <translation>Non esiste spazio non assegnato né partizione supportata in grado di fornire l’area di installazione richiesta.</translation>
         </message>
         <message>
             <source>Choose a larger free area or a partition with more space to reclaim.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d30a92c4a2dd8c4ee16f06bc0e496daf209b95d2081409e2a603a18fab7cd60c", "contextual:9899be1334b4579e88d888735aaf477bf018c01685d8ccd0db905dcd1e186c16"]]</translatorcomment>
-            <translation>Scegliete un’area libera più grande o una partizione con più spazio da recuperare.</translation>
+TolkTolk records: [["26ba5339e2b55582a1fa51cf9916fb47f6db4535fd1f0af4577f9adfaab3917f", "contextual:09375b062227b704491d9c13979ad38a9378e0c018d6aa2fcfb682d7541af0eb"]]</translatorcomment>
+            <translation>Scegli un’area libera più grande o una partizione con più spazio da recuperare.</translation>
         </message>
         <message>
             <source>Allocate at least %1 MiB for the Nitrux partition layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["73b677bc635478194faa83efc702308151e07cf07f8191f1f4e735603f3e305b", "contextual:2d4747f2dfee9c18537230cb9ada64ab32d074f6fe96e8e086e7d50b8ea4442e"]]</translatorcomment>
-            <translation>Assegnate almeno %1 MiB per la configurazione della partizione Nitrux.</translation>
+TolkTolk records: [["93f0e0a41f8281a0c25526256a2f4a99bafda819e5f09d81851fca44b716cc0b", "contextual:a8ceb312702bcdd2fb11c6ce7ccf4a93d86a86303faf1baa248bb5580ca73945"]]</translatorcomment>
+            <translation>Assegnare almeno %1 MiB per la configurazione della partizione Nitrux.</translation>
         </message>
         <message>
             <source>This location has no more space available for Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1b134079ebe7b98727cb4cb2058174ae69dd7ef4741f96b9b0c5fd43c0b5d9a8", "contextual:983d87f55fefc92f0354d1b1ca09f837f74afb6acaaf4e67801e8a5004685b62"]]</translatorcomment>
+TolkTolk records: [["1b134079ebe7b98727cb4cb2058174ae69dd7ef4741f96b9b0c5fd43c0b5d9a8", "contextual:2386ac988807f764b3e3f71c5599cba626698e07a1639f71fb4389fa9d171901"]]</translatorcomment>
             <translation>In questa posizione non è disponibile più spazio per Nitrux.</translation>
         </message>
         <message>
             <source>Suspend mode</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5098f79a0c38af5d2674efbfe2b26bf83751526525d64ab6114c2449a99fc289", "contextual:39096baf3e9a803ed23a5b99b548ff86fb9265be8cb3807d7ae17385504eb43a"]]</translatorcomment>
+TolkTolk records: [["5098f79a0c38af5d2674efbfe2b26bf83751526525d64ab6114c2449a99fc289", "contextual:02fd326cca86328bf84b0432b056785cafa970b189b1aa963331c638a147c775"]]</translatorcomment>
             <translation>Modalità di sospensione</translation>
         </message>
         <message>
             <source>Choose swap space for suspension or hibernation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2c4cec2f248a9fccb4e9804704ae1845771eae624b4e6041549897af1cc2c3ef", "contextual:1be5a88d505c112064646b24d5da87e8d6bb960607da69d15399c703c2a94aa5"]]</translatorcomment>
-            <translation>Scegliete lo spazio di swap per la sospensione o l’ibernazione.</translation>
+TolkTolk records: [["1c5ff7a2e0ec14bf376820c3f6bc33d649ff0e0342d50f6d56f15a3b2e3422b3", "contextual:584970637fb0ffecbaffef6ef3dd1e10830bbe343c455503906da485bc6194a6"]]</translatorcomment>
+            <translation>Scegli lo spazio di swap per la sospensione o l’ibernazione.</translation>
         </message>
         <message>
             <source>Suspension</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["666d9bed1920f75e6cfe408aabe078a3f1ded72c883d5f6f2d17718e2d463ae8", "contextual:b86a1bb8e4e470415fce65db48a1a4e64d061b298410af6367412fc22c7b9d59"]]</translatorcomment>
+TolkTolk records: [["666d9bed1920f75e6cfe408aabe078a3f1ded72c883d5f6f2d17718e2d463ae8", "contextual:52c4626136ad5289a397db71c3a00d354bc6d3bbdb09d60391ff136523669feb"]]</translatorcomment>
             <translation>Sospensione</translation>
         </message>
         <message>
             <source>Hibernation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d9348da63c50ef0a2029d415ffff1323a9be1f2442bd2da90412d1a3cc69d14", "contextual:72b2df2d0cec343e9612f3cd24926816dde4d019111c5d421d1315f3eb87f13f"]]</translatorcomment>
-            <translation>Azione: Sospensione</translation>
+TolkTolk records: [["aec974d94c4c3540dfcc1f80744a13fbcf5779c0a4dd9769ce4113daab9c3f2e", "contextual:ec64300cce2a65b5d37336e0052681858e2b0679937a24f68a80cefa19ae7bed"]]</translatorcomment>
+            <translation>Azione di sospensione</translation>
         </message>
         <message>
             <source>Encryption</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2786cdf04192aaa067d1ab8c8c3e09950795cf20e2ae42ee41d5e7a1cd30046f", "contextual:74d09db2fe45bbd18e71eaaaf8a2c28e4527d10a0c82f10cdacf4e7d0e23844e"]]</translatorcomment>
-            <translation>Azione: Crittografia</translation>
+TolkTolk records: [["40c05bb421be431c4e72ca5c5fa2134bf7e05cb25b89b5bb1cb60aa01c5df8d7", "contextual:767b8721c659af3e8bf4e2128b03d437bbd1a3cd1d6ce5c8fc90dd33e59a72af"]]</translatorcomment>
+            <translation>Crittografia</translation>
         </message>
         <message>
             <source>Set LUKS2 encryption for assigned partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a7c88858447e6060c312f61c5522009ad52ee69b05056e2475058de05db0e33d", "contextual:ae690c6b61749774528227063da6d8c87d3f27998663c1937e5c87f3b512204d"]]</translatorcomment>
-            <translation>Opzione: Impostare la crittografia LUKS2 per le partizioni assegnate</translation>
+TolkTolk records: [["a7fbff96c926747ea9e849666f8689c553b42bd0e3cf0300faa888dc75227523", "contextual:732d2b4d84fd13e184a8e43f46875158f329d5bb069d85823b31102bbd0fd110"]]</translatorcomment>
+            <translation>Impostare la crittografia LUKS2 per le partizioni assegnate.</translation>
         </message>
         <message>
             <source>Optionally encrypt the LVM physical volume with LUKS2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fe0efef3ab8ad28cf233df92e24e76fefecc2f06feee2266263172acc4af0539", "contextual:53505dabb37da667181e95e641953a6d5a03505b24aee37aa079d73620c7c0ad"]]</translatorcomment>
-            <translation>Opzione: Crittografare volutamente il volume fisico LVM con LUKS2</translation>
+TolkTolk records: [["ec410bc44e0c6afc2651255c96e1295c4f51f2643a22fc94a9779d9e22e52fe9", "contextual:1097823af4182dfba021ce74b440240d256bb340e85bc284e831041bebd3153d"]]</translatorcomment>
+            <translation>Opzionalmente, è possibile crittografare il volume fisico LVM con LUKS2.</translation>
         </message>
         <message>
             <source>Optionally encrypt Nitrux partitions with LUKS2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["582655ad5df38cbf5ad61e9d61ac3f15039609c857b82dc3d76a7cafea524446", "contextual:beda993a38f0a8c1e115876a9e6ed0f6eed34a68d82eb58f0c09a90e62784c72"]]</translatorcomment>
-            <translation>Opzione: Crittografare volutamente le partizioni di Nitrux con LUKS2</translation>
+TolkTolk records: [["6bb034d639297291624ddf7f2cc73c405f04640f9c524c6d34efe5069d062618", "contextual:3d480addaad60f0a659a9f3faf198a32bd3e9344eec273291a1aaee1c643ee7b"]]</translatorcomment>
+            <translation>Opzionalmente, crittografare le partizioni di Nitrux con LUKS2.</translation>
         </message>
         <message>
             <source>Encrypt the LVM physical volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["efe04e440db8206e5d70a142023a63762faa62909d4e09dd7dfe1db71deaf12c", "contextual:3bbb4a2363705cc6989857bb9ea49937512ab739916d23d32e9a70fae7171848"]]</translatorcomment>
-            <translation>Azione: Crittografare il volume fisico LVM</translation>
+TolkTolk records: [["c9dd555daaebfa32c61d9ec0dcca4fe387ad544f53e6847196a005e21387b476", "contextual:630b6be513a4c8acdf3381d94f92afcb4f24f0faad925ffdb13c3cef635158ce"]]</translatorcomment>
+            <translation>Cifrare il volume fisico LVM</translation>
         </message>
         <message>
             <source>Encrypt the Nitrux installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8ff5f0f92040b412f6251d66553c0bdd497762db1cb0126bc0d0d68077ff5488", "contextual:3bbb4a2363705cc6989857bb9ea49937512ab739916d23d32e9a70fae7171848"]]</translatorcomment>
-            <translation>Azione: Crittografare l’installazione di Nitrux</translation>
+TolkTolk records: [["a25e319d2dd9930b06e2df7733724968dceb73a1f2fe664a7d601f535b41320c", "contextual:630b6be513a4c8acdf3381d94f92afcb4f24f0faad925ffdb13c3cef635158ce"]]</translatorcomment>
+            <translation>Cifrare l'installazione di Nitrux</translation>
         </message>
         <message>
             <source>All logical volumes are protected; the EFI partition remains unencrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0522a2536993b4c5dae369720e042553a87561a2a348aa15afb871834d533b0c", "contextual:3c552c326625074f5848834567cdaa32136d49c689d2a32c3a15ae842230b745"]]</translatorcomment>
-            <translation>Tutti i volumi logici sono protetti; la partizione EFI rimane non crittografata</translation>
+TolkTolk records: [["be5e4d075d36582e7b3cee4dca6394743611a22ddc768bb55988974e57fd3b55", "contextual:543247ed2be18f9f0469136f2aa8f6fb39ecaecfc5d4eb93b3736e5bca6035bb"]]</translatorcomment>
+            <translation>Tutti i volumi logici sono protetti; la partizione EFI rimane non crittografata.</translation>
         </message>
         <message>
             <source>System, data, and swap are encrypted; EFI stays unencrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dbde62be4ff656251609f74f6d8736719fc1b1de1822cad8f31b0acf6d3c4b58", "contextual:abc15e4604dfcd7d927de0a9401a1d23032d67d3e7df134a00e7936fe58f9ad2"]]</translatorcomment>
-            <translation>Sistema, dati e swap sono crittografati; l’EFI rimane non crittografato.</translation>
+TolkTolk records: [["8bc7d221bd23326cbb0735a097bd053eb222203f26b33298909b062ed4688a38", "contextual:fc484a687974554dadf1fdf9a031652dd8daf2d9826d09191b7db337de6c7a3c"]]</translatorcomment>
+            <translation>Il sistema, i dati e lo spazio di swap sono crittografati; la partizione EFI rimane non crittografata.</translation>
         </message>
         <message>
             <source>Encryption by Partition</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff064ea297bb870505fa3fb206887a9cd95411e72d09f158e08e2de347aaad3f", "contextual:6814dc627cfbe99769f0fac234b13b2b1bd68f17dc146ca19c58c56f85495ddf"]]</translatorcomment>
-            <translation>Crittografia per partizione</translation>
+TolkTolk records: [["5c93358c731e4e36865d0073f0edbba5e5453ca1b308d969e681607eb38c5b28", "contextual:91bc91ddf83f5411b6ebca9e2fdf481e3dba5ed2dd81abdfebbcd640b4143f36"]]</translatorcomment>
+            <translation>Cifratura per partizione</translation>
         </message>
         <message>
             <source>Set encryption for each assigned partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ea8b7e288c1b12cc9665000ef43f2191ea5070c47e1185473c0452b94cdf409a", "contextual:cca7d6cf02f19953a6a3677bba98a6864f6bd5113b514b022d52c9c40f695086"]]</translatorcomment>
-            <translation>Impostare la crittografia per ciascuna partizione assegnata</translation>
+TolkTolk records: [["6ea83969cc66b826cdf508e4bb03510b6a56ae9e94808d0502dd93da6caecb22", "contextual:a4deb4efea2d19c769debe26e314bb6e1f514f61af1ec47de0d574109e229b9e"]]</translatorcomment>
+            <translation>Imposta la crittografia per ciascuna partizione assegnata.</translation>
         </message>
         <message>
             <source>Shared encryption passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d8a72e2b9c65d03b557f5981c4749f0534e803a25b8be14c8cd1126430d57767", "contextual:103c6ef561f48a6f1fac5ee3d201528f36301745327d6912838d0637af9db0af"]]</translatorcomment>
-            <translation>Parola d’accesso condivisa per la crittografia</translation>
+TolkTolk records: [["21b4071ebf1c240e6aca26a1bc0a125938a5f4a5324f561d9f04bb8552773d11", "contextual:273e034808c0ea120415537b80c3620384acc9693fb6659c3112dad75f723eab"]]</translatorcomment>
+            <translation>Parola d'ordine di crittografia condivisa</translation>
         </message>
         <message>
             <source>Passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bee79353b151912063795388ccd69008d841c5e38427fa32ca9724d2664ba59e", "contextual:376f78bec48107949bdb118a3823c89814946c43eeb2818ba7566b03c0745130"]]</translatorcomment>
-            <translation>Parola d’accesso</translation>
+TolkTolk records: [["958aa3efeacdb944a825e6af63b6378389343783676b1190b2d17d7933a700e0", "contextual:cc77848ebd326a7e781dbf18bf11f90c6ba1b1b39999b79e3647161b4a21a5ae"]]</translatorcomment>
+            <translation>Parola d'accesso</translation>
         </message>
         <message>
             <source>Confirm encryption passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7994afbad0142ef64df76544fc27e2d6e4a682f9b479e60eb8d831ab0c93ea71", "contextual:21f778fb128d5526845d80cac8476824a2d66f35a21d09f236f2de6075ce38f2"]]</translatorcomment>
-            <translation>Confermare la parola d’accesso per la crittografia</translation>
+TolkTolk records: [["c9b86a533fea225ea33e76ba9c019fa5926c037294a28160c743ac207c790c5f", "contextual:29a274dea8194b3490e865cfad3792bab15f7d1e92818eaac989b0ce7a07de25"]]</translatorcomment>
+            <translation>Conferma la frase di passaggio per la crittografia</translation>
         </message>
         <message>
             <source>Enter the same passphrase again.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f2fd61fce1186003f82e30a42495d95a5f02dbd6e0e4b34eacdd6fb6d47dd867", "contextual:072c03645520fbf423313681252613ec80225c4da774fe6d6bdb36d00651583a"]]</translatorcomment>
-            <translation>Inserire di nuovo la stessa parola d’accesso</translation>
+TolkTolk records: [["7480b6b24fe1256bf61d3c2f04fec168d75ba8dc218e9f9800fc7185945ffb0b", "contextual:38c79f81efc55ae37566b6b1afa0fb314eabba418d5211f423b5e0b4f79b1ee7"]]</translatorcomment>
+            <translation>Inserisci di nuovo la stessa password.</translation>
         </message>
         <message>
             <source>Confirm passphrase</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4c02fc4feb69dade873d9c0af51fc2b8935271be336b5728f08217315f391559", "contextual:f884afc960ef434b33957e45318053d0290796b84f4ec0ab96e68f3c9dc5d0ca"]]</translatorcomment>
-            <translation>Confermare la parola d’accesso</translation>
+TolkTolk records: [["2c060947e6fef97a572aee5d875363a425f109c28ce64f3ca188a6e787823b43", "contextual:fef99390392a3c6e5db64def4ee7f4e176b841f124eff27e9994f5ab29b92a89"]]</translatorcomment>
+            <translation>Conferma la password</translation>
         </message>
     </context>
     <context>
@@ -1454,91 +1454,91 @@ TolkTolk records: [["4c02fc4feb69dade873d9c0af51fc2b8935271be336b5728f08217315f3
         <message>
             <source>The restart request did not complete: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["88982c971bdae5f9688bf4aa941c1850e7a794a938b737a8f37c1c28216bef8d", "contextual:ae4f920574e9ad6ee6d84823b830b4fdb37fc3936029cb4707d99e4d3aef5b9e"]]</translatorcomment>
+TolkTolk records: [["88982c971bdae5f9688bf4aa941c1850e7a794a938b737a8f37c1c28216bef8d", "contextual:8c4b246a75aa56458fabcb2768dfa6fedb1cb78a24411f118bb2c9ae1eec1f46"]]</translatorcomment>
             <translation>La richiesta di riavvio non è stata completata: %1</translation>
         </message>
         <message>
             <source>Could not request a stop: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b49d3cae3f547cd3e3e973e61f05fefd056e0e21744ab77bf7af0f553e1abee6", "contextual:158a62a6ac3b44dc206247c86fa52e9032e6d972e04fbf5dc916fd305c1786c7"]]</translatorcomment>
+TolkTolk records: [["b49d3cae3f547cd3e3e973e61f05fefd056e0e21744ab77bf7af0f553e1abee6", "contextual:c07846d4a3b8867ce4a17d2d3913436ff1e2aae1b8835e5fda6c7afc85b07529"]]</translatorcomment>
             <translation>Non è stato possibile richiedere l’arresto: %1</translation>
         </message>
         <message>
             <source>Stopping after the current phase finishes…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fa9742356e3dd1900f055a8f2131647bcabbbce91930f6fb75ae67e7dc98cc13", "contextual:678b992e79caf1358c2a1bfd3eeb0d097c4a41839cd9b13b0721277e78648225"]]</translatorcomment>
-            <translation>L’installazione continuerà dopo la conclusione della fase attuale…</translation>
+TolkTolk records: [["d21b06b683e821fa47a9cfd8a72228ab17961b4b4379182701ea2f749e2c72a4", "contextual:a5740c9d1bca7a507c7a2e63b352231bd4805c0e7385946f7a96134556f4c74a"]]</translatorcomment>
+            <translation>Si sta interrompendo l’installazione dopo la conclusione della fase attuale…</translation>
         </message>
         <message>
             <source>The installation plan is incomplete or invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4a9f70fb7c09dfe699e6bafd0c52d1344e301b1eb78443be63bb103264ecb4d", "contextual:ac775a10b88205aed9dda4eb7767ceb300887d106a6c5965655ff9bc240b1aa5"]]</translatorcomment>
+TolkTolk records: [["d4a9f70fb7c09dfe699e6bafd0c52d1344e301b1eb78443be63bb103264ecb4d", "contextual:5e850845300e562b40c2742dc6258b5b048222d237b63116cd498a4832a1aaf5"]]</translatorcomment>
             <translation>Il piano di installazione è incompleto o invalido.</translation>
         </message>
         <message>
             <source>The validated installation plan is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["09e37cc3ed27c4d63f32700f2aa788e9a8740042bd425bc3f5d56dbdea9801a0", "contextual:1b07198eb29917d5fb86611d238266d280282a53305abcb02f7dd0f29522f51d"]]</translatorcomment>
+TolkTolk records: [["09e37cc3ed27c4d63f32700f2aa788e9a8740042bd425bc3f5d56dbdea9801a0", "contextual:73cdef8b6f49259e6ac6e81b6075f1ffb204c818b1a0ca268e757d095bb54ccf"]]</translatorcomment>
             <translation>Il piano di installazione validato non è disponibile.</translation>
         </message>
         <message>
             <source>Requesting authorization…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4c2eb42a5c7a33e6f4e75d4bfcb3a803cfc6aa7f1a9ddd93362e9b6f21e14b96", "contextual:2f42fd8ca7600463f589f84045902148feb059532be7f5b773e8196781be2dc3"]]</translatorcomment>
-            <translation>Si sta richiedendo l’autorizzazione…</translation>
+TolkTolk records: [["52633b07c636d5679d57e6bca765a13f581049035fddeefd445c4b4d1753c8f1", "contextual:2d5b80e6cf6d311b36a1fcf9533941875238da1fdf2b5978eea45d996723cb87"]]</translatorcomment>
+            <translation>Richiedendo autorizzazione...</translation>
         </message>
         <message>
             <source>The privileged installer service is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d0c6a2b8413097b1d3d2d153ed6271ae99a1ac467cab6e7afca95969be703671", "contextual:df6a25bf4227ddc766da191d8810173f890c337e7d15be90b377e20dfab01e73"]]</translatorcomment>
-            <translation>Il servizio di installazione privilegiata non è disponibile.</translation>
+TolkTolk records: [["e147adfed0fcb2bd292604e440704d3b179eb171d010bc83351c78a62c27fd12", "contextual:a5589038105f20b55705a7a550b91dccf0177d47ec41d65935800f4dd5848b9d"]]</translatorcomment>
+            <translation>Il servizio di installatore privilegiato non è disponibile.</translation>
         </message>
         <message>
             <source>Authorization failed: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["37e38a717edb06ef1bdd93e8747acb385d09e5d59b0f5c019a860e03e08754c8", "contextual:4072d7de9c51be098ffbeeb90c0d8bb2c7944d9a75bb77da361dab905efe90fe"]]</translatorcomment>
-            <translation>L’autorizzazione è fallita: %1</translation>
+TolkTolk records: [["927872e40a0b1322fb356ad1dcac17567400989a731a94051ad97de553d4ce9a", "contextual:66bc28aa3687a82ccbd71454ba839f8054067e27f84b8ad586bb63a05282740f"]]</translatorcomment>
+            <translation>Autorizzazione fallita: %1</translation>
         </message>
         <message>
             <source>Authorization was denied or cancelled.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7eb78c159f4448f8101ae5c7e422aaeadbd7e63e7a6eab90e9f5089ee2444746", "contextual:00bc2f675705fd945566ba00d87af27bd2db1a8ce10987b112785082a7e05df4"]]</translatorcomment>
-            <translation>Autorizzazione rifiutata o annullata.</translation>
+TolkTolk records: [["bfae79922fce1e6e29ecfe0f1abd2a1e542101041f9d18fe980a8ec1a2c805b3", "contextual:2e7acf5469836896ca5643e38f4e5c2044134a26f7eeaf920694e9a36fd9820c"]]</translatorcomment>
+            <translation>L'autorizzazione è stata rifiutata o annullata.</translation>
         </message>
         <message>
             <source>Could not prepare the helper's fallback log: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4540ad9f1d4e431516a7fdae4fbd0bbbcc120ae04d9742f6237612f4a9583709", "contextual:bb17718c81da161c2cacac2a49f0ae7c7b646be3846a0ca3db7526df123e0708"]]</translatorcomment>
+TolkTolk records: [["4540ad9f1d4e431516a7fdae4fbd0bbbcc120ae04d9742f6237612f4a9583709", "contextual:e98690fad7d676da96af0275ee5664860582c7d74b9f73a037e0f314d63a8e7a"]]</translatorcomment>
             <translation>Non è stato possibile preparare il log di backup dell’assistente: %1</translation>
         </message>
         <message>
             <source>The privileged helper rejected the plan: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["723e44128d05db3fba8a89657716e317bbb2ef733f377ecc8246718553079ba5", "contextual:aeaed072cece611e437344f503efae584b873edbf5f8f1aeaa5ab8f107b0032c"]]</translatorcomment>
-            <translation>L’assistente privilegiato ha rifiutato il piano di installazione: %1</translation>
+TolkTolk records: [["df99bbdc8043423e33b4c14551562d150047f7b76f58ceab04c08a0b51c7a744", "contextual:5b730739aa15c29142daa05d0f7923891a901f934da5ea8d62fd9e3d90974b25"]]</translatorcomment>
+            <translation>L'aiutante privilegiata ha rifiutato il piano di installazione: %1</translation>
         </message>
         <message>
             <source>Mock log fallback test: simulating an unavailable system log path.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0fb746c9554d2f3fa5cf4d8a7cfec3b1ac862b0f515f92faed33b2f062ac60ac", "contextual:684b466c8c2b0c5c1b0b6cdcd08c9dde3ba6c4325e2b4a651f5d90b35e0c40f1"]]</translatorcomment>
-            <translation>Test di log di backup: si simula una strada di accesso al log del sistema non disponibile.</translation>
+TolkTolk records: [["12d51aaaaa6febfbad986c10ba59917d6248b10d07a144d5399732d3301197d4", "contextual:56899c20a53535d4f9ca225acfd3bf6df60f0cf56adeeebe494dbb51177815c5"]]</translatorcomment>
+            <translation>Test di fallback con log fittizi: simulazione di una strada di accesso ai log di sistema non disponibile.</translation>
         </message>
         <message>
             <source>Could not write the installer log to %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2170284598d5288df32bdb3e9c6b4428f402cfcd98f0021f42be96e2e7e4c2c6", "contextual:7ee22035d81b99db8269b28dca0174d8c9f7db7211ed33c8c261532c4db17e3b"]]</translatorcomment>
-            <translation>Non è stato possibile scrivere il log di installazione in %1: %2</translation>
+TolkTolk records: [["ed3da9b5d576bb7bada146d5f630596679baad5589af5e4aad88b010e64e98f0", "contextual:b56a3eb358ee88ff5e882a5d61791b19532a2bfd65c10b277425aec1dff78c42"]]</translatorcomment>
+            <translation>Non è stato possibile scrivere il log dell’installatore in %1: %2</translation>
         </message>
         <message>
             <source>Installation completed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["337f42d2faefa5b17d008f4ce7211a2306dfcdc503fcf7eaa51396f64001ebb3", "contextual:7675734c78b8ad25fd695748286d4b2dd2120bf74718b12340fedbebd0d82f50"]]</translatorcomment>
+TolkTolk records: [["337f42d2faefa5b17d008f4ce7211a2306dfcdc503fcf7eaa51396f64001ebb3", "contextual:058e3a1e5f69f3cd1f2c5dfd6ef6990a483591cef2fb6b1747fe4b4b27365823"]]</translatorcomment>
             <translation>Installazione completata.</translation>
         </message>
         <message>
             <source>Installation stopped: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["46107f5131ba1cbc7f7e4f789ef68f381955e23525c522217f72a9f4d1899c7b", "contextual:a7591c3b62ad8b4c8f8de5723689c936dbcd34381da5daee01fc66f3c06377e6"]]</translatorcomment>
+TolkTolk records: [["46107f5131ba1cbc7f7e4f789ef68f381955e23525c522217f72a9f4d1899c7b", "contextual:9b20078095f3964ae4885969c2cea478bebd783738da9ac89bf463624f835dbe"]]</translatorcomment>
             <translation>Installazione interrotta: %1</translation>
         </message>
     </context>
@@ -1547,1004 +1547,1004 @@ TolkTolk records: [["46107f5131ba1cbc7f7e4f789ef68f381955e23525c522217f72a9f4d18
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["34d89aa6920cc3d3a432435a01e650086db31dda1e0d19c7b3f73990a259a62b", "contextual:a973aa2f18454dbddb7bd949feb2f65652c649819f624bf39a25c01742d3b934"]]</translatorcomment>
+TolkTolk records: [["34d89aa6920cc3d3a432435a01e650086db31dda1e0d19c7b3f73990a259a62b", "contextual:3bcd02d5380c95a8ed00507602acf28fefd21dc0cff1a08e0929502db8bb0a2f"]]</translatorcomment>
             <translation>La validazione della qualità della password non è disponibile.</translation>
         </message>
         <message>
             <source>Password quality policy could not be loaded.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["13d2c920f003bcb890dcc5fd8bda5e1d855e3ba85c4e38a71f8fae42363cc2aa", "contextual:c3d7afe1bc22ae9641da431ea2930284cde0cf58443e2ee73e2bc79eced37690"]]</translatorcomment>
-            <translation>Non è stato possibile caricare la politica di qualità della password.</translation>
+TolkTolk records: [["0d8a814423fd45f92c560d80bc4011f03c322dfd6c0bc0cf69dc236dfd3b63f9", "contextual:54277cea88f4cfecad08501a8ac321a5250d976ce7b77b7e8facb5a0da9eae98"]]</translatorcomment>
+            <translation>La politica di qualità della password non è stata caricata.</translation>
         </message>
         <message>
             <source>Password does not meet the configured quality requirements.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["41e44d9e70b9b71dda4af55697f748dabb90f895288db6d5593bbbc428a1e066", "contextual:0ceb9c16996f59ce447b15372f0ce3fe9a2cc46b46a805278812e65d394d9bdc"]]</translatorcomment>
+TolkTolk records: [["41e44d9e70b9b71dda4af55697f748dabb90f895288db6d5593bbbc428a1e066", "contextual:e7e6888b1ee6783f77e5c6161cbd60a7f916c69e63be0cb18f7e0181efbfa665"]]</translatorcomment>
             <translation>La password non soddisfa i requisiti di qualità configurati.</translation>
         </message>
         <message>
             <source>%1 choices are not available yet.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["91eb98a638b391332a76dd03a15dab29a53b9840c9a72d5556a00a368cb5c8f1", "contextual:4c7183509732da3d14a86df32fa63f248bf0a0f8f57b5026395e7dce889b606b"]]</translatorcomment>
-            <translation>%1 opzioni non sono ancora disponibili.</translation>
+TolkTolk records: [["e5adbd1cd00a35abbfc03dfea2e0f7b37a15f1ab4166da917749f2b970cd15d9", "contextual:19d6852e56b3d5f48292ceddab75911ba26ff5be869abe5294ba4d1ebaabea8a"]]</translatorcomment>
+            <translation>%1 Alcune opzioni non sono ancora disponibili.</translation>
         </message>
         <message>
             <source>Select a valid %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["49e1d895cc8d2176391604a0279281aab1e12101088569041a18c73b00fdaf87", "contextual:eb903389dd31c3be2c95003fc5ae3a02a5136dda4e6c4e76b63eb05e3282b726"]]</translatorcomment>
-            <translation>Scegliere una valida opzione di %1.</translation>
+TolkTolk records: [["d0dd61c4f4cc16a06c5a0d6288e2d29d9c68cdf5a8eba106b4fb19b474d34b46", "contextual:ff7bc46a626bc89f49438a51a3c81e60d8ffab7559c9223749aa1ca6958694de"]]</translatorcomment>
+            <translation>Scegli un valore valido per %1.</translation>
         </message>
         <message>
             <source>LVM2 is required to inspect logical volumes.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d16fec2024f69c41ac3f6033f3cc1ba99289dacc885b31997fd1ac0042a65538", "contextual:373b716fd45af37e3d6085dc413ff7b615603151624bb2d76cf5a9458312c493"]]</translatorcomment>
+TolkTolk records: [["d16fec2024f69c41ac3f6033f3cc1ba99289dacc885b31997fd1ac0042a65538", "contextual:5bf87c6050eb0b7ed26f9c8f7f532ef29ba0e73630138b39fca3d95b617693be"]]</translatorcomment>
             <translation>È necessario LVM2 per esaminare i volumi logici.</translation>
         </message>
         <message>
             <source>LVM2 discovery could not complete.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7f5c805888e39bb0363e6ddd32d800cfade84a721f9e03c9c14f478661f09379", "contextual:d533095e2d7b51771451faefedd9062aa080b98751c04435d65f50d352cf5b5b"]]</translatorcomment>
+TolkTolk records: [["7f5c805888e39bb0363e6ddd32d800cfade84a721f9e03c9c14f478661f09379", "contextual:42199aa9417aece78b3e8bab82be1f29bed669dc2c238ad2761772fb5e23fe2f"]]</translatorcomment>
             <translation>La scoperta di LVM2 non è riuscita a completarsi.</translation>
         </message>
         <message>
             <source>LVM2 discovery failed: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4fcb63496f1d9f086cc9e91a5113799ca944aa99f06b6cf90c098255d4e95c3", "contextual:f493b40bf2137536afc79f9bbf0f1e9e016fe4570d1b9bbbb7d43f3eff64a0d9"]]</translatorcomment>
-            <translation>Rilevamento LVM2 fallito: %1</translation>
+TolkTolk records: [["e0f8b47978c5afabfe6934a8500d82049ddea0e4d15780d312b209dda36f2d8c", "contextual:35747647b9c90f686d270958af510b95202e697cdd36cb22f54753889f1f8042"]]</translatorcomment>
+            <translation>La scoperta di LVM2 è fallita: %1</translation>
         </message>
         <message>
             <source>LVM2 returned an invalid JSON report.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6f0509dcc942e7741e79f201f41874fdd9e91c9b74d7ff5d7be5ac78d700a6b7", "contextual:1da16228d321161f53aa58637dfdefe531e478b960553548897461696791a9f6"]]</translatorcomment>
-            <translation>LVM2 ha restituito righe di rapporto invalidi.</translation>
+TolkTolk records: [["c97a50c40cff8b5134e7dce5e588bc33e03671da518045736d1096d6516570d5", "contextual:f8ee2ddacdfd65e2f3bfdb8f9258ea0becbe1ec04a10657de2c14b5db37459da"]]</translatorcomment>
+            <translation>LVM2 ha restituito un rapporto JSON non valido.</translation>
         </message>
         <message>
             <source>LVM2 returned invalid report rows.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["afb26932d0213dfe57fc6e8d6b1a6012252d331e07cf19a81bb02b2c14108c3d", "contextual:8a06baf8904b8da4dd13b9f702a19951642558a2e1bbce576400be8e0c951276"]]</translatorcomment>
-            <translation>LVM2 ha restituito identità di volumi logici ambigue o invalidi.</translation>
+TolkTolk records: [["86e6aba89c694578a47a89a456c9df21b205c171f187af5f3563bde7c9ec3da5", "contextual:649ff5062df26f769714ab1eb48bdf800d351605163165ec5cd9cea48561554c"]]</translatorcomment>
+            <translation>LVM2 ha restituito righe di rapporto non valide.</translation>
         </message>
         <message>
             <source>LVM2 returned an incomplete report.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6876c47c0d4afbd9d51ba7034a70672aa1285254c0f21d1ea596dd76cbd93cc9", "contextual:af4b7ac5a51aa714a0bed2e0aaf35a681c5ba2bafaf23f19545f6d902f8b300b"]]</translatorcomment>
-            <translation>LVM2 ha restituito identità di volumi fisici incomplete o duplicate.</translation>
+TolkTolk records: [["ac1a6ab636a3cc2c0ac96258f5e278e14c3f65341df6593e65c5647808544694", "contextual:8ebdda9177a5f38d42800d89167c2f026404862b10411561f497ff7ca1fb031f"]]</translatorcomment>
+            <translation>LVM2 ha restituito un rapporto incompleto.</translation>
         </message>
         <message>
             <source>LVM2 returned ambiguous or invalid volume-group identities.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e5edc6d53bf5269fe1508c484373992c330a1cf136ff5f4509796eaed39a32c2", "contextual:3bc9505a088932a5976fa33be62d50c6af859aa3558d35e97ea7cd96ee76f920"]]</translatorcomment>
-            <translation>LVM2 ha restituito identità di gruppi di volumi ambigue o invalidi.</translation>
+TolkTolk records: [["9880a5f3af84d034b07f52884be8c4ce52687631f66201e81227b63cee40dbc0", "contextual:439653fee61740d1a7ccc146ebb0bdd34044a3ea578ef3ef48dabee1575ee2c5"]]</translatorcomment>
+            <translation>LVM2 ha restituito identità di gruppi di volumi ambigue o invalidhe.</translation>
         </message>
         <message>
             <source>LVM2 returned incomplete or duplicate physical-volume identities.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6876c47c0d4afbd9d51ba7034a70672aa1285254c0f21d1ea596dd76cbd93cc9", "contextual:f25289af3d45200ea2c5427de3d726ea8a3958f4efccaa2da52126b1f2b5256b"]]</translatorcomment>
-            <translation>LVM2 ha restituito identità di volumi fisici incomplete o duplicate.</translation>
+TolkTolk records: [["6e6d2041f787527c751365f519db2d63c43da7bdbd42db24bb664b5a3b80908d", "contextual:5f16b900b3b5b5a3b133e1538ed7e83764e2974f2fe81ee9034a93fce5147293"]]</translatorcomment>
+            <translation>LVM2 ha restituito identità di volume fisico incomplete o duplicate.</translation>
         </message>
         <message>
             <source>LVM2 returned ambiguous or invalid logical-volume identities.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cd9b689172b35c6d0585c8ba87e6ce9d3451a2aec2de994a5a288b1b44f80694", "contextual:7e7d245418781f598396a52a3f9980b9f77309b6d8f7262c7a65e353e374eb18"]]</translatorcomment>
-            <translation>LVM2 ha restituito identità di volume logico ambigue o invalidi.</translation>
+TolkTolk records: [["a8718c4746051133e309fee73720b1430ad3c93daf6c5cc2aa3868b6aa668d71", "contextual:2a92285b6222f131a913094318f46310259023f673086fa57b348f24ab973bbe"]]</translatorcomment>
+            <translation>LVM2 ha restituito identità di volume logico ambigue o invalidhe.</translation>
         </message>
         <message>
             <source>Only writable, ordinary linear or striped logical volumes are supported.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["33fc6fefa8983ba85c2f807319ba9ff18ddf82891e9bbc804230867ccbaf9c1a", "contextual:ca7d83c8b2f3bb3eab200c0f06721a4ca43015b66818a32d1ac61312a77826d4"]]</translatorcomment>
+TolkTolk records: [["33fc6fefa8983ba85c2f807319ba9ff18ddf82891e9bbc804230867ccbaf9c1a", "contextual:2e264c692bf41c16134010b07ba9c1dfde98f729e44da8a52db04928928f6d7e"]]</translatorcomment>
             <translation>Sono supportati solo volumi logici ordinari, lineari o a strisce scrivibili.</translation>
         </message>
         <message>
             <source>The volume group must be complete, local, and writable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cabbcb19af0189393f220d3ecc90b727c75ac34de7ca702b66a5260ae98fe00c", "contextual:63d77bc93e1a90484ad7ea590c5e25b19155277dd53f0f5fba7158332694945d"]]</translatorcomment>
+TolkTolk records: [["cabbcb19af0189393f220d3ecc90b727c75ac34de7ca702b66a5260ae98fe00c", "contextual:8cc8563b9ca0cbdd3e7870a9a8ce68584bf5ff34787c41df56e5f835e3f13e1c"]]</translatorcomment>
             <translation>Il gruppo di volumi deve essere completo, locale e scrivibile.</translation>
         </message>
         <message>
             <source>The logical volume and its volume group must allow automatic activation at boot.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2baf6ddb94c15e015df8002a5e89683c3534dce80a81271b028d9102ddf53c3b", "contextual:e681ca11be500557961260656f88c6ecf0551e1716444989a488027f6a9d01df"]]</translatorcomment>
+TolkTolk records: [["2baf6ddb94c15e015df8002a5e89683c3534dce80a81271b028d9102ddf53c3b", "contextual:e3f09878864ea1ef916587276f3b34f4ebbda0766c942b61f30c5b4d23e5ce56"]]</translatorcomment>
             <translation>Il volume logico e il suo gruppo di volumi devono permettere l’attivazione automatica all’avvio.</translation>
         </message>
         <message>
             <source>%1 is not an available block device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c08faa4e4406c67e8274a986d21bf2b1d77a23a51a9ae5d66c2ed4b3c27a9000", "contextual:8f109f1fa326fbedb0f2f9759738c735260c139961cce9e46d77e144bc6e1641"]]</translatorcomment>
-            <translation>%1 non è un dispositivo a blocchi disponibile.</translation>
+TolkTolk records: [["deadef1e8a7e4510a1fa93120e27b66cac682bd821302cdfe60aaeba1f840c5c", "contextual:c2ed206e3e30011b8b1ff2af8216a582e8021c614081e22380ac95a2462c2f7c"]]</translatorcomment>
+            <translation>%1 Non è un dispositivo blocco disponibile.</translation>
         </message>
         <message>
             <source>%1 cannot be opened exclusively; it may be in use.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["86d41ce2fe526b4c46a170f47145f74e968932eac141503348a151ab3d0b2ff9", "contextual:befc91274b7a6f137cfd01a92f424d5872a87171b5359ee08af07aea84dceb16"]]</translatorcomment>
-            <translation>Non è possibile aprire %1 in modo esclusivo; potrebbe essere in uso.</translation>
+TolkTolk records: [["d3411fc4d0c47d058c759e50c2c4aa06f3a28324168e07fb1d3a8b239d5beeaa", "contextual:f0c97a3a103a3abfb98657d83faa18ac6282657877f32c9256df73c0a4ad4c22"]]</translatorcomment>
+            <translation>Non è possibile aprire %1 in modalità esclusiva; potrebbe essere già in uso.</translation>
         </message>
         <message>
             <source>%1 is read-only or held by another block device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8151e55d9afb36920ca3bf329534c95a968dff3506297ebaadf605339414220b", "contextual:9c3566762bf778a07205808c76b4f49598047139e6c9ac7597079a6d7c47ed01"]]</translatorcomment>
-            <translation>%1 è in lettura sola o è occupato da un altro dispositivo a blocchi.</translation>
+TolkTolk records: [["7e7ed6bac5f029219ed193a00691cc643321a01e6e5d7d8f6cfcbe5f50e9249f", "contextual:59eac8191ffdb27fd333023c1a798a36950972cd143cc3e7560c53b193a941f7"]]</translatorcomment>
+            <translation>Il file %1 è in lettura sola o è occupato da un altro dispositivo di blocco.</translation>
         </message>
         <message>
             <source>Could not verify mounted filesystems and active swap.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["77d796a6b8d57f35f7c26612dd705f2162efcf973856c2af300c79e0ac39d589", "contextual:408162922f50175c77fcf6aa0c473efca5aaf26ae581258ec63c9edeb8b0a475"]]</translatorcomment>
+TolkTolk records: [["77d796a6b8d57f35f7c26612dd705f2162efcf973856c2af300c79e0ac39d589", "contextual:afe5d4b5ed688fd208cb68a53f1a46c58d591b01c8d47ce78a6ac1082b4e3172"]]</translatorcomment>
             <translation>Non è stato possibile verificare i sistemi di file montati e lo swap attivo.</translation>
         </message>
         <message>
             <source>%1 is mounted. Unmount it before installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c6415905b3aadde8bd7e688cd46f4e240ea65e9b6c2819babbfea33c02860286", "contextual:92befbb24bb22a05ac0cfb78cdc5cb4eec7a783860ead42d411a1c3552909159"]]</translatorcomment>
-            <translation>%1 è montato. Disconnettetelo prima dell’installazione.</translation>
+TolkTolk records: [["e9f4f1cdb3a378662849f71237665de17823a50ae6b3211e194e45e67b32c2dc", "contextual:24bf18511bd2ba620db7753d43a9d758749548a104aa34a608ba48ffc7de7efe"]]</translatorcomment>
+            <translation>Il dispositivo %1 è montato. Dismontatelo prima dell’installazione.</translation>
         </message>
         <message>
             <source>Could not identify an active swap device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["89a16131731004168d5ada10e217e31789c123f447d242905a88fa0c33015fbd", "contextual:74220e0f4ca81e88be853058be2261bdb9e0b275e57077d788d0ab8ee4dc50a3"]]</translatorcomment>
-            <translation>Non è stato possibile identificare un dispositivo di scambio attivo.</translation>
+TolkTolk records: [["048d001f9a312aad72710c4e64590c48d65657d9f0bbdc8535bc12ae49071c89", "contextual:85d57e064fb7e12391b34a2777161a66985e6911dd84b22090e2c4cd57d45b54"]]</translatorcomment>
+            <translation>Non è stato possibile identificare un dispositivo di swap attivo.</translation>
         </message>
         <message>
             <source>%1 is active swap. Disable it before installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5e4d50ac4581108ef639f9f621c8e019e72c04df01983e978458778dec2e7a3c", "contextual:4d4488c383de49a904ade4690f133a46cd43241f3df1a893dcc742106b6c8ad3"]]</translatorcomment>
-            <translation>%1 è un dispositivo di scambio attivo. Disabilitatelo prima dell’installazione.</translation>
+TolkTolk records: [["ca71b3f8de7eb5f71d473f36302482e91426dfb8783b6a930652e2bd34a7a6ee", "contextual:864bdb8b3b32419a89aa029eaa9f9a50994209ece2a13b654c9a05ddec42484e"]]</translatorcomment>
+            <translation>`%1 è una unità di scambio attiva. Disabilitatela prima dell’installazione.</translation>
         </message>
         <message>
             <source>The logical-volume identity or backing devices are unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4a114d54dd99280d720f0a8088ac8d69a12ba05eb7e62bd58460b9b78009433b", "contextual:7ffbbc89b1428bc20d5a32194377d042d0521fab30334d222388ef4f692aa491"]]</translatorcomment>
+TolkTolk records: [["4a114d54dd99280d720f0a8088ac8d69a12ba05eb7e62bd58460b9b78009433b", "contextual:4b3f4ec563821c614c9aff4d09f2e7c0ae5c4be0a2d2b919029c466991c6fe9b"]]</translatorcomment>
             <translation>L’identità del volume logico o i dispositivi di supporto non sono disponibili.</translation>
         </message>
         <message>
             <source>All physical volumes must be present on writable disks or partitions; encrypted volumes must be unlocked LUKS2 mappings on one partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3933aa36233a59352fb72a479cf476ad7a395616ffd4f95b32004315df000189", "contextual:aa13a86d0602f5bee165d92da19a53f8a125a3825cb76e329584952b03fb9aa0"]]</translatorcomment>
-            <translation>Tutti i volumi fisici devono essere presenti su dischi o partizioni scrivibili; i volumi crittografati devono essere sbloccati tramite mappature LUKS2 su una partizione.</translation>
+TolkTolk records: [["6bac36bd7c12278b27b4adc1a8f5444a1ee74a51a1bf3b38b72df8ad25c67708", "contextual:05bf334c66496f13c7801566d07c3b606350f27532f052f8ab8e83289862edf2"]]</translatorcomment>
+            <translation>Tutti i volumi fisici devono essere presenti su dischi o partizioni scrivibili; i volumi crittografati devono essere sbloccati tramite mappature LUKS2 su una singola partizione.</translation>
         </message>
         <message>
             <source>The active device for %1 does not match its LVM identity.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2e234171f57666c28db90cb3eec15adf78f06f80467b700bed07959b53581b26", "contextual:d5aea29278f33d170aca3eddab753a013dbe020d813a4c65916f449f3d355473"]]</translatorcomment>
-            <translation>Il dispositivo attivo per %1 non corrisponde all’identità LVM.</translation>
+TolkTolk records: [["126af0a13db952b66b85966521202860720026848651aec39feaa2115c269b2c", "contextual:42dced9d85b36d62dcf04f6d8de34b5f2a4adcf31c3d876bbf9c12c7dd18a9ee"]]</translatorcomment>
+            <translation>Il dispositivo attivo per %1 non corrisponde alla sua identità LVM.</translation>
         </message>
         <message>
             <source>The active logical-volume size differs from its LVM metadata.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5a0194bffff1b4bbbd8242628a6f4c08b3fa7a77f359f78ee18fc7e2fa2b2586", "contextual:cb2c4610d4e86551a0f40adb255370b907161ca5cf2d6e42c813d793a03a9a57"]]</translatorcomment>
-            <translation>La dimensione del volume logico attivo differisce dai dati LVM metadata.</translation>
+TolkTolk records: [["ce5ed4daf6f30b6a2b17b3cf36f5c40750b9c2988481b1b2be99587a3e7babd3", "contextual:42c305839ebfa9832060e9fb204b799e0a1fee0c3b86d88577a528d090e08763"]]</translatorcomment>
+            <translation>La dimensione del volume logico attivo differisce dai suoi metadati LVM.</translation>
         </message>
         <message>
             <source>Could not inspect LVM storage: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cf3058e596f6ac887ed859060945447eb17de9305c8627480b113a0479a59cdf", "contextual:30f8e5cf0d76048c16af48e38c5b780e111a66861c9f8078a6c1f71568b6d945"]]</translatorcomment>
+TolkTolk records: [["cf3058e596f6ac887ed859060945447eb17de9305c8627480b113a0479a59cdf", "contextual:bac8a03abfa9c8efb4e2cb5c21a7655eca013831329c33b7213d81d5ec434665"]]</translatorcomment>
             <translation>Non è stato possibile ispezionare lo storage LVM: %1</translation>
         </message>
         <message>
             <source>Could not create the log directory %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5d936529c88bb7dbfa5fb84e91ed024ef827103337f67a593f5d22acfe8bac0f", "contextual:2b99cf8a34abcb1fdbaa4f16e1065e843d78197db7849ac46224eca6ae2bbb3a"]]</translatorcomment>
-            <translation>Non è stato possibile creare la directory del log %1.</translation>
+TolkTolk records: [["6286dfb2f614ee73929bad97e7fc1b46ea2be9f543121ac6986c757179bf5191", "contextual:4e4fc6512ccd034b94656b4491626a9bb384c54f351661db23a7815a0d762f6d"]]</translatorcomment>
+            <translation>Non è stato possibile creare la directory di log %1.</translation>
         </message>
         <message>
             <source>Could not open the installer log %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d36c935b068f74a7d94bb9f2f7e92cff7146d32988a5c039bd9582bc1b46a7b1", "contextual:9805ec13b731cc23db07a6da60dc2e9a343b8209bc4f8439ea6b0d612d8afd98"]]</translatorcomment>
-            <translation>Non è stato possibile aprire il log dell’installatore: %1: %2</translation>
+TolkTolk records: [["a83be9134302f1cc65e6896936e1ae24d0f21d9184076c4f736e6e9fef7e2f4c", "contextual:8bdc1005a5ea64beeab00d2f679798decbe3266d6e402a60cbc75786adc11931"]]</translatorcomment>
+            <translation>Non è stato possibile aprire il log dell’installatore %1: %2</translation>
         </message>
         <message>
             <source>The read-only image listing tool for %1 is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["92ce606207bb9006771b99fb433564e3e8e9514cee8f4e53c063fb4592113070", "contextual:559f5e173f5980a3d99928329ba31dcbafb44a7dc77dea795a8271fe05bb724a"]]</translatorcomment>
-            <translation>Lo strumento per elencare le immagini di installazione per %1 non è disponibile.</translation>
+TolkTolk records: [["969709e68dfcd63bb5fef214a8e1b85d9a054da884b4cb391d5c8ded59a2bce2", "contextual:404fd6d93c9445aab3d611258a0f77fee8d2dd2d48b5b297d6719870d060c89d"]]</translatorcomment>
+            <translation>Lo strumento per l’elenco delle immagini in lettura esclusiva per %1 non è disponibile.</translation>
         </message>
         <message>
             <source>The installation image contains an invalid or oversized file entry.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["201dfb065a41cd1d4421d3f7fe73a18cf52d4f9f19db7ee044dd4076eafad117", "contextual:4ec6023784028168a958150c6fb3a4f247c8e249a28a72478a6c8a78f382d822"]]</translatorcomment>
-            <translation>L’immagine di installazione contiene un file invalido o di dimensioni eccessive.</translation>
+TolkTolk records: [["82491911e3eaf555e24ca67cfeb7e6599bed149cd791fb8c869aa3b32fe1e3df", "contextual:00b54f031ad04454cf0cb462ab8d500ede211a239828491ef4435dffae72edb8"]]</translatorcomment>
+            <translation>L’immagine di installazione contiene un elemento file non valido o di dimensioni eccessive.</translation>
         </message>
         <message>
             <source>The installation image size exceeds supported limits.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["affaea83332ce177900ef2e6ac367cf95dccccd34342299db57433357fb04e0a", "contextual:294df25d028f1782a5540d1da7945b5e484712a1e53803923ac5ebd55bcfb820"]]</translatorcomment>
-            <translation>Le dimensioni dell’immagine di installazione superano i limiti supportati.</translation>
+TolkTolk records: [["e925a6bba156187c9fd2ec3a16a3cf1ccd535daf16d4f01346865ada0fd04cca", "contextual:93062221a60e5149095986cc61073552dd903fb44d98a7b4e5a8748379ec9bd8"]]</translatorcomment>
+            <translation>La dimensione dell’immagine di installazione supera i limiti consentiti.</translation>
         </message>
         <message>
             <source>The installation image could not be opened.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5724d5a5ad76b7a49218a7eba53bc2cf02270dc04cca58a12af59ab1558dcdf3", "contextual:a27a99af2536c710072ef4efaa015afe6e61df2aed80e7d86c4348c80f951aa3"]]</translatorcomment>
-            <translation>L’immagine di installazione non è stata possibile aprire.</translation>
+TolkTolk records: [["fcf99e3edcb78e465aca4dc53b19cf2f8684743b866d847c3c71aafbe78d5d14", "contextual:ad4123bc1cee9e88a765d76b5de234b3a92bf575ddfbb6ea158079908e6b8455"]]</translatorcomment>
+            <translation>L’immagine di installazione non è riuscita ad essere aperta.</translation>
         </message>
         <message>
             <source>The installation image could not be inspected.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d63c99a6c645e667a37ad1cce1abd0e1b064d3c38b1af422415a677439d34b0f", "contextual:ebe608b208e1b125da501c8ecd3047592f913032817d3d368f1411a7999dd536"]]</translatorcomment>
-            <translation>Non è stato possibile esaminare l’immagine di installazione.</translation>
+TolkTolk records: [["0597317e442c23d5aab55b449c27ccfeb46e94ea05690c0256b5ff5cbb8b16ed", "contextual:63799a296a43aeb91b127e9462073d1c18cf5b91b05ec5ae4436d7b35dc5c511"]]</translatorcomment>
+            <translation>L’immagine di installazione non è stata possibile esaminare.</translation>
         </message>
         <message>
             <source>The installation image listing failed: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9d598b33487fb83152040773c59600aa7a5d49db651874c5b53059ebcb0141c9", "contextual:633a6a7cc3f250685677381930aa8028fd25bb4512bd196da024dee1da65f3df"]]</translatorcomment>
-            <translation>L’elenco delle immagini di installazione è fallito: %1</translation>
+TolkTolk records: [["7b197353b8cb59962532794f38f7fb42e6fa3283d9319c6d4999b217f9cbebfb", "contextual:6bdbf52a0bd5cc77f8a3bcfb68cf1152ec446c2b8bfcbd3a00b06fcb08afca6a"]]</translatorcomment>
+            <translation>L'elenco delle immagini di installazione è fallito: %1</translation>
         </message>
         <message>
             <source>The installation image listing did not contain any readable file entries.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["45d4eb23711ee82c838886055ab895bf0c78cf887c57c7b79d7abd155a4bd584", "contextual:e29d63db8416cc2421c0dd584e0bec60e75ef119af393cd351b9e4e661fdde5d"]]</translatorcomment>
-            <translation>L’elenco delle immagini di installazione non contiene file leggibili.</translation>
+TolkTolk records: [["58eceb945d042a7db549b8c894aa6aa48063bc9ef111c2f3a9733b1cd099a168", "contextual:de8c571a3319db07ca31fa60918be44c390aa988255b98efbf23a81b7dccb6eb"]]</translatorcomment>
+            <translation>L’elenco delle immagini di installazione non conteneva alcuna voce di file leggibile.</translation>
         </message>
         <message>
             <source>Required tool %1 (%2) is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["724aff5844cbe20f981a785e6038a9b64d00412281c710c7d18cfb2875d96a65", "contextual:c3d3b22bf376d745a652dc691fa371d5701f0825471b03ff4e71e585f89da51d"]]</translatorcomment>
+TolkTolk records: [["724aff5844cbe20f981a785e6038a9b64d00412281c710c7d18cfb2875d96a65", "contextual:ccba56d7b5eaf9a69547ee9d3b4abc6061dd5756f8cd0f293b5d6a946d0613f2"]]</translatorcomment>
             <translation>Lo strumento necessario %1 (%2) non è disponibile.</translation>
         </message>
         <message>
             <source>Could not inspect %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3149d2a2ad4765b22e4ad9ca582b572c20f12b9dc47090847839c6465c14be5c", "contextual:bf421f9d2401c1196b7abcc211c9e89bc7f1877bc2ee5abc745a539714040fa7"]]</translatorcomment>
+TolkTolk records: [["3149d2a2ad4765b22e4ad9ca582b572c20f12b9dc47090847839c6465c14be5c", "contextual:691519c68bec5bf2da2f7635c69e17a656aaf653696e0f2cf9df728111d2f250"]]</translatorcomment>
             <translation>Non è stato possibile ispezionare %1: %2</translation>
         </message>
         <message>
             <source>No disk information was returned for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e07dce046bcc8607ed71cdfd3154c78cd16f7f6034c8e403a36d7eb060ed9710", "contextual:46515eb4248675520263a4548deb3a1173f54f7b0f4021c563a5bb560a0af6cc"]]</translatorcomment>
+TolkTolk records: [["e07dce046bcc8607ed71cdfd3154c78cd16f7f6034c8e403a36d7eb060ed9710", "contextual:dd8b046b49ea2e176efca37e5185a9999aed708fc6d74a7b7cfd31bb905356e5"]]</translatorcomment>
             <translation>Non sono state restituite informazioni sul disco per %1.</translation>
         </message>
         <message>
             <source>Could not read total RAM from /proc/meminfo.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2cd8cad47d030322ed05e3f28f49558d04e54e3d734506ac0c4e328a24790cde", "contextual:54d5f1bc2cd3ec9a6b2ac32602154b8e982cebc0c11a7c9ffdb8e96284b9b8e7"]]</translatorcomment>
+TolkTolk records: [["2cd8cad47d030322ed05e3f28f49558d04e54e3d734506ac0c4e328a24790cde", "contextual:463d577140e9ed9e51241287d2a432b9c94e2b26c667cf5431494a28bfacc708"]]</translatorcomment>
             <translation>Non è stato possibile leggere la quantità totale di RAM da /proc/meminfo.</translation>
         </message>
         <message>
             <source>Installation requires at least 4 GiB of RAM.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["efcb1a958a20165fd73a900f6b48f78319adf69a8638a3ee2c1558fe7aff90c3", "contextual:711abafaf85f93a3ba3830af8cc15a72f13612c5eef3eef753b32212c52de969"]]</translatorcomment>
-            <translation>L’installazione richiede almeno 4 GiB di RAM.</translation>
+TolkTolk records: [["99010db1049ad2116a55193a94e9fa4f562b9046262f47a6bf04bed01961fd29", "contextual:4aa4a9a12c22ebdcd3bcb35b9a867b62788c711c0bbf29ad0b326239c0a44f27"]]</translatorcomment>
+            <translation>L'installazione richiede almeno 4 GiB di RAM.</translation>
         </message>
         <message>
             <source>LVM physical-volume encryption is available only when creating a new LVM layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["17e42121a58e0bf45b31979b68b5e2830b5e36ac2d51eeb86a467e82917d3eab", "contextual:77eb7119b42347b5af5b74b99fadfe36a4bafcd37d477215f9fcf587bdf0471d"]]</translatorcomment>
-            <translation>La crittografia dei volumi LVM è disponibile solo durante la creazione di una nuova configurazione LVM.</translation>
+TolkTolk records: [["572a9b1548892833030888cbedf4088b382b163f96363831dc5e15e698c2746e", "contextual:698378aa0807bc61651134eba8e7d3dd267e592b50f50fff3329a84f0dbdce73"]]</translatorcomment>
+            <translation>La crittografia dei volumi fisici LVM è disponibile solo durante la creazione di una nuova configurazione LVM.</translation>
         </message>
         <message>
             <source>The LUKS mapping name nx_lvm is already in use. Close that mapping before installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e67564ff7239fa81470b81a94d84195114c7ad425bc94a38536a23a926316b42", "contextual:63b49f4fbf727e1f4f7ad014e00dbe15226c0284d801061fe75311d0621d0b6b"]]</translatorcomment>
-            <translation>Il nome della mappatura LUKS ‘nx_lvm’ è già in uso. Chiudere tale mappatura prima dell’installazione.</translation>
+TolkTolk records: [["203e5446f94b3ee168fac870ba728bf1588f5886a61a57b3a0a7b943c65c72e3", "contextual:de2c6ba0b69b89caca2fcfa2c84ab8c5497f01cb210d17ee6b2493cf161251a5"]]</translatorcomment>
+            <translation>Il nome di mappatura LUKS ‘nx_lvm’ è già in uso. Chiudere quella mappatura prima dell’installazione.</translation>
         </message>
         <message>
             <source>Guided LVM encryption must apply to the physical volume.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["17df5dcdf30f0cb6a2f486310eec8769b7d7a11ed59fa3e955a68901e5ea87da", "contextual:bf417fb2c182e04c8d84afff970ca7b7f21c03758297e78e626240b52503a547"]]</translatorcomment>
-            <translation>La crittografia LVM deve essere applicata al volume fisico.</translation>
+TolkTolk records: [["a43003354551e3f8b9e26bfb565a500f9c8aa95047ad879d899b80f003f70f5e", "contextual:0a5200c57d0e59034a5e12c1b96a1eaf1379e4786071be6d09fd50988db5083c"]]</translatorcomment>
+            <translation>La crittografia LVM guidata deve essere applicata al volume fisico.</translation>
         </message>
         <message>
             <source>The selected disk is no longer a writable, unmounted whole disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1b946d7ffd6fd9334efcd5694c7118dc0aadb2ed872ce1a8bc326e9fb89b7d1e", "contextual:cb508aeb90cc857ec9344f3291be7dc56f2f5de2207e21d37864bc2c5c4cd0a0"]]</translatorcomment>
+TolkTolk records: [["1b946d7ffd6fd9334efcd5694c7118dc0aadb2ed872ce1a8bc326e9fb89b7d1e", "contextual:82492c8876ebab633d74c0b1e0d40c73c90aaf0615c8162211e7ee964da4651b"]]</translatorcomment>
             <translation>Il disco selezionato non è più un disco intero scrivibile e non montato.</translation>
         </message>
         <message>
             <source>Partition shrinking is available only for alongside installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["85372c45e084a7ccf096f6476075200bc820fd46f3c3111da439a7fb13621e91", "contextual:7ee8c2a4cbc073e103098a03024d811b94efd897d727e3a5aa2c8da8bc9e8c86"]]</translatorcomment>
-            <translation>La riduzione delle dimensioni della partizione è disponibile solo durante l’installazione simultanea.</translation>
+TolkTolk records: [["6a4c59574c8f913cddf5da10d199230f1d64438d381af01aa939b6a1682af031", "contextual:72269a5b63b16d85006717e410ef460d3f064c16a500f267c3a60e7bd0c60f64"]]</translatorcomment>
+            <translation>La riduzione delle dimensioni della partizione è disponibile solo durante l’installazione congiunta.</translation>
         </message>
         <message>
             <source>The selected disk geometry could not be read safely.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["18c71c8f0a5e2a4dc9e61ae075abf2a54f8293fd8e8844850587ba33f5b3ae4d", "contextual:c11ac7b5b53a0875ffd0308481aad6176b096ca68c8e63f40c388de39456390e"]]</translatorcomment>
+TolkTolk records: [["18c71c8f0a5e2a4dc9e61ae075abf2a54f8293fd8e8844850587ba33f5b3ae4d", "contextual:206817e95d3e22304182de4fe6c8d9f750d5f35480304287d30857c186e703a4"]]</translatorcomment>
             <translation>La geometria del disco selezionato non può essere letta in modo sicuro.</translation>
         </message>
         <message>
             <source>The disk capacity is not aligned to its logical sector size.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["116bfd08626de44c895db85357d89761634551e5d2a4dea48d65a7d6f90b6037", "contextual:a1573a36568c9bc20ffe1b1aca0c6d574664d5f0eab87a1da4682ec9849ac0f9"]]</translatorcomment>
-            <translation>La capacità del disco non è allineata alle sue dimensioni di settore logico.</translation>
+TolkTolk records: [["6a64e541995ff0c5aaa6096ac482f64144ad0a95519d52699509877ce434b381", "contextual:147a8e20a1b39b8f39d4178953af4b509863af21409c07d707dd8bba89e6d624"]]</translatorcomment>
+            <translation>La capacità del disco non è allineata alle dimensioni dei suoi settori logici.</translation>
         </message>
         <message>
             <source>GPT partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a2bc647234a6a469b9302fd5ab0f6f57c18d055096d7a6ee2439abcf1f36b102", "contextual:7175e1148da786d2ae3057455a7cab1ada780e8e89e7df4bc2f05a2bc0d39d4a"]]</translatorcomment>
+TolkTolk records: [["a2bc647234a6a469b9302fd5ab0f6f57c18d055096d7a6ee2439abcf1f36b102", "contextual:467b53ad5bf66d261dbada6dfcefe49b9a7b95d78b9ad4209f57074ccef28a65"]]</translatorcomment>
             <translation>Partizionamento GPT</translation>
         </message>
         <message>
             <source>filesystem mounting</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6c0465f8cd113d1ab6f858382b3d76d455b797a80352d533c6e053d62c9018aa", "contextual:c8bbb8f2f9ba4f5d712fc1823ab93ae99fe0ed234d4786ef4fd97974d6573d29"]]</translatorcomment>
-            <translation>Montaggio del file system</translation>
+TolkTolk records: [["86da72345f35663dab28d14e357446a644f618002e9374391fd9fe7e7b6d4846", "contextual:faf56e048c69b15cb39e214fb46b7369e4b715cff3d05d91adfecb37cc68a531"]]</translatorcomment>
+            <translation>montaggio del file system</translation>
         </message>
         <message>
             <source>filesystem unmounting</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1e3f262820b4ff56666469d2500b9628b84eff32942c319cec8668183a6dcbe5", "contextual:164377b1671d03dba45d3060f0a773d0ff2dafe2d3b497ae8946320ce4015500"]]</translatorcomment>
-            <translation>Smontaggio del file system</translation>
+TolkTolk records: [["48dfebd45b35f4482b395daecf0dbadaa32e5cbe5d5910b98a036ef09683d2ca", "contextual:f05fda953c1058a5a5e6e31f9f906c1030699478ff18bb36eb9d472b304f5f9c"]]</translatorcomment>
+            <translation>disconnessione del file system</translation>
         </message>
         <message>
             <source>installed-system configuration</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7e669469c7f7c2acc01bc636193b9a28186bc8bdd6e1ce2d9c466da857e09fb3", "contextual:d351371daddd948c2ead8796fa8a1abb1272f3584bd93f635941f6873041c100"]]</translatorcomment>
-            <translation>Configurazione del sistema installato</translation>
+TolkTolk records: [["0b8d51729538ca44947eaf84b053a327d28d009c98c1358f1a4d01a0c02891b4", "contextual:059acc73ef85f1c4c68472e59c8f376a6e71d1505e43ee936d263e56dbd605f1"]]</translatorcomment>
+            <translation>configurazione del sistema installato</translation>
         </message>
         <message>
             <source>partition table activation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0374801ed15a072792d498c8e2cf2354760909c1ee8556f42d806e03a83e7109", "contextual:c9bf700c8a5128fbbe6a4ad7f51143654b951314c0596789b75a3b753f309fb7"]]</translatorcomment>
-            <translation>Attivazione della tabella delle partizioni</translation>
+TolkTolk records: [["2147bd5f0518969615fc74b41a2bb2d99811464b4ea608f8065552f8c0d59768", "contextual:045c4a6d27cec399aed099dabdc72f873fe3aec0d94f2681262eadd017a1821b"]]</translatorcomment>
+            <translation>attivazione della tabella di partizionamento</translation>
         </message>
         <message>
             <source>partition device discovery</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["618ebf023d7d928578c57e43ca92fa318cce06aee85347793b55ab70824d3bc6", "contextual:33bd6b57d9fd7d3aa76d154d951941760ddc3f76b0f5f5f77390bea3a495b500"]]</translatorcomment>
-            <translation>Scoperta dei dispositivi di partizione</translation>
+TolkTolk records: [["5ec1478d33ffd0dddf652358a8ec5fc830945a75fce544b7f6802680fea085a7", "contextual:d037da0b4113018f385e6588d8df63758cac022bf890334082c8a7451d51309d"]]</translatorcomment>
+            <translation>scoperta dei dispositivi di partizione</translation>
         </message>
         <message>
             <source>filesystem identification</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f831d18ae6c87a15693db339cfb74f2008b8aa5a4a87e14498584b46a995a9ef", "contextual:87da5158731e1c10cc914bda5f91c4f98cf5be1268a713cc6abcd45bbaf1fb9d"]]</translatorcomment>
-            <translation>Identificazione del file system</translation>
+TolkTolk records: [["87a73f7a36ec71f09dec9144e747e7dae547e729fe97d67c08cca2cbecbfa3eb", "contextual:0a6f29d7fe3e160686de8123009da41312b4a766d644a0ba3c269d170dae175f"]]</translatorcomment>
+            <translation>identificazione del file system</translation>
         </message>
         <message>
             <source>UEFI boot entry creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b1578b6591e43ce01c6f5701429d8d4a4db09230d5e32ed90bce35cac604223c", "contextual:efd204628fcf3cbc41d5f54462d3b95a27d490141328fedc120281685522315c"]]</translatorcomment>
-            <translation>Creazione dell’entry di avvio UEFI</translation>
+TolkTolk records: [["6fdc8fb4d710e9f5fe90409df751b320ab1f92e4d187cc37afa99fe24769682d", "contextual:2234ecf846406e03ec7cd79c60e1e1bfe10d5dd2d26f0a405328fdf6a380a540"]]</translatorcomment>
+            <translation>Creazione di voci di avvio UEFI</translation>
         </message>
         <message>
             <source>Secure Boot setup</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["00edfabdfe853c275270d2a07f545a556c9f3e8be7998d1595d3741bb90ce407", "contextual:167d9c986257cbea169b52cbe4d2a996777cb1f442c606e56fcd0904e2c384de"]]</translatorcomment>
+TolkTolk records: [["00edfabdfe853c275270d2a07f545a556c9f3e8be7998d1595d3741bb90ce407", "contextual:714e212e0a85b312b4500d19f6117a3d9fc31172cb947dc39eb2cfb9010ef024"]]</translatorcomment>
             <translation>Impostazione di Secure Boot</translation>
         </message>
         <message>
             <source>DwarFS image installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["942ff5cca17987f2bb5e2436a397e575ad66a32ca471bd5f4395b83b7ede4060", "contextual:234b670938cc65bd7944b9353446b356513898ddc3a4d6df55ea30e95be7b988"]]</translatorcomment>
-            <translation>Installazione dell’immagine DwarFS</translation>
+TolkTolk records: [["8ab251be52867dba584fb61aaa0d376b2069cabd8c49e07005517900d0e8984c", "contextual:a588f0f2c08ff74af2d6cad216b4b1fa4ea6c82a5569db66deb8ac32a9ae11fb"]]</translatorcomment>
+            <translation>Installazione di immagini DwarFS</translation>
         </message>
         <message>
             <source>SquashFS image installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["71a4c96ee2aa6fcb7fb5f5f2e1548bcbc256e724c00718d3561fd0a23282afc9", "contextual:93fe42a974c52a4e4cd64738d2dfb53cf9383b2f4bd309a6bfa388154c0abd89"]]</translatorcomment>
-            <translation>Installazione dell’immagine SquashFS</translation>
+TolkTolk records: [["67f4eac4d379f754293d5e5abb7623306060aa20d61288757fc13983a3f79fed", "contextual:87b6b09470865792255209f8e41ca2ad304e06ea992c2f794fabee3eeb7ca96a"]]</translatorcomment>
+            <translation>Installazione di immagini SquashFS</translation>
         </message>
         <message>
             <source>Neither mkfs.fat nor mkfs.vfat is available for EFI filesystem creation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["631da1872dad48b29d0b39861a6af653672fd345f5d05a5e488b4fdd87c8d654", "contextual:a85336758c3f59a1f1389441e25de34b26b6db0308ce348cae5a78b564e79a46"]]</translatorcomment>
-            <translation>Né mkfs.fat né mkfs.vfat sono disponibili per la creazione di file system EFI</translation>
+TolkTolk records: [["f36439a014c926aa37429b8d954f4b07b3175b5a63fc9cafdf27dd6be516ae21", "contextual:59225cbc07446451c20ce2a9f1ba7414685a8309505640802bbe70a97b0012b8"]]</translatorcomment>
+            <translation>Né mkfs.fat né mkfs.vfat sono disponibili per la creazione di file system EFI.</translation>
         </message>
         <message>
             <source>swap file creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b3e9c55bffec9c5fc5823926ad1ce0a4d77dfee4884ccfad0795dca990953d73", "contextual:cb727399e5f615cdd5c1398e622272d9d86307f8231d810d292ea01245f894a6"]]</translatorcomment>
-            <translation>Creazione del file di swap</translation>
+TolkTolk records: [["e4793d625c6ec10a8d5a88a12dbf1115f8d80408edcc4ef0f640e87a84439ba2", "contextual:377020a714434f85a23024b8859ce9c4a5c6469208c952f11e704fd01d5f9ce5"]]</translatorcomment>
+            <translation>creazione di file di swap</translation>
         </message>
         <message>
             <source>XFS creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cea0c2599451cfbf8de621dc6ea33d0d875b5274e20a025c11b86db9195553d0", "contextual:d9aabdb2f59bc041d6b74aa24d8f2d9881fa3b2e3e750d7fa4e3b3cda913680b"]]</translatorcomment>
+TolkTolk records: [["cea0c2599451cfbf8de621dc6ea33d0d875b5274e20a025c11b86db9195553d0", "contextual:5361938dd1850cbee7478c12c535a85960914ccf5361d545ea0f373107564cb4"]]</translatorcomment>
             <translation>Creazione di XFS</translation>
         </message>
         <message>
             <source>F2FS creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9ed4965d7fd210a5e57d99b13598782937650cf59b361c3375ab98c1ed18928a", "contextual:6bde15b11e096328b230356ef35e086aafebc2d3aa726ed5b17592be44fd25bf"]]</translatorcomment>
+TolkTolk records: [["9ed4965d7fd210a5e57d99b13598782937650cf59b361c3375ab98c1ed18928a", "contextual:12516ad106de77d68d6f7a6bebf00585d27dd8e967ab90db66e0165cd622a3c6"]]</translatorcomment>
             <translation>Creazione di F2FS</translation>
         </message>
         <message>
             <source>LUKS2 encryption</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ca4e39cb4e2c1b576ccf6cc36137dcb0353435f92223b0e3ecc1f217e6dd1240", "contextual:bfd53eafdece68dc4f15470966972f37f5a47bef9116d9b50ad3b38a96b866a7"]]</translatorcomment>
+TolkTolk records: [["ca4e39cb4e2c1b576ccf6cc36137dcb0353435f92223b0e3ecc1f217e6dd1240", "contextual:f1c9e41f556d214a82635e9fe04076f9019a50ff06751770cf1245390f2ab0a5"]]</translatorcomment>
             <translation>Crittografia LUKS2</translation>
         </message>
         <message>
             <source>swap creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["93c735e206e05a746478b9d67c122ec0d2eb6c5d44d444a08846f743c2971c69", "contextual:4057325a987ce8b48fe290920d0769af55bd2e080f7511f57203a3b948cf0ec6"]]</translatorcomment>
-            <translation>Creazione della partizione swap</translation>
+TolkTolk records: [["23f07482dbf3a85876d6bb5c3b38e7a42276159d34f01f53012dd9a0cbd31436", "contextual:ee6da62015e01482473e99d0479667a421c4b97653a8c61db6a58e516fd52a95"]]</translatorcomment>
+            <translation>creazione dello swap</translation>
         </message>
         <message>
             <source>swap activation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4887b0def4d6a8f1e32a1610d68b4551ccf8f2e8808099419f2c7104a3802809", "contextual:aba7a97154f948d2f3dbfc21111b6fd4134cc17887a4a46cf3803f20b5ef67ae"]]</translatorcomment>
-            <translation>Attivazione della partizione swap</translation>
+TolkTolk records: [["fad8c5c9e58ff00b571bdcad5263ce94e3c0a11d032ce5f0ebea055b19707067", "contextual:1f799707cbc64264f0cc5c614cfa6d43747d081ee8c4b4c2e7adff01635878e0"]]</translatorcomment>
+            <translation>attivazione dello swap</translation>
         </message>
         <message>
             <source>The live kernel lacks support for one or more required filesystems (VFAT, XFS, F2FS).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a6e9432d9b313bac710f7d13f25985eef790a1730762ca22da0b3c741e5d4160", "contextual:3de3a61aa748f330816cd4ca4728e57882e855457c756855db4a508160a7a722"]]</translatorcomment>
+TolkTolk records: [["a6e9432d9b313bac710f7d13f25985eef790a1730762ca22da0b3c741e5d4160", "contextual:4b5d382d08b59ce16db8158b22ea1f90293ea101d116b0ce4cbf57a6f693651c"]]</translatorcomment>
             <translation>Il kernel live manca del supporto per uno o più sistemi di file richiesti (VFAT, XFS, F2FS).</translation>
         </message>
         <message>
             <source>The live kernel does not provide device-mapper encryption support.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["04f1f2e5f88bcbf1dc0fe5342560bb895b5c95c43ee72438c26beb200bc63665", "contextual:3965cf068e7244d892922847df5be153890f0d1d4399dfcf2bac55dd35000b62"]]</translatorcomment>
-            <translation>Il kernel live non fornisce il supporto alla crittografia con device-mapper.</translation>
+TolkTolk records: [["a065b50624f0a8d07ef122d61656ac338e4b6b528863c5056e25a2d3dafe17d6", "contextual:3241959c6cbff27d0a18891952f92effa0441ae9d5c3d3c0c8bcf589f7f09dea"]]</translatorcomment>
+            <translation>Il kernel live non fornisce il supporto per la crittografia tramite device-mapper.</translation>
         </message>
         <message>
             <source>The device-mapper control interface is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ec0c61d262eed55d0be90893dcadc66e1fced3d46cdef0fdb83e086593178444", "contextual:6e395ec04fa931bd57b9e878aeb7f5b8edbb09f6b6b5855370bf3ca68bf36f89"]]</translatorcomment>
+TolkTolk records: [["ec0c61d262eed55d0be90893dcadc66e1fced3d46cdef0fdb83e086593178444", "contextual:7f8cea6649d69b19312c575ab7270d0d7fba15be148469bdebdb0f707802258d"]]</translatorcomment>
             <translation>L’interfaccia di controllo del device-mapper non è disponibile.</translation>
         </message>
         <message>
             <source>The live kernel's F2FS compression support could not be verified.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7a75f9625218d0580bd77426f9c5ab649c383fac224cc4c7643fd7a5ac691111", "contextual:3738658cafe3df05f7f41f8ded9d48cc23741e0c342595f24345b4f97379bd1b"]]</translatorcomment>
-            <translation>Non è stato possibile verificare il supporto per la compressione F2FS del kernel in esecuzione.</translation>
+TolkTolk records: [["062d2139bc4a6119e15cb0fa25839fa1314c3bb4b3824a0dd09c11a802955bb5", "contextual:99a7d99357460007a0e0ab97ae52dff38672e9922c45e850e8eafee8323d876d"]]</translatorcomment>
+            <translation>Non è stato possibile verificare la compatibilità del kernel attivo con la compressione F2FS.</translation>
         </message>
         <message>
             <source>The live kernel's Zstandard support for F2FS compression could not be verified.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3121d252e35e5ac84e99a2e18140eb0fe980480741a7f15369564b0ee426d690", "contextual:f770c45da02473fee192fdd9df7c7f9e04b3b8a4844190a3c3b897ee5914a241"]]</translatorcomment>
-            <translation>Non è stato possibile verificare il supporto di Zstandard per la compressione F2FS del kernel in esecuzione.</translation>
+TolkTolk records: [["f4c810d6a0f40576c95a5dafa0685bfaa56c5cedb60bf1651794cb4403988e33", "contextual:bff5668277b43580b42da10c59d0c324f80cc071b8970c59efb456278fe947e6"]]</translatorcomment>
+            <translation>Non è stato possibile verificare il supporto di Zstandard del kernel in esecuzione per la compressione F2FS.</translation>
         </message>
         <message>
             <source>Enter a label of 1–11 letters, digits, or underscores for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["13c87fd7a608d433784589b72eadc965f2cc67b9606defb555e9048fdac05079", "contextual:ada1f2bbe77b1ff94b29c3b48bd4a3a8e921bb79e41bf0bcc5fde8b028ac956c"]]</translatorcomment>
+TolkTolk records: [["13c87fd7a608d433784589b72eadc965f2cc67b9606defb555e9048fdac05079", "contextual:4de0daf16734cb3fea97a014f99e1fb818feb011f83ddadbe2b7721813b69386"]]</translatorcomment>
             <translation>Inserisci un nome composto da 1–11 lettere, cifre o trattini per %1.</translation>
         </message>
         <message>
             <source>Installation requires at least 15.21 GiB of disk space.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5733921918043e6a65f1e3ee86650af6587a76805a8c6102d869bd9ea852a0b9", "contextual:9cee0b9e1b5ae6e30d6ed73bc3d46eb51ba6d77ad9126b6cce16e13612e7f01d"]]</translatorcomment>
-            <translation>L’installazione richiede almeno 15,21 GiB di spazio disco.</translation>
+TolkTolk records: [["5b45ffced3ff85104d96abe79548175da0fbede51898c5383a95cb025fa6d7d9", "contextual:471892e1f180207683f6416f2d2a8d1bf8d0f46452bc005089a38d38a8db717d"]]</translatorcomment>
+            <translation>L'installazione richiede almeno 15,21 GiB di spazio disco.</translation>
         </message>
         <message>
             <source>LVM installation requires an existing GPT EFI disk, unchanged volume layouts, and no additional LUKS encryption. Unlock existing encrypted physical volumes before continuing.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["63cd1d1581ac4d8b48bb648e304793349e27735dae0fd7d8297e0a95d9a211d0", "contextual:2f0bad77b71c8a3d8be5095797c43f6f8ce9d41535df510de3dc471ed9b187a3"]]</translatorcomment>
-            <translation>L’installazione LVM richiede un disco GPT EFI esistente, layout di volumi invariati e nessuna crittografia LUKS aggiuntiva. Sblocca i volumi fisici crittografati prima di continuare.</translation>
+TolkTolk records: [["5a46184f6b16d1bf0a328d18b44be0c1311068551e838f717c10c13d2e19a0fa", "contextual:1a6a18e2d464da971462734b13d75474070c2bfe810758a563d7139cd9a94d1b"]]</translatorcomment>
+            <translation>L'installazione di LVM richiede la presenza di un disco GPT EFI esistente, con layout dei volumi invariati e senza ulteriori crittografie LUKS. Liberare i volumi fisici crittografati esistenti prima di proseguire.</translation>
         </message>
         <message>
             <source>logical-volume installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5284376f6e2c7d3a5d463a55f7c76dcc97c60a3a10856cd8fdddf13ca777bb5d", "contextual:d240010bb63c1ff163dcd3b709cda08b613dbd8959e1945079bbc5012bb298e9"]]</translatorcomment>
-            <translation>Installazione di volumi logici.</translation>
+TolkTolk records: [["07d3418f36f4dca95d2ffad3bee105e30e1b2060b2823b22dce214b61d134228", "contextual:243f7d3139fda5963f3698d55f04c3d4646d4d3c5aa2b15f4f518fd22692fe0a"]]</translatorcomment>
+            <translation>Installazione di volume logico</translation>
         </message>
         <message>
             <source>Assign each installation role to exactly one device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b95ba1753f5841d1420398bc69b16c622e3e4fc8409cdbb36445effc2b914a9c", "contextual:954781b343ca060f7785193b1c1a0bb274e6dbda590e76efc2ea7895a0cc1531"]]</translatorcomment>
-            <translation>Assegna ciascun ruolo di installazione esattamente a un dispositivo.</translation>
+TolkTolk records: [["c0546786c5c31b2bd52a7581090eb27e2ca58abe2fae741889c5ff114d7367d5", "contextual:c17f486c1b30e7494a48e61d52ec6af2e14cb407a2758ec5ff546e71a3cdaf40"]]</translatorcomment>
+            <translation>Assegnare ciascun ruolo di installazione esattamente a un solo dispositivo.</translation>
         </message>
         <message>
             <source>Select an unused FAT EFI System Partition on the selected disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["789cabc745c3662848bc8f9d0e9a327fa3febb6864301a8c65297cc8e101a5e9", "contextual:0f9b45402ee779263eca0c6e4423eef3bdd066db858574f8bbc3d142b7676ae6"]]</translatorcomment>
-            <translation>Seleziona una partizione FAT EFI inutilizzata sul disco selezionato.</translation>
+TolkTolk records: [["e1922bee19b28d64dd55f8e4274f1afd84c2dbeb41af4f7d109d3d21ad5e8b00", "contextual:094cbf4129cc8e079736c21bf195d2bd7816521741efd43f8e7c9ba9e949941c"]]</translatorcomment>
+            <translation>Seleziona una partizione FAT EFI non utilizzata sul disco selezionato.</translation>
         </message>
         <message>
             <source>A selected logical volume is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b8cb093ca34615cf33ef4121d7fa1ab967e328a8fd13bddd878b3c14ee573ebb", "contextual:d01d705d3ecf7a06516c7d69376b84d515326505e90c70dfd8a637fbcee12e6e"]]</translatorcomment>
-            <translation>Una volumen lógica selezionata non è disponibile.</translation>
+TolkTolk records: [["39215dccf989d6c0e4a86c0022b2e510b2479ed36a8bc60ada1c5bf85e04219f", "contextual:e6a2be32eacb1fcefce6aa374d4115805ca3336d5426022cd66e053cb5066812"]]</translatorcomment>
+            <translation>Un volume logico selezionato non è disponibile.</translation>
         </message>
         <message>
             <source>The selected device for %1 is too small or has an invalid size.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["73c0accbfce2d650e238c3a90afec394abd547511e27ed19e89c26d61eefabd7", "contextual:0e9ee11d684ec0a0ae4f5047a388f22be5525dc8e396cc39e155bc6bccfce5e6"]]</translatorcomment>
-            <translation>Il dispositivo selezionato per %1 è troppo piccolo o ha una dimensione invalida.</translation>
+TolkTolk records: [["76697c2c5ff40858395413444012088ac522400c6acdd5840907c0727df4f147", "contextual:adc4b89f91aeb1963665f314e5665504c2e2e1ecf05f1d094a8e631e04ef6a90"]]</translatorcomment>
+            <translation>Il dispositivo selezionato per %1 è troppo piccolo o ha una dimensione non valida.</translation>
         </message>
         <message>
             <source>Reuse the EFI filesystem without formatting it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d68bff76de3e1fa9bdcb5df15c7e0a5ac3b41ea339ee2acd04a1b1e673993dd", "contextual:34e18ea795dcf014c462b28c912d623149dff7b9510a240ea3215f753174e9b2"]]</translatorcomment>
-            <translation>Riproprio il file system EFI senza formattarlo.</translation>
+TolkTolk records: [["b7562897f36ec9c292013e7cddc1ed203c38e809abf5d1e7852fa6ab4d3a4168", "contextual:305531a96dc661eb86fba984147caa608b1d557da0ad974c73ee3b4ffeb8c23f"]]</translatorcomment>
+            <translation>Riutilizza il file system EFI senza formattarlo.</translation>
         </message>
         <message>
             <source>Format this existing logical volume; preserve the volume group.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4557cfbd242cb06e19a16b458a5ad218bc062610b49fbe2c55c51db6a3bffaa9", "contextual:45d576805e61297ad3b9db1558d14d2ea270a6c1b9e904a2effac287efbe3a7c"]]</translatorcomment>
-            <translation>Formatta questa volumen lógica esistente; preserva il gruppo di volumi.</translation>
+TolkTolk records: [["bc8db86e5d9308bbb61cc390a82fce9d303c79cb1cf089648f37b0f80d98361a", "contextual:6a2dff66fe7e2d56d437470cf0b38a1618025acf0c5951662f6b50a2723704e7"]]</translatorcomment>
+            <translation>Formatta questo volume logico esistente; preserva il gruppo di volumi.</translation>
         </message>
         <message>
             <source>Select an EFI System Partition and a root logical volume.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8a7a4f07a4f562a1ab9c31a11b8830bdbe99cfb35ea164b45aa9ae375aa2df0d", "contextual:a4d16a81997d74e1bac743c3cbd8eaf3ab49fadd2e5e9fc95c1e971c93567db2"]]</translatorcomment>
-            <translation>Scegli una partizione di sistema EFI e una volumen lógica radice.</translation>
+TolkTolk records: [["9fde4a13018c59e599010fc2899b9f4ca1a2ad8f964a5719d9783d9475608ac6", "contextual:adbf0b3f3656d2da60c9a59ce0d70a35977f7297ba90aebe52785849d33be1d4"]]</translatorcomment>
+            <translation>Scegli una partizione di sistema EFI e un volume logico radice.</translation>
         </message>
         <message>
             <source>The selected devices must provide at least 15.21 GiB of installation space.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3504597fe77421d8bc4d1eb2f920ecfdc3388e67d2028adf73f2e1c49fe7992f", "contextual:18a9ea8a46ef344f32f45e68640d7b14cdaa1d604b89f94fb22e1b5a6b19e1de"]]</translatorcomment>
+TolkTolk records: [["3504597fe77421d8bc4d1eb2f920ecfdc3388e67d2028adf73f2e1c49fe7992f", "contextual:ad11526ebd51f5509be516d2309f9e4059857f567528f2e402f44f310cf1aea4"]]</translatorcomment>
             <translation>I dispositivi selezionati devono fornire almeno 15,21 GiB di spazio per l’installazione.</translation>
         </message>
         <message>
             <source>The root logical volume is too small for directories kept on it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bb67fe08a3981cdd822abb316f2d84b21e7d43a88508c488075538a1709503b9", "contextual:8f4fd9f7851df2a82de86eeecc1babaa6d15a7290cabce396bfa32f2b4750dd1"]]</translatorcomment>
-            <translation>La volumen lógica radice è troppo piccola per contenere le directory.</translation>
+TolkTolk records: [["f332a7310d70f3368d4d2c7c771e13d371967cb451d941d8a814fd62ca5b7af3", "contextual:f00f2d94e2c0eb580b81d24370d70ffe5af6654fd8b35b68649c808a40dc1af0"]]</translatorcomment>
+            <translation>Il volume logico di root è troppo piccolo per contenere i directory che vi sono salvati.</translation>
         </message>
         <message>
             <source>Assign a swap logical volume only when volume swap is selected.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8aa8a758c20db809699e5b4640e73b826b4a297b1ed3115c7c8b9a6d73fc5bd7", "contextual:d20c023029ec0c43746e5c3d28861d29729f9fd7bca345efba20bb442bea9d02"]]</translatorcomment>
-            <translation>Assegna una volumen lógica di swap solo quando è selezionata la funzione di scambio di volumi.</translation>
+TolkTolk records: [["6c32df2e81a5153608acb20aaf0e50455413acc365f2a0bc7cb1f435e9e64c1f", "contextual:171e14c5ccece8ea427e3c659eb3d8fde39feed5f93d2171f1cb9a1fad198720"]]</translatorcomment>
+            <translation>Assegnare un volume logico di scambio solo quando è selezionata l’opzione di scambio di volume.</translation>
         </message>
         <message>
             <source>The suspend setting does not match the partitioning method.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["663574c6c67a74893373cee0e491cc9659c20a0711432ee759eb9c1be02e1698", "contextual:cd07c5002d1ad74e3323cb1af1eb6432eea5d45654ec8be892bad877b19b5d8f"]]</translatorcomment>
+TolkTolk records: [["663574c6c67a74893373cee0e491cc9659c20a0711432ee759eb9c1be02e1698", "contextual:37fe2b0afaf79bff5f422123cbef2439116269a0ff49f2972e78ff115bf2ecab"]]</translatorcomment>
             <translation>La configurazione di sospensione non corrisponde al metodo di partizionamento.</translation>
         </message>
         <message>
             <source>Open the partition editor and review the disk layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c1693bbb871e78b3f21a3a983bdc886b47c9458415fb95a0a73287e90a386ef6", "contextual:501e74c503bef33c45e24039e8a4df2651afab74afa39f3a184c9ac33d4cafff"]]</translatorcomment>
-            <translation>Aprire l’editor di partizioni e revisionare la disposizione del disco.</translation>
+TolkTolk records: [["6d1e600b228d43e19143e7ebbbffdca03f273704367b5b7cc77bcfd354dd8fe1", "contextual:cd0845f17ff1e04ac029ab875034a0e1ba6cc52b341eb274abbed800305aba47"]]</translatorcomment>
+            <translation>Apri l’editor di partizioni e esamina la disposizione del disco.</translation>
         </message>
         <message>
             <source>A new GPT table can contain only newly created partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["371bdaf094688928147ec1e79d36b3c29378501107ac5f52d12b98439cddbd47", "contextual:6536fd6db7bc5cb060389e75b3287a5eb763207dbd3f3fcba85c71ecec748530"]]</translatorcomment>
+TolkTolk records: [["371bdaf094688928147ec1e79d36b3c29378501107ac5f52d12b98439cddbd47", "contextual:1896c91f4a16be7ca61865839a84d057a3d0be1960cab99c66deae2c22501d0d"]]</translatorcomment>
             <translation>Una nuova tabella GPT può contenere solo partizioni appena create.</translation>
         </message>
         <message>
             <source>new manual partition preparation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["61659ea067f6b06c033744466110b91d0733a89dacbe51dd426f567c59df5313", "contextual:9aacde2f3df7cd93b7a39fca65e95aaef529be3a0fa67fec1ec2e85af8e0cd2e"]]</translatorcomment>
-            <translation>Preparazione di una nuova partizione manuale.</translation>
+TolkTolk records: [["068558b12e337ebb36ec182cc7244c123fd134cc140422548d189bcbeaf8211f", "contextual:ba4c0696e66a978167d6e88052b6bfbce080d8f7243a18f7f5ff7b36bf8fd4af"]]</translatorcomment>
+            <translation>Nuova preparazione della partizione manuale</translation>
         </message>
         <message>
             <source>The manual partition layout contains a malformed entry.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fe585fa0bd9e0b4c98879cd6663bc772eb6e030802a4d396ed560bd0006d1db6", "contextual:b1480a9002ce9c19e3050273e8543bf4ba7a2884e15b8277bc29f2182c67572b"]]</translatorcomment>
-            <translation>La configurazione della partizione manuale contiene un’entrata non corretta.</translation>
+TolkTolk records: [["058c8c30c70be44c0bb85b2fa78f4c6e300e78c2475e8f4ee48a593d94771fbd", "contextual:4c6c3e957fc0edf814c4625d1968accc76d33e249df695b5527e2648dbf9024e"]]</translatorcomment>
+            <translation>La configurazione manuale della partizione contiene un elemento non valido.</translation>
         </message>
         <message>
             <source>A manual partition contains malformed properties.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dd0a7dbad6cfb9e943e89410cb9a8033709b64179d5bc7321604023a3107abfc", "contextual:6811650afbec757b56054ea25a8abbe231d2172ccc4b673b86217fa362a8aa3f"]]</translatorcomment>
+TolkTolk records: [["dd0a7dbad6cfb9e943e89410cb9a8033709b64179d5bc7321604023a3107abfc", "contextual:a2dfe48e6e4de8d30ad5362eac8036dab9ac875f864d1953af2742f7d2e5b05d"]]</translatorcomment>
             <translation>Una partizione manuale contiene proprietà non valide.</translation>
         </message>
         <message>
             <source>/etc must be part of the root filesystem.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2b6c76e5e6e17bd2447fd18517168906a1bf03e04abea56a2c4038b3e36e86c0", "contextual:b5ed17fb6602c4577ccbc0722d547135d64b5b3774f6b23816dedb8ca7036370"]]</translatorcomment>
+TolkTolk records: [["2b6c76e5e6e17bd2447fd18517168906a1bf03e04abea56a2c4038b3e36e86c0", "contextual:4606680fc3b00705e27a971e3b9958c96ed29b07516aa9b41d32f780613df6ce"]]</translatorcomment>
             <translation>/etc deve far parte del file system radice.</translation>
         </message>
         <message>
             <source>The manual partition layout contains an unsupported operation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5e1c75a2bb8653d9f4eaf9fde287b06491f2d837cc7b85874c3440a7a2909caa", "contextual:a4c7951ce3374d78c30ec95b6f054b3b200475ecaaaf2036c0752a4105b31cd9"]]</translatorcomment>
-            <translation>La configurazione della partizione manuale contiene un’operazione non supportata.</translation>
+TolkTolk records: [["498157ae2afa6314a98b066135daf443899c52c3b8f766e0ee3e5fd1deb7da0c", "contextual:c109583766e5a9a9cc42289f5fbf6f817aa986b9d6cf7059ff69fa36c8400b89"]]</translatorcomment>
+            <translation>La configurazione manuale delle partizioni contiene un’operazione non supportata.</translation>
         </message>
         <message>
             <source>The GPT partition table changed after the editor was opened.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fa33d8ef93c1c153017a8d13cb94a20970db90b2d406de2975fda4f309d29d90", "contextual:0ac1ca4fe2b5cb0bcb1508419ca6a9761a0b6ea9c0eb4d660d07d5f8b7d6da85"]]</translatorcomment>
-            <translation>La tabella delle partizioni GPT è stata modificata dopo l’apertura dell’editor.</translation>
+TolkTolk records: [["5081c67e62ac26e11da3bf8af1627b26a48918a5b94f512cc6e2d3df1fb1d0ff", "contextual:010b7a185b307e4949b36d5af460c4781f11272a223759c0f545f4a4927e6863"]]</translatorcomment>
+            <translation>La tabella di partizioni GPT è cambiata dopo l’apertura dell’editor.</translation>
         </message>
         <message>
             <source>A manual partition has an invalid device number.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["678ee22eae80f8a9371e0cbf7e341cc271c82ed55c0b5cf24defe25006057c95", "contextual:49aa70d71d86473dc7cd4917df32edd22c02554923e620986be3c8fd3f7cc7fe"]]</translatorcomment>
+TolkTolk records: [["678ee22eae80f8a9371e0cbf7e341cc271c82ed55c0b5cf24defe25006057c95", "contextual:135747ee920f34cd3f70492f3436d818442ae04015d0fa685bbac163413e9849"]]</translatorcomment>
             <translation>Una partizione manuale ha un numero di dispositivo invalido.</translation>
         </message>
         <message>
             <source>A new partition conflicts with an existing device.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5e55afbffc2072f8a054a1127404f633c1e9f4937ee0c69bb46a2a0ea4440077", "contextual:62177e22942dda4d1f03ebc1d95d209ed8b3cd5a93ffe1738c80c1ff1eef7d52"]]</translatorcomment>
-            <translation>Una nuova partizione conflitta con una partizione esistente.</translation>
+TolkTolk records: [["6a05da44363fc66f41f241784e746f55ec9b3dd5f84041fd788866b0c032f18d", "contextual:b8cf4acdcf46360170a9600d2dc0502c85e3896c9fe32e6d6f6aef7cded14fee"]]</translatorcomment>
+            <translation>Una nuova partizione entra in conflitto con un dispositivo esistente.</translation>
         </message>
         <message>
             <source>An existing partition changed after the editor was opened.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fa4a85c89ff24a1684e96ffe38699e6f465c9cfc5a8b78d1b36678130fe55abc", "contextual:6a75b277370faf43a01e3b0c9505fa8d9639d4e057749a9e6449c161cd51a439"]]</translatorcomment>
+TolkTolk records: [["fa4a85c89ff24a1684e96ffe38699e6f465c9cfc5a8b78d1b36678130fe55abc", "contextual:8f50d7f010dda5872bd9f6bbb08054ee2d7ec662a293bed0116475e080e4c994"]]</translatorcomment>
             <translation>Una partizione esistente è stata modificata dopo l’apertura dell’editor.</translation>
         </message>
         <message>
             <source>Keeping a partition must preserve its label and GPT type.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dd2571cfb9719722d2342138a10e513a44c7025d0561b7893379d02b50f65a3a", "contextual:f0cb98937d571ac043ff6afc5d27f3f715858a4540a0deae574e6c802493f03b"]]</translatorcomment>
-            <translation>Mantenere una partizione richiede di preservarne l’etichetta e il tipo GPT.</translation>
+TolkTolk records: [["28f88c41c63ff922ae45128b1243edf4a579bb511e24a14715cb66bfa899361b", "contextual:b65890e1d25bfbe8b65cf63c0b8c4f12917cc558e1c5416230ba91ec428c7853"]]</translatorcomment>
+            <translation>Mantenere una partizione significa conservarne l’etichetta e il tipo GPT.</translation>
         </message>
         <message>
             <source>A partition with changed geometry must be marked for resizing or moving.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["04af0009ced08978fa6e540c7ab445f36180db4e6b52e201dc4ff9f061b4919a", "contextual:b592cea418bc5eae6612a583c45299cf680b4175e8d8b81063294ab0e9f07603"]]</translatorcomment>
-            <translation>Una partizione la cui geometria è stata modificata deve essere contrassegnata per la ridimensione o il spostamento.</translation>
+TolkTolk records: [["cd0ec582da79cc9b15ce119cfab9803b1a7c2fe8c1ddd42c75603f68793b7a98", "contextual:d33173ebde35de815d0272de166e49a6c59105cda412a3393d92d8a339a3f877"]]</translatorcomment>
+            <translation>Una partizione la cui geometria è stata modificata deve essere contrassegnata per essere ridimensionata o spostata.</translation>
         </message>
         <message>
             <source>A manual partition has invalid GPT geometry.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bebb58a42447c05926f675ca36a2cadaea9fe0af6dabd0d60b089e364482e1bd", "contextual:f32b9c7cb54a641105aa470b874a883c388e93d93782941ec6f8a3ed40ae747e"]]</translatorcomment>
-            <translation>Una partizione manuale ha una geometria GPT invalida.</translation>
+TolkTolk records: [["5b1e79962bb0983455349aeecdcd60a3e6707db40fe436c8b077f91425e0e4b4", "contextual:64f76d4769c175d419e35e2ec7da88547904ff29f9a8f239fde9515b58ec76f3"]]</translatorcomment>
+            <translation>Una partizione manuale presenta una geometria GPT non valida.</translation>
         </message>
         <message>
             <source>Partition labels may contain up to 36 letters, digits, spaces, dots, dashes, or underscores.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["739fda3c684d9741c3bbda875906ff09f65659b43ff03b18b8aeda2d318e3742", "contextual:43c31aab2a3abdf51e7770bb82a63d96ef0d6d6539990921885ea0644becfc70"]]</translatorcomment>
-            <translation>Le etichette delle partizioni possono contenere fino a 36 lettere, cifre, spazi, punti, trattini o underscore.</translation>
+TolkTolk records: [["17f5ec3555726c55f33da4bdc4aec951617b124c80a7d7d002638d8e556826cb", "contextual:707464f2db52ab2f186442c8973f1e2a0fad308fbd9f52832e75a29aafa4129f"]]</translatorcomment>
+            <translation>I nomi delle partizioni possono contenere fino a 36 lettere, cifre, spazi, punti, trattini o underscore.</translation>
         </message>
         <message>
             <source>New partitions must use a supported GPT partition type.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0333fefc9f9b33ed01705f33f318de0fbf1610e8fd47480ae430e6a0212e58eb", "contextual:415b77cb06dc3096e8c09b2b9cd92a800c84a08718ea2a235482524362f114c0"]]</translatorcomment>
+TolkTolk records: [["0333fefc9f9b33ed01705f33f318de0fbf1610e8fd47480ae430e6a0212e58eb", "contextual:ae304857dd2a27a44e4877ad0333ab7e1737286175404039ba36b6315d1baa15"]]</translatorcomment>
             <translation>Le nuove partizioni devono utilizzare un tipo di partizione GPT supportato.</translation>
         </message>
         <message>
             <source>Only partitions assigned to Nitrux can be formatted or encrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b9b81086a4bae8cb57b910a0d144642af6bab32cdc8e2b6a157e9b925047f349", "contextual:10d6b37299040147a202df906362d34c2386039465a110ea33fa095d31773fd2"]]</translatorcomment>
+TolkTolk records: [["b9b81086a4bae8cb57b910a0d144642af6bab32cdc8e2b6a157e9b925047f349", "contextual:c0eeb52adc9547387ab44b08d7701ea1521efe8b6596bd4661c3359f2bc44cee"]]</translatorcomment>
             <translation>Solo le partizioni assegnate a Nitrux possono essere formattate o crittografate.</translation>
         </message>
         <message>
             <source>Moving %1 without formatting is unsupported; its boot-sector offsets require filesystem-specific handling.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c0358a43ca10ed526baff38e88a09ae654ec51187a215bb823f4237888a6717f", "contextual:8aea7f5b8dabc42479a0478af524e85c8d1e05d540670e21a78acecb1a5217b8"]]</translatorcomment>
-            <translation>Non è possibile spostare una partizione %1 senza formattarla; gli offset del suo settore di avvio richiedono un trattamento specifico per il tipo di file system.</translation>
+TolkTolk records: [["0fc61d2b154f43cedd85363abcbc57ec2f43a0c658270eaa43f3ba45753c115b", "contextual:6fe3e27bc9e1727ab9902664b08f34a991af266532bf5ce5a81919a379718933"]]</translatorcomment>
+            <translation>Il movimento di %1 senza formattazione non è supportato; i suoi offset del settore di avvio richiedono un trattamento specifico per il file system utilizzato.</translation>
         </message>
         <message>
             <source>Squiddy cannot move or resize the existing %1 filesystem.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c0cf03ccacdce821e7f276d2f2dc324b954bb43a9839530fa0f43bc18efbceac", "contextual:3bc261aaf499a7b4d7f05e7a47dc2e0d4f96bc74c9532d0c768cb22ace8bd954"]]</translatorcomment>
-            <translation>Squiddy non può spostare o modificare le dimensioni del file system %1 esistente.</translation>
+TolkTolk records: [["a2fe33f6896281fc0b7496127f7468c0460d6817b42c54bb0c8276982eb1b5c6", "contextual:08b04596bc6a03abe496985fbf6ac353454866419938d401629ffea1d8c7ceb5"]]</translatorcomment>
+            <translation>Squiddy non può spostare o ridimensionare il file system esistente %1.</translation>
         </message>
         <message>
             <source>A resized swap partition must be reformatted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b8d8d6f2add214074502743c4cc6fd72971b6748d5642854a9d9a1caa6e164d1", "contextual:7c2a19de18e3cb0d6972c83737249575244b8924cc60a4cf351f861d49b453a9"]]</translatorcomment>
+TolkTolk records: [["b8d8d6f2add214074502743c4cc6fd72971b6748d5642854a9d9a1caa6e164d1", "contextual:ae976b8904a80fc0a3ff09e8f50a315f431a53a38454a10350e325945de9791f"]]</translatorcomment>
             <translation>Una partizione swap ridimensionata deve essere riformattata.</translation>
         </message>
         <message>
             <source>Squiddy supports moving and growing %1, but not shrinking it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4db83993a4170acd6caa4bdee63e41c5f00e7680fe93664c46f8594006e69b99", "contextual:cef4272eca1c31dd67261edb2ca29bc983782767ccd2dcb4f9d23dd754302dda"]]</translatorcomment>
-            <translation>Squiddy supporta lo spostamento e l’aggrandimento del file system %1, ma non la sua riduzione.</translation>
+TolkTolk records: [["f057f5ad2e373eba279ae8bb684d28be52fa3c63fd5ebc2c0c460ec66f72b882", "contextual:1d5f13ac4cf3cba3d6d7c8bce5b17c73a10cab2caee73c369a132b7da168d5fa"]]</translatorcomment>
+            <translation>Squiddy consente di spostare e aumentare le dimensioni della partizione %1, ma non di ridurnele.</translation>
         </message>
         <message>
             <source>ext filesystem resizing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["69111d023cf5ed539dcd6c7c4b94874df73875bd61e700f3b0418181a488119e", "contextual:ff84bec2838d386ae3da620494f0ef8d0e6803c8f223becac0d7c64402317920"]]</translatorcomment>
-            <translation>Modifica delle dimensioni di un file system ext.</translation>
+TolkTolk records: [["73a085dfd33cccd3c93804b496b0c2558671d8944800729a569b0f5e70096ca9", "contextual:591ba2b0bae12586ede2f57374b6523bbed808cbdacd52b5e625aa7788d30871"]]</translatorcomment>
+            <translation>Ridimensionamento del file system esterno</translation>
         </message>
         <message>
             <source>Btrfs filesystem resizing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["55a6d250ba86c20b068e403a979d46d14b7064b3ce6653f40a08fbfee08d72fa", "contextual:fced966e743c1d9715a87ddd6deaeee22735f21afc9f0ba2302f88f56dc5749f"]]</translatorcomment>
-            <translation>Modifica delle dimensioni di un file system Btrfs.</translation>
+TolkTolk records: [["0f08fc4780626224708aee98e47592b7ca9f075823bb04c5ae437ca58a90c899", "contextual:a515f0b97db5be275deedcf24a8e2e89692ec928b25f01f42215466656ff6eb5"]]</translatorcomment>
+            <translation>Ridimensionamento del file system Btrfs</translation>
         </message>
         <message>
             <source>NTFS filesystem resizing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1287e52d197912a31a1547c51c8ae6b2a73d92e3e2847c47869193ccecac62b0", "contextual:b415cb95466b696e37e71a07adb5d0114438796f67aa6d6caa0edbf8a8be5faa"]]</translatorcomment>
+TolkTolk records: [["1287e52d197912a31a1547c51c8ae6b2a73d92e3e2847c47869193ccecac62b0", "contextual:c0ba33498c1f54a9f07c49255f6e7ada73628e7a4e6779e2ba83678ecea5ef71"]]</translatorcomment>
             <translation>Ridimensionamento del file system NTFS</translation>
         </message>
         <message>
             <source>FAT filesystem resizing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["31b8de50c5e3656e4a6ebf6ea7d4668849c82348eefdeb1f60f3f295b4422cac", "contextual:f4b739988487940d8c24e7430bb62a9b3a67c2ec1864bef3eb55276591242437"]]</translatorcomment>
-            <translation>Ridimensionamento del file system FAT</translation>
+TolkTolk records: [["cfd2093616f517c785a5d6ef9c3821b2a8d0db1f043485b7063e087fa338037a", "contextual:93da8e340ba3250ce1b29d4f8222d545b83095cf9ce8149e3628d6fcc1bdb722"]]</translatorcomment>
+            <translation>Agrandimento del file system FAT</translation>
         </message>
         <message>
             <source>F2FS filesystem checking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d1c656a4cec04037ec178af1c9b931717437cd5b00698dfab364d84feb68549e", "contextual:9d79e87544560e2fd5830198f4e82cb17eb77b503fcbe9325b28603a6beea19c"]]</translatorcomment>
+TolkTolk records: [["d1c656a4cec04037ec178af1c9b931717437cd5b00698dfab364d84feb68549e", "contextual:489e4d9ad8f6d62b0a71d4746bd11231c5745e59e4993c727c749e004bbdc431"]]</translatorcomment>
             <translation>Verifica del file system F2FS</translation>
         </message>
         <message>
             <source>F2FS filesystem growth</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["deb2d4c9bececff348141d6b6be73376cab4c41e8b4b0b8f036f1fd6d773ee59", "contextual:b178fcd75c511761774a4210c5ebcb4aba338c375d26995023fe93a39bd37c94"]]</translatorcomment>
-            <translation>Aumento della capacità del file system F2FS</translation>
+TolkTolk records: [["a5541277a2cfbdd3f743fed3a3f26c6ac3fa6a17f8ad628da84f51116ebb6684", "contextual:0e783ba012a06d16bd592bb75275b3e48e1fde9bbfcde0a608e0ba5a7053ec63"]]</translatorcomment>
+            <translation>Crescita del file system F2FS</translation>
         </message>
         <message>
             <source>XFS filesystem growth</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8be6987a93505d7f511b8ef3a96283ad0b6c5316bd454f87168938b4a1a1cadd", "contextual:47212f11edd462a2acc87937b5849e4a30728145acb0bb511c9560ca1ab59060"]]</translatorcomment>
-            <translation>Aumento della capacità del file system XFS</translation>
+TolkTolk records: [["f0270fe87b67b912d443f6c2edc72e7d604a39600a324113e54a6a720b28f753", "contextual:2f580dda4720621968023d5083063d83726908f9b0fb55b8f222b85628b4f7e6"]]</translatorcomment>
+            <translation>Crescita del file system XFS</translation>
         </message>
         <message>
             <source>Every existing partition must be kept, resized, or explicitly removed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5025f7cc57954fe0878b639612418708465e450278999b4bb0859d37c0d5780a", "contextual:11f063476e1a2fa42602c6c315079c3cd9e22ff20f1c3cbc41bdefa40cef795a"]]</translatorcomment>
-            <translation>È necessario mantenere, ridimensionare o rimuovere esplicitamente tutte le partizioni esistenti.</translation>
+TolkTolk records: [["707313dbfee4a76e03efadde5f8368afa05c59f31e19674838d43def0cfdf895", "contextual:2475afdad23da4f48d644d14860015e401f8400811c39f620bb0556cfa1e1dec"]]</translatorcomment>
+            <translation>Ogni partizione esistente deve essere mantenuta, ridimensionata o rimossa esplicitamente.</translation>
         </message>
         <message>
             <source>Manual partitions overlap.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0cb0f338e91d4586913a92f471994529db4f6be62bf81a3fe76681457f57b9d4", "contextual:7db57439dd0204837d41ead1dd56d36495a111ecc509b9485c1c6f73dd2205f2"]]</translatorcomment>
+TolkTolk records: [["0cb0f338e91d4586913a92f471994529db4f6be62bf81a3fe76681457f57b9d4", "contextual:282632091ec698ee7c5e1a053901711ba112059e5f1d5ec2a29a2a707e71805f"]]</translatorcomment>
             <translation>Le partizioni manuali si sovrappongono.</translation>
         </message>
         <message>
             <source>The kept partitions cannot be moved without overwriting other kept data. Free temporary space or stage separate moves.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4a1c9c1f41b828268abdd7ba6c0f588abec806c97cd98ff1a625f22aa6f3c753", "contextual:e0a1664cda66c5bdf375783c29bf5bf4b1b0d13bdc2d4507cc26a86a8dfa7833"]]</translatorcomment>
-            <translation>Le partizioni mantenute non possono essere spostate senza sovrascrivere altri dati mantenuti. Liberare spazio temporaneo o eseguire spostamenti in fasi.</translation>
+TolkTolk records: [["666c85114997009e896311430c9da37508a471db9d9dd4683159cd52bf38b288", "contextual:c556943c29db693d95fdcabdc7df2638c813073eeea42951757a35f24019797a"]]</translatorcomment>
+            <translation>Le partizioni mantenute non possono essere spostate senza sovrascrivere altri dati conservati. Liberare spazio temporaneo o eseguire le operazioni in fasi separate.</translation>
         </message>
         <message>
             <source>Could not verify partition-moving support in sfdisk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c596c96e736342a8ba920b83791a3b8e480ce6ca8b3d1a888ae14b6477a84949", "contextual:9acb8a31a07be96220338f43829c511e1d253daa28ced76d0a3c4cbea01dd901"]]</translatorcomment>
+TolkTolk records: [["c596c96e736342a8ba920b83791a3b8e480ce6ca8b3d1a888ae14b6477a84949", "contextual:e6921f6a7054469f2724da7e736231cc4523cb47a0511f650ab9275273ff7ff5"]]</translatorcomment>
             <translation>Non è stato possibile verificare la compatibilità di sfdisk con le operazioni di spostamento delle partizioni.</translation>
         </message>
         <message>
             <source>The installed sfdisk does not support moving partition data safely.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bf8c43f5d0e5136567c7a5121acb365de1465c60e4a3268f0a796c8a059a31e2", "contextual:ecd3c1308c415b5605d0a8a6609b912e449b7401f2b92f9d5ea32fbd45dc5974"]]</translatorcomment>
-            <translation>La versione installata di sfdisk non supporta il trasferimento sicuro dei dati delle partizioni.</translation>
+TolkTolk records: [["472d62b530e48cfbfc734a95a9ee52ae2c2e56d47c4e5074bef8a7ecc568ceee", "contextual:ba9af17d57a9e6d9dad695edc1fc84365b8aae644bfab6599d5fff870f768c52"]]</translatorcomment>
+            <translation>Il sfdisk installato non supporta il movimento sicuro dei dati delle partizioni.</translation>
         </message>
         <message>
             <source>Each selected partition must have a unique supported use.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e935597f0f41a46c43f5852ebdf80354655bcdb0effd368072365e33896ea25c", "contextual:476f213ea8038e6ecec21c7d300d412e2e04c95c9092887a772dbb58a89e2864"]]</translatorcomment>
-            <translation>Ogni partizione selezionata deve avere un utilizzo specifico e unico.</translation>
+TolkTolk records: [["030a62f9ee41ab5fa82843ad7ee9b05482f1ccbe30c64bea4fac885495318ca4", "contextual:5ff62dfa883690b5520fbcb1accc99c400693cf78f80c78e5fd983d5c9615b0d"]]</translatorcomment>
+            <translation>Ogni partizione selezionata deve avere un utilizzo supportato unico.</translation>
         </message>
         <message>
             <source>Partition %1 changed after the editor was opened.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e2837d5c79b9e6659a08e01c0bcad8dd887fba7c30b118486ad444afa06c1508", "contextual:8b3491a5175827d2881fae731f746c0f1f414fe14d50d05f31c53d9521f72e24"]]</translatorcomment>
-            <translation>Dopo l’apertura dell’editor, la configurazione della partizione %1 è cambiata.</translation>
+TolkTolk records: [["552b1f6618a70f4c8f3d4837674ba703f139edcb45dda57326a90f0f6a36c3ce", "contextual:72aa2ed295c4b5cb57fb771ca834b8fa5ea33f07d22aaaa89b03e5b40c85462a"]]</translatorcomment>
+            <translation>La partizione %1 è stata modificata dopo l’apertura dell’editor.</translation>
         </message>
         <message>
             <source>A selected partition does not belong to the approved layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b2a08813cf1c22840939673024198679ccc89a60466fbd7cf80cc5bd1b33dc84", "contextual:a56de2e40a4850de80481e190fcdab610074b74bc10e7e4829270bbf444f39e2"]]</translatorcomment>
-            <translation>La partizione selezionata non fa parte della disposizione approvata del sistema.</translation>
+TolkTolk records: [["3f70a6d8be70286162dfbd8d5aadd881012673d0e851547e39116b4e3e92dc97", "contextual:10018f0db3a185da9f0ff995ca4809e59580cb994be35e6e1ae71fc815a4e90c"]]</translatorcomment>
+            <translation>Una partizione selezionata non fa parte della disposizione approvata.</translation>
         </message>
         <message>
             <source>The GPT partition type does not match the selected use for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fb0e559ef0e62c5e14cc199d0797d76a2f12739dbf2233ee40a86574f30fd36b", "contextual:9226b51aab01e7dd0df6df30d74b109291ec44b7107c3ba8e28ce007edac903a"]]</translatorcomment>
+TolkTolk records: [["fb0e559ef0e62c5e14cc199d0797d76a2f12739dbf2233ee40a86574f30fd36b", "contextual:6362a25c50a5cb0fd6060263c2838deb7966e8959aa218de72fbfe9048c3c916"]]</translatorcomment>
             <translation>Il tipo di partizione GPT non corrisponde all’uso selezionato per %1.</translation>
         </message>
         <message>
             <source>The selected %1 partition is too small.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["92a6676a47dfecf7de262496527d29181a07ab076ade117eab652668d81940e3", "contextual:78208538e63623fa487b32b7b340ad02ce5b3e5f487df11dd1a422804cfd84aa"]]</translatorcomment>
+TolkTolk records: [["92a6676a47dfecf7de262496527d29181a07ab076ade117eab652668d81940e3", "contextual:124e3aff2cbb641e397cd27021d597073e6a8fd6f4a934dac423e007fc1b30c2"]]</translatorcomment>
             <translation>La partizione selezionata %1 è troppo piccola.</translation>
         </message>
         <message>
             <source>Keeping %1 for %2 requires an existing, unencrypted %3 filesystem.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["09a76d50b92c0afb58cb55df32d81ce7ac169fa6748ca2fad3c18f083f947ba6", "contextual:e6e85ca634b1dddc5a5cf0c1994402f48548fcd7cd1a8ad7158bc1c0f4a25eea"]]</translatorcomment>
+TolkTolk records: [["09a76d50b92c0afb58cb55df32d81ce7ac169fa6748ca2fad3c18f083f947ba6", "contextual:752a96282c062a0cbf51c185d82cb2d85839acec56d3c0d9ca694bb35c04708a"]]</translatorcomment>
             <translation>Per mantenere %1 per %2, è necessario disporre di un file system esistente e non crittografato di tipo %3.</translation>
         </message>
         <message>
             <source>Keep encryption enabled for the selected LUKS partition %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ee2225ad9d270a10a7d4fdac02373497fc2745173d0445f5af902899a2fb3538", "contextual:8ed1f497333534d37d5694e795278c367df68e1c6b2733b2e11885718e5ed74a"]]</translatorcomment>
-            <translation>Mantieni l’attivazione della crittografia per la partizione LUKS selezionata %1.</translation>
+TolkTolk records: [["cba33238fa663bf2e28cd70f5cfce4db990d55e7263bdc3962ac9793988359c9", "contextual:413ed5b3f47bcd7f0da7a788b30bc217413bbc766413d0bb9eb1df18d9905d02"]]</translatorcomment>
+            <translation>Mantieni attiva la crittografia per la partizione LUKS selezionata %1.</translation>
         </message>
         <message>
             <source>A selected partition number is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["06b424c819235601fb9e3fdff009e078a6b39fa94c3c88f6915961852f7db5c4", "contextual:f88a5d914d1a2a8beaa27098d9729414bcb14bb14f138713a04983629031c96d"]]</translatorcomment>
-            <translation>Il numero di partizione selezionato è invalido.</translation>
+TolkTolk records: [["c0bc7a9fee8d0cb41b4bdc5e55b6609e89f4c37784bbd24134ec1b1b46ceb94a", "contextual:368d4442f561e3a4f0bd8ceb696dc99a31a36ea3e593d916145969e0d0a18807"]]</translatorcomment>
+            <translation>Un numero di partizione selezionato non è valido.</translation>
         </message>
         <message>
             <source>Keep the existing filesystem and label; install files without formatting.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2f5de650b7866810a9e87473f72a6e299163070be9b11cbfd85c5a520fcbfd39", "contextual:17890fc51ddc7e7278182bcd566ac31454748ba4b5e72690dd52f7747e0268f7"]]</translatorcomment>
-            <translation>Mantiene il file system e l’etichetta esistenti; installa i file senza formattazione.</translation>
+TolkTolk records: [["aae5a7ff30d23aa4eecd39e212a94bf6917acd66ed8f2473a600fcda7e98d898", "contextual:5bdb36895d06075f22fd37947505211792cc4d460cb75fc76e0480bf003554cb"]]</translatorcomment>
+            <translation>Mantieni il file system e l’etichetta esistenti; installa i file senza formattarli.</translation>
         </message>
         <message>
             <source>Choose a partition for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7079c25bfd98d090ee5625d65982be792685f879cfca4e9a902445c3244516ca", "contextual:cf3c687b40096450ddb19df15fd45d4b6bbed13f45eabe8663accc2a319baa23"]]</translatorcomment>
+TolkTolk records: [["7079c25bfd98d090ee5625d65982be792685f879cfca4e9a902445c3244516ca", "contextual:3506941fd6e481397823f377e1a3341898d36c9610fd57b5129f18a5d0653411"]]</translatorcomment>
             <translation>Scegli una partizione per %1.</translation>
         </message>
         <message>
             <source>The root partition is too small for directories kept on it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7b1a0c2de8d118642511b889fe229e606ef12227c63eee9165f564f048636f2f", "contextual:451c456a2f6dc20e11675b3545367c81d1d44a2a67056fd1f83c9567a2ee0e98"]]</translatorcomment>
-            <translation>La partizione radice è troppo piccola per contenere le directory.</translation>
+TolkTolk records: [["68405383cc6c7e89d4d334e106bde4ccdfb1e80f6f997e1cbbdbd772ff25b2eb", "contextual:444ddfca2112a9d033ac2fce6ea38522c8299dc6a4edf5c032d043166e779177"]]</translatorcomment>
+            <translation>La partizione radice è troppo piccola per contenere i directory su di essa.</translation>
         </message>
         <message>
             <source>Choose a partition for swap or select file or no swap.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["53f8a3732c64eae3aebbc4cac93b91ad137494e7ecefd731a209498dc0c93894", "contextual:09e63e8d762e90e93afaa605c7083c292aeaeb1da289e089a0a9a31876907b7a"]]</translatorcomment>
-            <translation>Scegli una partizione per lo swap o seleziona un file o nessuno swap.</translation>
+TolkTolk records: [["0f559e223fe0861f8f2dd787ae8c5f77eaf29aeaeb9c56f368b0d71e252bf720", "contextual:0d02d76c2f1ff074b7cac724342bb9400ee53d198fc99227e0f949842e5ce1cf"]]</translatorcomment>
+            <translation>Scegli una partizione per lo swap o seleziona un file, oppure disattiva lo swap.</translation>
         </message>
         <message>
             <source>The selected swap partition is too small for this swap setting.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f098afe797b7c07889d17a65b3b363e51aa7b2c178e128eb3079364bc93d67a1", "contextual:6777f882154372c8120f23a1b64bee7e090539091ee718fa0b55f02b9d14188f"]]</translatorcomment>
-            <translation>La partizione swap selezionata è troppo piccola per questa impostazione dello swap.</translation>
+TolkTolk records: [["43492e53538b60417f319b51427dbcf1d0c642ea617d39472f9b80961866dbc6", "contextual:3dea02abe6d8a97f33259dd5e0023c2641673fd562ce953866dac28addbed45d"]]</translatorcomment>
+            <translation>La partizione di scambio selezionata è troppo piccola per questa impostazione di scambio.</translation>
         </message>
         <message>
             <source>The selected swap partition does not match the swap setting.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4fa6bf6b1fa8148a17553d5fa2cd46a97acd104ddaae5b93e1a57525c43e4d4", "contextual:4ec50305563181be61cca295db9c801a1e976df9bb5c390958d047fdfad141e9"]]</translatorcomment>
-            <translation>La partizione swap selezionata non corrisponde all’impostazione dello swap.</translation>
+TolkTolk records: [["3e9a4df85fca2cb9b426e6e4be71955a4339a221f0ecd9972168c9a548d067a9", "contextual:62c16998153158fe1c024b6ceec9ca0f29c1be5aaae7a3883c711e1965c6890c"]]</translatorcomment>
+            <translation>La partizione swap selezionata non corrisponde alle impostazioni configurate.</translation>
         </message>
         <message>
             <source>The partitioning mode is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b5774934636259df77f7240966f469b1312cc993ed3227fd5bae7490c5516571", "contextual:35fc9a9f505618ab6d82ac87c004d11a4be72a940c3192a81e3a658c035ae4fe"]]</translatorcomment>
+TolkTolk records: [["b5774934636259df77f7240966f469b1312cc993ed3227fd5bae7490c5516571", "contextual:035d462da019c62eec0f90a4cff9579c0204f88f3f50b7c33812fec00654b774"]]</translatorcomment>
             <translation>Il modo di partizionamento non è valido.</translation>
         </message>
         <message>
             <source>LVM creation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["946f83a9155a5cfc1c69d0013d44258e5f52b7b8e2052da1bb98ac40aeb97733", "contextual:f0499760d0dcd0cd683c24205290b04b52a04995d437ebe5f3d26c1b05c4d5b6"]]</translatorcomment>
+TolkTolk records: [["946f83a9155a5cfc1c69d0013d44258e5f52b7b8e2052da1bb98ac40aeb97733", "contextual:2d8ce68dbbe44282dfd92490e05fb42d768c98761fadfd2e209d88f2c508c168"]]</translatorcomment>
             <translation>Creazione di LVM</translation>
         </message>
         <message>
             <source>LVM physical-volume preparation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c2fc5625ca4f8ea37879f5ea90f09f4f96f5e8d88493dda4d4d20aa9dd8267ef", "contextual:e85d463ce0517e0a134ec7b6448900ac2678a8cb9ff19c2a29fb470d0a03f34f"]]</translatorcomment>
-            <translation>Preparazione del volume fisico LVM</translation>
+TolkTolk records: [["5f9b2033be5ee29ed8df2550fe898f5c9c171b56d36e13419dac181fc5c1d600", "contextual:c17b9894ada4e1f43c123f0ab48ab4a2b7767f0f857128f69c67da6e7128bb6b"]]</translatorcomment>
+            <translation>Preparazione del volume fisico per LVM</translation>
         </message>
         <message>
             <source>The disk is too small for LVM metadata.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["27b5688c782d9c8fbc70b72c3e72e11e22ccc95a9385761abe001ef9a50ea99f", "contextual:0fd2154ac0385492747ebf5ffd5f4c87f90037fe13e43d0b213dd1fb07d7bd0f"]]</translatorcomment>
-            <translation>Il disco è troppo piccolo per i metadati LVM</translation>
+TolkTolk records: [["a6e18bc29f44efeb6c4f3f0c3fbb913a5c1a642b6da3d620a767dea656a038da", "contextual:39804e0fb674ca3cef6a2cf98efc9d7fe0a9b69fbab4ec95b7f2f3fb61a95a0e"]]</translatorcomment>
+            <translation>Il disco è troppo piccolo per i metadati LVM.</translation>
         </message>
         <message>
             <source>Sharing a disk requires an existing GPT partition table.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ff538aa89e83b73ccc77a3307e0370e96766b7dba9ea838a9068927e55219cf2", "contextual:c5b0c93ed6ccc52535bc79e4762cb7011bdbf612f72299a2ca274e3c4a20dd2e"]]</translatorcomment>
-            <translation>Per condividere un disco è necessaria una tabella di partizionamento GPT esistente</translation>
+TolkTolk records: [["6c74fb24ac61a50df6507802602ada26368bd4778fa123d8efb8d28874e1cb98", "contextual:fd75f5ff9df876012a8c6ee7a150912b858bcdee113ce41c70cd47d9a7eda81e"]]</translatorcomment>
+            <translation>Per condividere un disco, è necessaria una tabella di partizioni GPT esistente.</translation>
         </message>
         <message>
             <source>The selected space or partition changed during preflight.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9d7a6d962a35dedd47222f890a7b5da501dbe9872633d3a9c5e9da1b4e5f1889", "contextual:5c911678dd3ecef39f0e041912505358105d1c337df900ae72d89624ee3ae46f"]]</translatorcomment>
-            <translation>Lo spazio o la partizione selezionati sono cambiati durante la fase di verifica preliminare</translation>
+TolkTolk records: [["f95fc8416ab9039285d81b4bb5f7e9d830206249fbf4d533386d854b4a2acf08", "contextual:4928c66274a9691ef5a3da99c5b34bd678436ad0ea96810f7944ba042e107e33"]]</translatorcomment>
+            <translation>Lo spazio o la partizione selezionata è cambiato durante la fase di preparazione.</translation>
         </message>
         <message>
             <source>The requested installation area is too large.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3c6b96e43a54a8ae7421d6ae7802b0de6efc563d5ab5f070964111fad64c51e3", "contextual:3d43168677efbc3dd8f3b7b46182873ee7f4ddde20d918d391b2255412960fe9"]]</translatorcomment>
-            <translation>L’area richiesta per l’installazione è troppo grande</translation>
+TolkTolk records: [["bdd07411f9dc88ceb648cd348fd967622f7ec4beba214203e9982a1e9ebd22dc", "contextual:3d88e6d49472ab27cbb79913b815fa6fbfc3c03184bdd465104b372dff91186a"]]</translatorcomment>
+            <translation>L’area di installazione richiesta è troppo grande.</translation>
         </message>
         <message>
             <source>The selected free area cannot hold the installation layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ea42c2901d8ae438a9ef692f59cba5dc23233c0df6bf07ddc6153ed66655b1e5", "contextual:90d34acbe9e8c928083c4f1eb55b32195039c4201030cfa70f8dc934d574e665"]]</translatorcomment>
-            <translation>L’area libera selezionata non è sufficiente per l’installazione</translation>
+TolkTolk records: [["d6872c1795852ea73edd65f02f465b15aa93e3b3ae3dc566e07c95870214443c", "contextual:54193f176ca490e65a9af2e5fb164408497d74643549e56c9f2855bd60ac3a93"]]</translatorcomment>
+            <translation>L’area libera selezionata non è sufficiente per ospitare la configurazione dell’installazione.</translation>
         </message>
         <message>
             <source>Choose a partition with a supported shrink operation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["24f3383baf71c7a5b4393e78c58c8df4db45b928cfefe9cc764bcdc4ab2e3615", "contextual:61656b71e344d00fb3825ff65436b7acff7669792a0925ed5b4613c5b83e99a0"]]</translatorcomment>
+TolkTolk records: [["24f3383baf71c7a5b4393e78c58c8df4db45b928cfefe9cc764bcdc4ab2e3615", "contextual:79202d68774ca2d31cd99d0b7aeca013636dca2289917de440469bdd63c9338a"]]</translatorcomment>
             <translation>Scegli una partizione che supporti l’operazione di ridimensionamento.</translation>
         </message>
         <message>
             <source>The requested installation area would leave too little space in the selected partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bd5c99f9a98713afb322d39feec126a068cf51fa665297cc4db51ac821e47045", "contextual:c1fec853b6d6c9c18937462feeae22cc60d53e73086076e6480f3d842650a0d0"]]</translatorcomment>
+TolkTolk records: [["bd5c99f9a98713afb322d39feec126a068cf51fa665297cc4db51ac821e47045", "contextual:c47e038ffba9051a2e8fd1d4e05cc0f6818788881ac9cb96f3fc289ddfecf81e"]]</translatorcomment>
             <translation>L’area di installazione richiesta lascerebbe troppo poco spazio nella partizione selezionata.</translation>
         </message>
         <message>
             <source>The requested installation area overlaps the next partition or the end of the disk.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["79ccdf581731eb337d62738584afc455538b05ff361aa1388cc784f0827f304c", "contextual:c1d954933f3b5b581fca7896fc56b5e469921acafbb42c1c0e7ee4be98a36313"]]</translatorcomment>
-            <translation>L’area di installazione richiesta sovrappone la partizione successiva o la fine del disco.</translation>
+TolkTolk records: [["e075bb7b96699dd7fafffb515d48945933e593290299e91da997191edf70c7d1", "contextual:c3949437edc086f4013912359d2f9d7a1b51714559b0dd8ca7d3552aaace8b3b"]]</translatorcomment>
+            <translation>L’area richiesta per l’installazione sovrappone la partizione successiva o la fine del disco.</translation>
         </message>
         <message>
             <source>Btrfs filesystem shrinking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0f08fc4780626224708aee98e47592b7ca9f075823bb04c5ae437ca58a90c899", "contextual:a74aed6476611e10c18d910bd90cc02ca8622c0eb1be391cae7241b879dd7821"]]</translatorcomment>
-            <translation>Ridimensionamento del file system Btrfs</translation>
+TolkTolk records: [["5aac3f5ae75405fea2b8dc0a94c01f5d42f9d621d39d454327c57f7785c05347", "contextual:7d39b735f979c1ca1204784d01105350c49b5c56247d6d37fcd34b13755166c0"]]</translatorcomment>
+            <translation>Riduzione delle dimensioni del file system Btrfs</translation>
         </message>
         <message>
             <source>ext filesystem checking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5ec4373fa66c5fb0dfe14149a0fb08ad207bee2f5c92c02ac48c4c54629065e3", "contextual:47d9d46f20f3e730b07ba1b16ac82b3994c6bd7b87b1938af797a5910e8b7329"]]</translatorcomment>
+TolkTolk records: [["5ec4373fa66c5fb0dfe14149a0fb08ad207bee2f5c92c02ac48c4c54629065e3", "contextual:acbd4451d1b31a290a199b17448942384965d138c115bf6026e28f3991c0524b"]]</translatorcomment>
             <translation>Verifica del file system esterno</translation>
         </message>
         <message>
             <source>ext filesystem shrinking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["73a085dfd33cccd3c93804b496b0c2558671d8944800729a569b0f5e70096ca9", "contextual:3963a11963c14c92c5f1cdc2158aeed0deb10f69474c838f672ecc50bb932540"]]</translatorcomment>
-            <translation>Ridimensionamento del file system esterno</translation>
+TolkTolk records: [["7dc304f9c4b2e70536473af3b04808da3ed17ffc07c77095db2785513ffba732", "contextual:7c37b83b5a1250aac6d82631f2d7c3dd82faffabd2de0a4acd3dbb4d7b88bf5e"]]</translatorcomment>
+            <translation>Riduzione delle dimensioni del file system esterno</translation>
         </message>
         <message>
             <source>NTFS filesystem shrinking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1287e52d197912a31a1547c51c8ae6b2a73d92e3e2847c47869193ccecac62b0", "contextual:6c95e7f07d25665f02b5dc20122a06e1b267760a4cab777c5cc92144b44305ff"]]</translatorcomment>
-            <translation>Ridimensionamento del file system NTFS</translation>
+TolkTolk records: [["68f766715b813865bd3e071b7f4536f906774b0602063f8b98daf6fe36c97535", "contextual:e04c65b269f6139750dc9d51ca5f1d7aef3ad5b101faeb97f37aa4e65f4c27ca"]]</translatorcomment>
+            <translation>Riduzione delle dimensioni del file system NTFS</translation>
         </message>
         <message>
             <source>FAT filesystem shrinking</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["31b8de50c5e3656e4a6ebf6ea7d4668849c82348eefdeb1f60f3f295b4422cac", "contextual:bf81b2fb2bec3375bb7f893317baae70609d0947a9ca73401f32327b02f9641a"]]</translatorcomment>
-            <translation>Ridimensionamento del file system FAT</translation>
+TolkTolk records: [["149d432785f82f4b42d0a60f7c46f6a44930298e6400970d9e3db34704f7df86", "contextual:d32a2fa51f3ace672f68a2197c4877b2a2328a9aafc05960b4a5f61108936a1b"]]</translatorcomment>
+            <translation>Riduzione delle dimensioni del file system FAT</translation>
         </message>
         <message>
             <source>FAT32 partitions cannot be shrunk below 512 MiB.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fcb96915a1b368b2cad7d4b2883fec05b524ae31b017252eb7f8cc45b65626d4", "contextual:a96cfb4fb4e4ec01238b43f6e03deed04a44330782bdd282ea702c3e3022793f"]]</translatorcomment>
-            <translation>Le partizioni FAT32 non possono essere ridimensionate al di sotto dei 512 MiB.</translation>
+TolkTolk records: [["ce7266526604810dfbd44893e7f6cb26702e4ac6016b70c44352bbff4ee1628a", "contextual:33e59a6d968a025fb80172cae71ef106c90c25154b05d0f58d1c8fc427402e1b"]]</translatorcomment>
+            <translation>Le partizioni FAT32 non possono essere ridotte di dimensioni al di sotto dei 512 MiB.</translation>
         </message>
         <message>
             <source>The selected partition number is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["06b424c819235601fb9e3fdff009e078a6b39fa94c3c88f6915961852f7db5c4", "contextual:99a2bb8331ff8e5a2649b55efac39959605c73911173e3112c9436fc400b0ffd"]]</translatorcomment>
-            <translation>Il numero di partizione selezionato è invalido.</translation>
+TolkTolk records: [["555c9cac0813f00ed1101e31719a8473ba419bb415ff6665073f65e822eb239e", "contextual:6b8ec0db9986f55aa7b8a601eddf240c752e767315d90f732a6ea7d984de8258"]]</translatorcomment>
+            <translation>Il numero di partizione selezionato non è valido.</translation>
         </message>
         <message>
             <source>The requested installation area exceeds the selected unallocated space. Choose a partition to shrink.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d74ebbb7cd4e9c9b885a75409c15cba1194c08c6d97f672708755443261dc2e5", "contextual:b96b87fcbb298d0b140f84d080a925671d9e19036e48525a16173c56406c50b7"]]</translatorcomment>
-            <translation>L’area di installazione richiesta supera lo spazio non assegnato selezionato. Scegliete una partizione da ridimensionare.</translation>
+TolkTolk records: [["0ec114643850cf0278c6386a81f68fb1f3c5f48924195135ef837786df34681f", "contextual:0286e7950683840f5a49d815439474ec50547911b4eb68041b8ebc3db94b2f9b"]]</translatorcomment>
+            <translation>L’area di installazione richiesta supera lo spazio non assegnato selezionato. Scegliete una partizione da ridurre.</translation>
         </message>
         <message>
             <source>Available memory could not be read to size swap safely.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dd5894e7db119e33cba2b264a191f9909045080fe240e7cada46af2737fde171", "contextual:138963a81fdc22cec2b75cd88020c46493fbe62bbb3a695ba115b15339221f34"]]</translatorcomment>
-            <translation>Non è possibile leggere la memoria disponibile per determinare la dimensione della partizione di scambio in modo sicuro.</translation>
+TolkTolk records: [["ac107a932e313d57c18c525cfc8c93f212d03de4e61a6dba593f665602a78853", "contextual:cbf4eb8f05ac10dae0a014061425f07f2b9660a4cac77147cc9786a08a4e841f"]]</translatorcomment>
+            <translation>La memoria disponibile non può essere letta in modo sicuro per determinare la dimensione dello spazio di swap.</translation>
         </message>
         <message>
             <source>The selected swap option is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["88bbee9d4d540ba901443611b48c783c5a02c3ffed8548bfbf4efa23c7c6955a", "contextual:6f5a694a415088898870a050f1fecbeac7381fa0efb101ea405532babe9fd3aa"]]</translatorcomment>
-            <translation>L’opzione di scambio selezionata è invalida.</translation>
+TolkTolk records: [["cc06f392ef499953cc991d4d7668ef3ae58f4bfc7ab5cd0ae3fe9a696e711e05", "contextual:0baaffcb62628fd1b1e9da33fb05195e73e10fa5ae801e176ac43b3391869bce"]]</translatorcomment>
+            <translation>L’opzione di scambio selezionata non è valida.</translation>
         </message>
         <message>
             <source>The selected disk has no usable space for the proposed layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aecaaf5470db25aa7b88930671cdc27e835cea1b0eb05862f6516377f00a6d4a", "contextual:d71c9b378a44ae163ae48db1db76f43e8289ce0b1f96cf3daef63efe6551782b"]]</translatorcomment>
+TolkTolk records: [["aecaaf5470db25aa7b88930671cdc27e835cea1b0eb05862f6516377f00a6d4a", "contextual:c00acca48adb163664d4cea6f74f18ea5bdcfa2e5d29dfa365673820d487905c"]]</translatorcomment>
             <translation>Il disco selezionato non dispone di spazio utilizzabile per la configurazione proposta.</translation>
         </message>
         <message>
             <source>The proposed root partition is smaller than the image's estimated requirement (%1 GiB needed).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["71a5c8db57c616573cd91ffd8b5614b593b59317139fa6e451805ad862b0f0ae", "contextual:4840cb51d836f2a9f53d84fc86929399a6d5b81569e26b7e39a797790af8d3ca"]]</translatorcomment>
+TolkTolk records: [["71a5c8db57c616573cd91ffd8b5614b593b59317139fa6e451805ad862b0f0ae", "contextual:173b20d4d6ad3e1f248da500fd67a6cd744f0a7224ae29cd943cb2bf3247c9c9"]]</translatorcomment>
             <translation>La partizione radice proposta è più piccola del requisito stimato dell’immagine (%1 GiB necessari).</translation>
         </message>
         <message>
             <source>The proposed /home partition is smaller than the image's estimated requirement (%1 GiB needed).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5fad3d4223d7ec49178e5c29910a20026aff5dba2141c0935bbdcc7d6834c436", "contextual:27388cb9bc9d6cd9e7b33670e77e683c4e342e9e9a1a2db1e9e37a847e19ea15"]]</translatorcomment>
+TolkTolk records: [["5fad3d4223d7ec49178e5c29910a20026aff5dba2141c0935bbdcc7d6834c436", "contextual:a033902185b79ba5a0820f04576cc988c877996391fbc0239f13753abe318588"]]</translatorcomment>
             <translation>La partizione /home proposta è più piccola del requisito stimato dell’immagine (%1 GiB necessari).</translation>
         </message>
         <message>
             <source>The proposed /var/lib partition is smaller than the image's estimated requirement (%1 GiB needed).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0ea428c3edb0174e2354927ab4edead95ce7beda63925c5e293f0fbd6c07fdfc", "contextual:7624953f01936a28cf248704c746ac7673b234890f9b8d39edde7aff4f1c13f4"]]</translatorcomment>
+TolkTolk records: [["0ea428c3edb0174e2354927ab4edead95ce7beda63925c5e293f0fbd6c07fdfc", "contextual:e441c1c31ae33483a67d00db37257ba0715c2a81624ac4a52a31631f700a7b40"]]</translatorcomment>
             <translation>La partizione /var/lib proposta è più piccola del requisito stimato dell’immagine (%1 GiB necessari).</translation>
         </message>
         <message>
             <source>The selected disk is too small to allocate the configured small swap partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["456702cfae46e16a26bf953fec8c1f258f23108a5f715a538765e1e6c5e1ef29", "contextual:e3b494bfa925277af80dde38e5ae9f52811b364ed3d71bb1eb01a13eaebe467c"]]</translatorcomment>
+TolkTolk records: [["456702cfae46e16a26bf953fec8c1f258f23108a5f715a538765e1e6c5e1ef29", "contextual:1cae3a51645b42e716135be53c04578fb36ab776a1e48bdf0ecc9584eed74af8"]]</translatorcomment>
             <translation>Il disco selezionato è troppo piccolo per allocare la partizione swap di piccole dimensioni configurata.</translation>
         </message>
         <message>
             <source>The proposed partition boundaries do not align to the disk's logical sectors.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dce74600c39cb1240f8a1ebd5398e1f9e1b9d3047032ec8eecbc717e98bc9186", "contextual:8da64728f34c680591bfe5bdaf9874e77d86769def992d76a660c699998b9119"]]</translatorcomment>
-            <translation>I confini della partizione proposta non corrispondono ai settori logici del disco.</translation>
+TolkTolk records: [["ed50a56c9aa67dd63b6ce749462d4ed67d3bf0f58d48e156f9e92b94f9fbfe3e", "contextual:60339cfdbdfc3c12fccd11053974d78302506bff79b98cc6ba3f477bae26cae8"]]</translatorcomment>
+            <translation>I confini delle partizioni proposti non sono allineati ai settori logici del disco.</translation>
         </message>
         <message>
             <source>Created within the root filesystem.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7cc0687d85fb44fc0aac276297e11bdb06ddd351db0adfd7f5253f2663104943", "contextual:2defb63bf13f6e045991765d1e7f0fba23f9a7187584ead73bd4a1cfb592ca70"]]</translatorcomment>
-            <translation>È stata creata all’interno del file system radice.</translation>
+TolkTolk records: [["ebd48ff665f862ef96ffbf71331056edd398ca78cbd47e8aed159b9cd94d0556", "contextual:b634d440a0708fc3cc4d539be94a6da41ca97b4469694c683d65e2605db4b161"]]</translatorcomment>
+            <translation>Creato all’interno del file system radice.</translation>
         </message>
         <message>
             <source>Create logical volume %1 in volume group %2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cfdb87b7272156fa4a129da3a35570db18b34df7061ee8632b815497bcc3f342", "contextual:4b1768e0ea095563f4a48d84cd51ead2d888f57b053e811e8002bcbaa5ab270a"]]</translatorcomment>
-            <translation>Creare la volumenella %1 nel gruppo di volumi %2.</translation>
+TolkTolk records: [["366d09c75ebd9608f1d3c93ad4b7dd173766800caaa5ed6e0af302b8dac3e958", "contextual:ac43625014d778c487f3715ba928e85618d9c5d6ab94f566446a10b45b6d8616"]]</translatorcomment>
+            <translation>Crea un volume logico %1 nel gruppo di volumi %2.</translation>
         </message>
         <message>
             <source>An existing GPT partition number could not be read.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["43cbe734a441e0d531c5347004ec5baf0a6abe605e4c94e84c48284208045d8d", "contextual:62d8f46150422acddaaa2c723dfab64420bef2368381d824ac5d452749d33dc2"]]</translatorcomment>
+TolkTolk records: [["43cbe734a441e0d531c5347004ec5baf0a6abe605e4c94e84c48284208045d8d", "contextual:3bbba223cd70a40800f980ad862f4d9897c8b803defdb29f5c17dca849c9edc0"]]</translatorcomment>
             <translation>Non è stato possibile leggere un numero di partizione GPT esistente.</translation>
         </message>
         <message>
             <source>The GPT partition table has no free entries.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["71f89285476849a70a068c8b84b80d505cb401925720aee329a47ba43dd88834", "contextual:3efedf867b93f2b38a9c2107184af35a7980f7473e2c6dcb3fa35aacac47d397"]]</translatorcomment>
-            <translation>La tabella delle partizioni GPT non contiene entrate libere.</translation>
+TolkTolk records: [["8bfb4e54c448ef8891ce68f90f4510f7c13c9beccafc1f8ab51588db15228453", "contextual:76617e6516e81193ea57a986a8a34b4a1554fc18fb64c25a341d7c370f8162fa"]]</translatorcomment>
+            <translation>La tabella di partizionamento GPT non dispone di voci libere.</translation>
         </message>
         <message>
             <source>
 Could not deactivate a logical volume activated by the installer: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dd324f2a4c42793e55c003f9081445b832d39447328f18cb9955baa12c47d7e9", "contextual:f5d70fbe9898bd76108fe9f7a1abf161b21f479e922a465f48353b94125a8545"]]</translatorcomment>
+TolkTolk records: [["dd324f2a4c42793e55c003f9081445b832d39447328f18cb9955baa12c47d7e9", "contextual:c66155a897ba3e7b5729106c539563215a371a7d32a811aa8f3bf12db6347a0d"]]</translatorcomment>
             <translation>
 Non è stato possibile disattivare un volume logico attivato dall’installatore: %1</translation>
         </message>
@@ -2552,886 +2552,886 @@ Non è stato possibile disattivare un volume logico attivato dall’installatore
             <source>
 Could not deactivate the created volume group: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c75f1033432efed5dcc5cfb7fe262505ec85f2608c7c14c8a9ddb16188e4c6fd", "contextual:8d9717524dff914edd6b0daa66eb66a0cb185d537f220377318f1348fd7abd36"]]</translatorcomment>
+TolkTolk records: [["c75f1033432efed5dcc5cfb7fe262505ec85f2608c7c14c8a9ddb16188e4c6fd", "contextual:82bd67ec4158dbe9bd975a313d8511c9ae86a67e3b9da800af7eb4ca88bcdb79"]]</translatorcomment>
             <translation>
 Non è stato possibile disattivare il gruppo di volumi creato: %1</translation>
         </message>
         <message>
             <source>Could not start %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eef9b0f38b7828c684629c57322c1a80b257ecdcdfa72eb9beb22672f06f70e0", "contextual:b15f53fdee94cb50c7071d359c1f62c39a9e9ab31e1d656bc5a2491fd6dc5e70"]]</translatorcomment>
+TolkTolk records: [["eef9b0f38b7828c684629c57322c1a80b257ecdcdfa72eb9beb22672f06f70e0", "contextual:cf26e51fe89538ad7bf62a27cf4fae7a85d737265126714245c986e6599259a9"]]</translatorcomment>
             <translation>Non è stato possibile avviare %1.</translation>
         </message>
         <message>
             <source>%1 exited with code %2 (%3).</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5fd218685a78270439129975ef2351e0849f6b5586ce4d9e771a54668bf890a9", "contextual:fb41d6c4e024c3ae646713b8ee24f0950119aeb0608d654091285933d290a80e"]]</translatorcomment>
-            <translation>%1 si è concluso con codice di uscita %2 (%3).</translation>
+TolkTolk records: [["7ef4a549a36b3df7ada158842a5568f361f1d7f123545874261bebf196f27221", "contextual:99779a9d243a70c489bf3841345b69754fc27dc545f2c1e5a445f13ee55b33b2"]]</translatorcomment>
+            <translation>%1 si è concluso con il codice %2 (%3).</translation>
         </message>
         <message>
             <source>normal exit</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e812ab8a22e3a247b7369015ac58d863eca3b8a32569525a79d16e8f84569dad", "contextual:93c811a1c063e63ef8574135385541a96ada4d2e38681d7c05073cfc2d2dcaf9"]]</translatorcomment>
-            <translation>Uscita normale</translation>
+TolkTolk records: [["81b83b83711bbacf2e9ce72e8b2a99fdd0ffbd04794f21ff7de6b0f67e401f14", "contextual:15d8867328e7dd8baf405cc5c8bec92eb195b7089d0f3ebe09d7e63f43d58efb"]]</translatorcomment>
+            <translation>uscita normale</translation>
         </message>
         <message>
             <source>crashed</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["19c6958630dadbaa56f529a7ae09456ce70f4d27d6b5b68a38254c75600bb8a6", "contextual:93c811a1c063e63ef8574135385541a96ada4d2e38681d7c05073cfc2d2dcaf9"]]</translatorcomment>
-            <translation>Si è verificato un errore</translation>
+TolkTolk records: [["faa8aa8ef53aa87732e3523dd2746da781b48b44a2392ecec1c6045e03f8be71", "contextual:15d8867328e7dd8baf405cc5c8bec92eb195b7089d0f3ebe09d7e63f43d58efb"]]</translatorcomment>
+            <translation>Si è verificato un errore.</translation>
         </message>
         <message>
             <source>%1 failed with exit code %2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1065b53dae7c261a72f97dfeda179840b538a40cfdc069859cdf8ea77b713afa", "contextual:3a57faa4272c2bce113e5a7ed9e23a583c677575441c920f2e52f9ebf94a92c9"]]</translatorcomment>
+TolkTolk records: [["1065b53dae7c261a72f97dfeda179840b538a40cfdc069859cdf8ea77b713afa", "contextual:821f63a82b1e425c892659dcd4e6e9f59767259011777a8c87cc701b71bf39ef"]]</translatorcomment>
             <translation>%1 ha fallito con codice di uscita %2.</translation>
         </message>
         <message>
             <source>%1 failed: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["66a182956e2bddcc12a88aff81327ab36dd2e30d8db312873d558eeb568f310e", "contextual:6967e2ba1ef5ddce388b57ddb560160c4a52c4add5e8994780bdce848e40a066"]]</translatorcomment>
+TolkTolk records: [["66a182956e2bddcc12a88aff81327ab36dd2e30d8db312873d558eeb568f310e", "contextual:9b14e2cda178244c5a9ffff77a2965830627c465341dd49498f491189763ce69"]]</translatorcomment>
             <translation>%1 ha fallito: %2</translation>
         </message>
         <message>
             <source>Required program %1 is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["23fc8a8d512b7f22f340665600be1cdf380f78825038429ad213f52fe5e37459", "contextual:a79cb1b230fc342a6fce00ba48aeca8d212cedcdbc4dcbdc9ec99b8b43780f15"]]</translatorcomment>
-            <translation>Il programma necessario %1 non è disponibile.</translation>
+TolkTolk records: [["4e0546a4f370701a22a323786506c9953f174fb94f89567ef8ca79c07bb2454b", "contextual:e1ddd6e2c81f22d6878315cdd6153be015cbf7813277d9724840d66bc80ca121"]]</translatorcomment>
+            <translation>Il programma necessario, %1, non è disponibile.</translation>
         </message>
         <message>
             <source>Could not read Secure Boot certificate %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["76b4812ae18f0d4e34ff50162d6d95885039eb7a80d78a17cc076a2609be8523", "contextual:65811922555a39df184f2bdcfa6c82ead9cd28beff5bf516c5cd3d515714a2d2"]]</translatorcomment>
+TolkTolk records: [["76b4812ae18f0d4e34ff50162d6d95885039eb7a80d78a17cc076a2609be8523", "contextual:1bbbe4d492da7dbdac0270936e6616a17326afdde736d5713afe66694ce9f713"]]</translatorcomment>
             <translation>Non è stato possibile leggere il certificato Secure Boot %1.</translation>
         </message>
         <message>
             <source>Could not write %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b0b08c609d60b71f2ed08af7a88269775db36c7ba2db34fb327e658cb96ef3c5", "contextual:953498feb245131bbaf3567830a2d04857123b3e74ac850ba5d4ea4c4ac727a2"]]</translatorcomment>
-            <translation>Non è stato possibile scrivere nel file %1.</translation>
+TolkTolk records: [["1478e1fa65fc36d74bb148587b71ecb679620c5f62f6a655df0122e8e256b01e", "contextual:8a8ccb31292085e27535bbe0bd15b607c530c83322bea273b13949a638b25c55"]]</translatorcomment>
+            <translation>Non è stato possibile scrivere in %1.</translation>
         </message>
         <message>
             <source>Could not read CPU capabilities for kernel selection.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8245a66df398cb6cd879dbaf2d08148c475d3ff4a8ce3942f9f2e97df3a27a8f", "contextual:a6ec5a7c36e31d4384c6120bd527bc1103511444ea828456000a7944798c9e82"]]</translatorcomment>
-            <translation>Non sono state lette le informazioni sulla CPU per la selezione del kernel.</translation>
+TolkTolk records: [["25acb5630f9db1354083219624d9046c3d875cf44192d0e331abe59c7ba6a606", "contextual:a6fdc6d247042d335674a05a91efb0f7c5631e86cb85ca58ddf6a027915b91e8"]]</translatorcomment>
+            <translation>Non è stato possibile leggere le informazioni sulla CPU per la selezione del kernel.</translation>
         </message>
         <message>
             <source>Detected CPU variant: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6191ab5d7cc85d625bcc1fd2d5fa6440c902f187fe6e17d0ef142aad1c5f3527", "contextual:e954fa914431e8704472b56f466fa1b7a18042b7924ee07f70ce05b10134111b"]]</translatorcomment>
-            <translation>È stata rilevata la variante della CPU: %1</translation>
+TolkTolk records: [["840ee68d27f502b06b68d76740d6540d843e2be2cbe6c01ca89030801ec42d5b", "contextual:8a237215eed1cc0c6fd8561c20080dc975f58bbb39bdb7f635e50c5e6e5f92d3"]]</translatorcomment>
+            <translation>Variante di CPU rilevata: %1</translation>
         </message>
         <message>
             <source>%1 is required for this CPU, but no offline kernel packages were shipped in the ISO.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["afe8a20a0ca971a76b2f1d96da1cfe02ed179abb93286eb49238afd45bc9bd16", "contextual:a1c8d9e014cd60cdc5cfd6f4012ff021cd4230e8a6e0df3de827e88388e300b6"]]</translatorcomment>
-            <translation>Il programma %1 è necessario per questa CPU, ma non sono stati inclusi pacchetti kernel offline nell’ISO.</translation>
+TolkTolk records: [["c92fa588ff99cc91c8f41386f5bed6d8069590a59656d9f7a096fe06bec9e55e", "contextual:61244a6644cf227c945fbcaf32e0296ab15ebcb31738af635ec045870f2d0956"]]</translatorcomment>
+            <translation>È necessario %1 per questo processore, ma nessun pacchetto del kernel offline è stato incluso nell’ISO.</translation>
         </message>
         <message>
             <source>%1 is missing from %2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["81b47c84f993b271814d5881d70d253b3d5dca34d8b3c63923ad6043a0ea7a84", "contextual:b45a75234c63f53c38b8a8f1eae954b26388aa200d6b183f4037df36f7a8e362"]]</translatorcomment>
-            <translation>%1 manca nel file %2.</translation>
+TolkTolk records: [["abb94e09b1dd04311a3a372ca0bb546b3740e415fd8a75b6e8985561b351f39f", "contextual:6e25c6baa597290ff137034a9d966db3ffcaa92f7a2b13d19a50f759ba874a83"]]</translatorcomment>
+            <translation>%1 manca in %2.</translation>
         </message>
         <message>
             <source>%1, required by %2, is missing from %3.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7b469dea45ee07ec1a4257bcc8c36e5ee23acfbd285ea542644185210758a559", "contextual:83d62adc73b95e3ac7571b905e1976387a0b63ef88ee8fe541727590cb2c8d18"]]</translatorcomment>
-            <translation>%1, richiesto da %2, manca nel file %3.</translation>
+TolkTolk records: [["1a40eda63fb835cf67bec79b79e05df76d34a97c2104e624bc06fcb738e75f18", "contextual:459689f451dfc1a6d50eba3b2b626eb371aaad5931f4ff5adb7ea0dffda37768"]]</translatorcomment>
+            <translation>%1, necessario per %2, manca in %3.</translation>
         </message>
         <message>
             <source>No kernel image or headers package was found in %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ef1772a982b6cf1d9e3ba5b15f3dbac79dc2039845f984a0db5b30d960000e4b", "contextual:91e33225cff2781250a54bbcb7d8853c8e595c2f11cb39cfe07ed401eb440598"]]</translatorcomment>
+TolkTolk records: [["ef1772a982b6cf1d9e3ba5b15f3dbac79dc2039845f984a0db5b30d960000e4b", "contextual:b6cae2cf1d39ad6333433eeaba1ba36dbc440395151b3e30d63ae0254b36933d"]]</translatorcomment>
             <translation>Non è stato trovato alcun pacchetto con immagine del kernel o header in %1.</translation>
         </message>
         <message>
             <source>The signed NVIDIA module package %1 is missing from %2.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c347e27fe5777bcfb558d316114ff6c8646557f276b7db4725b7a7c857cadaad", "contextual:378ffd25f512913df276d80844ba077a7eafd4c9e36354e5800268b5446f75d5"]]</translatorcomment>
-            <translation>Il pacchetto firmato dei moduli NVIDIA %1 manca da %2.</translation>
+TolkTolk records: [["bc44383bd831adf301ba98bbf2cbd608a31f6fc851c31266575d7bb04c4eeb37", "contextual:25fe4da20ab49e6a5f9c1bb979b2cbf8d552e353e07e39df7d02011dd206af2a"]]</translatorcomment>
+            <translation>Il pacchetto di moduli NVIDIA firmato %1 manca da %2.</translation>
         </message>
         <message>
             <source>No filesystem UUID was found for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0dcf22e6e7ac3bdb054fbbcbf44293db246e25b44b6df960c862d4457421e48b", "contextual:34beb17158e10119c6ff66cbe1dafa07ba308abe040715ae8e5a73c596894f9a"]]</translatorcomment>
+TolkTolk records: [["0dcf22e6e7ac3bdb054fbbcbf44293db246e25b44b6df960c862d4457421e48b", "contextual:b4a01edc57d8b85cc9bab2e0ba6eba7f1b211676bd9267e15b13028d5dc24402"]]</translatorcomment>
             <translation>Non è stato trovato alcun UUID del file system per %1.</translation>
         </message>
         <message>
             <source>Could not create mount point %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2524e860296ce168676513f63c90f43c8219829bde4005cfc697f4cd2555bcdc", "contextual:010bd251bb1bf67bdb1e4b4ee6b8993380c4f43c452cb40a6e3eabe7fb30e765"]]</translatorcomment>
+TolkTolk records: [["2524e860296ce168676513f63c90f43c8219829bde4005cfc697f4cd2555bcdc", "contextual:91eae97a57ffa9cfee8b5e7444dd09400ccbe50dad962e0a1efc468905272cb1"]]</translatorcomment>
             <translation>Non è stato possibile creare il punto di montaggio %1.</translation>
         </message>
         <message>
             <source>Could not create system mount point %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bcc2262c1ec12ff32396964ddae03211629a4c19fd379a2bb30f9afdd6662e52", "contextual:98771501ef303ffb01b116d2ec3692b036aebd6f5f874c10ab2d210e01c4619e"]]</translatorcomment>
-            <translation>Non è stato possibile creare il punto di montaggio del file system %1.</translation>
+TolkTolk records: [["d4b083da7d093695ad4c3fd8d516f6106ccbaac0bef07c991cf74320e777e636", "contextual:2887afa5baa5dbbe9c76a871188ed73057303f6abaed92138921189421f3ee77"]]</translatorcomment>
+            <translation>Non è stato possibile creare il punto di montaggio del sistema %1.</translation>
         </message>
         <message>
             <source>
 Could not unmount %1. The installation directory was retained. %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["793ccfb46a31ba400a1decb512d39eddbf2cc65697dd5707da17e91e520d89fa", "contextual:da243a8fce5f93685180595152fc6fd1d8d9ed9c3608160d8e24a5b4411ec617"]]</translatorcomment>
+TolkTolk records: [["793ccfb46a31ba400a1decb512d39eddbf2cc65697dd5707da17e91e520d89fa", "contextual:66e396b7b77a339641a97ac8e933681a5f6fcfe41ae990045408315e674901b5"]]</translatorcomment>
             <translation>
 Non è stato possibile smontare %1. La directory di installazione è stata mantenuta. %2</translation>
         </message>
         <message>
             <source>Required program e2fsck is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["43572bd170930eab9446e2e0c30de0bcfbd39c8729fde24287fd38e4287eb80d", "contextual:ebdaceac90b0d8cbc741b4c49f05bbacb8a2bdbd2497192793a80b5a89e2b7ff"]]</translatorcomment>
+TolkTolk records: [["43572bd170930eab9446e2e0c30de0bcfbd39c8729fde24287fd38e4287eb80d", "contextual:5a8c911ab39466d23df92709d7b587acdfeedf5d1e8997a2bed1ba0eccd9c3e0"]]</translatorcomment>
             <translation>Il programma necessario, e2fsck, non è disponibile.</translation>
         </message>
         <message>
             <source>Could not read the ext filesystem size on %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7ae6c4f3311c8482ef7a98661df54e12f31909024d2bc29c2836e5732d2498a7", "contextual:087a739a8c6c6b7b89a796c40190b04badebae2302902267afb53dc72e15ac99"]]</translatorcomment>
-            <translation>Non è stato possibile leggere la dimensione del file system estensivo su %1.</translation>
+TolkTolk records: [["8073b9522851d58847eca61286605c029d0018c0501eb6fa29a79e470a68d941", "contextual:0442d7d572da9082b184b0dcfc7dded61cdcd1a28b487c536d0f28ed3f8548f6"]]</translatorcomment>
+            <translation>Non è stato possibile leggere la dimensione del file system esteso su %1.</translation>
         </message>
         <message>
             <source>The resized partition is too small for filesystem metadata.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7017df496a251982b88191665ac19f61b4cdab0b129f07535d5bacbff5346151", "contextual:b28567925f5e5ac7e8018b9dd319304caac3bf2a7964b19dd56ba9ac91786128"]]</translatorcomment>
+TolkTolk records: [["7017df496a251982b88191665ac19f61b4cdab0b129f07535d5bacbff5346151", "contextual:34ff2077b0eea4bedfb30b98e8abf46bc042cd025c5c8496e50fedfe11c28997"]]</translatorcomment>
             <translation>La partizione ridimensionata è troppo piccola per i metadati del file system.</translation>
         </message>
         <message>
             <source>This existing filesystem cannot be resized by Squiddy.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["961b0e7036dab80a5a88af57fd8a796b150538745645d4954fedc2031d828d02", "contextual:6e68e0f0081a583006fbab5032b1362141c565c1866a76b71cd710a48c974bf4"]]</translatorcomment>
-            <translation>Questo file system esistente non può essere ridimensionato con Squiddy.</translation>
+TolkTolk records: [["a5395891d6ba02a2ba0d976d8c50a932d9eb0cf623519010fe5773c97528901f", "contextual:2c7534553c0692a47a613fbfe4251223f89661339548c53646de85eeb2310689"]]</translatorcomment>
+            <translation>Questo file system esistente non può essere ridimensionato da Squiddy.</translation>
         </message>
         <message>
             <source>Could not create a temporary filesystem mount point.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["17170198d5fb4768f0f2293659d676aa48555343f42b0bd47f7f201a85bfd211", "contextual:621fb9069d9240637d9ff4e101d9cae78b76a6481062dd9076cba68f0fe1b3ad"]]</translatorcomment>
-            <translation>Non è stato possibile creare un punto di montaggio temporaneo per il file system.</translation>
+TolkTolk records: [["bdc26230128d811e689de4081d8dbc632ab0d7b0ddee93797c5f5ba3a6cf9ea8", "contextual:009223128ffcccd0aa741f11941e5b81553e9590825a9ba4838faa487cb2dc18"]]</translatorcomment>
+            <translation>Non è stato possibile creare un punto di montaggio del file system temporaneo.</translation>
         </message>
         <message>
             <source>Only a verified single-device Btrfs filesystem can be shrunk by Squiddy.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9670e0dd2dbe271c8a292ad35c43f476b54ec334728ff58eef748c71aed309d3", "contextual:a2b697bda2990b2dc8e8b0ddd8f3dc2479c216a343f1f6f65383cfcac15ffab1"]]</translatorcomment>
+TolkTolk records: [["9670e0dd2dbe271c8a292ad35c43f476b54ec334728ff58eef748c71aed309d3", "contextual:ba96c059bcb8b5e1b9a75c2d251d2a221f5798ae88871b5ffd7fa05e5199e5dc"]]</translatorcomment>
             <translation>Solo un file system Btrfs su un singolo dispositivo verificato può essere ridimensionato con Squiddy.</translation>
         </message>
         <message>
             <source>Squiddy cannot grow the existing %1 filesystem.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e200c876ad3e6dacdbf237dfc1cc336df73357d966dc7644e951f6bbff9c7504", "contextual:832a3ce219a4c190482764b547375b7f1d3e98292c0d0f06675f206a0d0e8c1f"]]</translatorcomment>
-            <translation>Squiddy non può espandere l’esistente file system %1.</translation>
+TolkTolk records: [["f23ed83e7f5aad01adb9b6a9bccec1d95983173c6feb6e5517f91f8161d094ed", "contextual:8e52050b95235edfe72853cdc1be9cbc6510cca2e60b65d81556dceb0157a664"]]</translatorcomment>
+            <translation>Squiddy non può espandere il file system esistente %1.</translation>
         </message>
         <message>
             <source>Only a single-device Btrfs filesystem can be grown by Squiddy.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["034db620f229b1a9fa6074536eb3786a25bbe8961933558e36443a9342775abb", "contextual:4ace8eeea40195e862798fe91210ad80bc50de5a0142c734531e5775cbeb64ff"]]</translatorcomment>
-            <translation>Solo un file system Btrfs su un singolo dispositivo può essere espanso con Squiddy.</translation>
+TolkTolk records: [["7181f1be22a4e1aa1a314b5245933d3aa487e50aefd40d6d9234c2d8b7322346", "contextual:74a1b6ab9e6df693ebe5982362d1b99328043e84fe86b004cef09b1e4e282bb5"]]</translatorcomment>
+            <translation>Squiddy può essere utilizzato solo per creare file system Btrfs su un singolo dispositivo.</translation>
         </message>
         <message>
             <source>The selected partition changed before it could be resized.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4a1f0278297d60af6c11032aaae2f3a0e7743c71182fabe4325ab3660fed098b", "contextual:d23174e870832068b0b3aa85eecc6b8510f91c4ac8cf1b0657bc84c604a806c2"]]</translatorcomment>
-            <translation>La partizione selezionata è cambiata prima che potesse essere ridimensionata.</translation>
+TolkTolk records: [["54dff65ac007e221dad2f274b23a8e3dc29ade55901894104c1ee3c319a387eb", "contextual:3f6a5d9afff23c37f8c5c5fa7056f0748fdc1aab073b45bcd3cd17e7d513638e"]]</translatorcomment>
+            <translation>La partizione selezionata è stata modificata prima che potesse essere ridimensionata.</translation>
         </message>
         <message>
             <source>Could not create a directory for partition move logs and backups.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a26cdd8e30f6928cdb4d0df41941d01dfd9d69679d0b725609ccdabbc71b1af9", "contextual:2c160d34a5cee9aa43514714c82fdc9653ce76614a816ea1523526435d948fe4"]]</translatorcomment>
-            <translation>Non è stato possibile creare una directory per i log di movimento della partizione e le copie di backup.</translation>
+TolkTolk records: [["fabdbd5fa37a479f5007657b6363ca0523b05982121a7be870b878ea3fe4f139", "contextual:fe45f0f3b091c634628b04194682ff03692ea82a04c0cf4a123387e0bf1524c6"]]</translatorcomment>
+            <translation>Non è stato possibile creare una directory per i log e le copie di sicurezza del movimento delle partizioni.</translation>
         </message>
         <message>
             <source>Partition move logs and table backups: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["db0dea452b99c0e229a5ab1527c41bcba73b3ead1bad1e3b3bc3224a9320ff37", "contextual:975a651df1c0048f750935cff8ebdaca8cee8a1cfccbac110fcd156d43457458"]]</translatorcomment>
-            <translation>Loghi e copie di backup della movimentazione delle partizioni: %1</translation>
+TolkTolk records: [["530c182aa56272a1d4bf68a6234d05f615f753d807610b4874a99f3e743c2af6", "contextual:191560d937b5e18affe21b664e684b0d988902abfaf6af4eb80f9b1dae4ecf94"]]</translatorcomment>
+            <translation>Loghi di movimento della partizione e copie di backup della tabella: %1</translation>
         </message>
         <message>
             <source>A kept partition changed before its data could be moved.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["30fe47ec12e96077bd4d009a76097933dc3003be7eae274509907119708f27d9", "contextual:3e5ef7e21ed429f94018c8a9b5beada3ef4138098814ced8d03ed05b69ad2c50"]]</translatorcomment>
-            <translation>Una partizione mantenuta è stata modificata prima che i suoi dati potessero essere spostati</translation>
+TolkTolk records: [["e72c78ff7fd607eaed3957c582ca5e0c1dd2dd412ec8047ce3f9aa5e848bb6a8", "contextual:79b8a2dbfac349380aff6c83227e51716a57b03b7d8f9ab1af334a137d919d65"]]</translatorcomment>
+            <translation>Una partizione è stata modificata prima che i suoi dati potessero essere spostati.</translation>
         </message>
         <message>
             <source>Moving kept partition %1 to sector %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["301e06b6eaaacf4527b19fd25ce207581a6c73a95e4c9d5c39f604020abac8e0", "contextual:8985861f813070dd163e84a55598aadb5a0f6363cc1c4cb399882bec45ea6f5a"]]</translatorcomment>
-            <translation>Si sta spostando la partizione mantenuta %1 nel settore %2</translation>
+TolkTolk records: [["19d6a61346ea73f667b6208551210c73d5215848c4f25cc38c802b2a88e08e7b", "contextual:7ad9421caee19b799f107f59b71326e0e54f90a79a367b6836cdb6a8c4696878"]]</translatorcomment>
+            <translation>Sto spostando la partizione conservata dal settore %1 al settore %2</translation>
         </message>
         <message>
             <source>The moved partition does not match the approved position.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fe4904ebc0f8aeca2a1430165f7cef71b477efecf97018aabac9599892b8c913", "contextual:968da36f82160c09099b4af82dfcf6df20ef23ad644c89148996899ecba51e0d"]]</translatorcomment>
-            <translation>La partizione spostata non corrisponde alla posizione approvata</translation>
+TolkTolk records: [["db8ab8174ace42627b14672d5692035090ab0fd59ba9a41f94c5bf0d26402fe5", "contextual:3cb8ff600857f90e1c7f792a82500862e89541872abc2e84cc71a7b49278f622"]]</translatorcomment>
+            <translation>La partizione spostata non corrisponde alla posizione approvata.</translation>
         </message>
         <message>
             <source>The staged manual partition table is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c18e348c6dba11a0d39f44913e60eebdc7577b5162c4c889e9237ab35d281932", "contextual:834c42bace927da2732a331ef1889a753036a5a91b3df8be2c4bffcaac85770c"]]</translatorcomment>
-            <translation>La tabella di partizioni manuali pianificata non è disponibile</translation>
+TolkTolk records: [["e7b8393ca8757f7c2952ad46dc83825e1c9ef1b15a440444d65891ebd87302b7", "contextual:5eaa6c4e5092b014cb30f330c2066d562fe083ab5dd520b47a10a01dd7464aca"]]</translatorcomment>
+            <translation>La tabella di partizionamento manuale pianificata non è disponibile.</translation>
         </message>
         <message>
             <source>Only new partitions can be staged for a new GPT partition table.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["73c94f2e3ba3306fcd546b005bd5c0d17c86c370451cda56bf21bee8e218d31f", "contextual:eae88caa6e3b104ad73cdca82ce1c4dc5cbaf269a0c88c9fe14adad5c6fb21ca"]]</translatorcomment>
-            <translation>Solo nuove partizioni possono essere utilizzate per creare una nuova tabella di partizioni GPT</translation>
+TolkTolk records: [["a30c336fc2a51edb82d43f969efc52bfaecf0320f03cc1dab0de245859fc3351", "contextual:05dc657d29c4a4b99104945bfd01fdb6ca6f172073d68ea4f70774bfdfb1a788"]]</translatorcomment>
+            <translation>Solo nuove partizioni possono essere utilizzate per creare un nuovo tabellone di partizioni GPT.</translation>
         </message>
         <message>
             <source>The kept partitions cannot be moved without overwriting other kept data.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b31caaab2d4d2a2ed303e726e55152bb707db4fb89d67e24f167fe61ea5a4e64", "contextual:fb0d1b309ee4c9cf88e96e2bd7f4deee165185bc6e881bea369fb9a34912d72a"]]</translatorcomment>
-            <translation>Le partizioni mantenute non possono essere spostate senza sovrascrivere altri dati mantenuti</translation>
+TolkTolk records: [["a63ae97dc12dac0ad9bf3904b09bd85d5d78cf9cde4f4e7d6599e5dc7bee2f34", "contextual:8fbe44e178d33f2ac7a098cfb76e1808a2ac988e973c8b50478a5cdbf7b184d6"]]</translatorcomment>
+            <translation>Le partizioni mantenute non possono essere spostate senza sovrascrivere altri dati conservati.</translation>
         </message>
         <message>
             <source>The target partition table changed after the editor was opened.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a295cbd7bf980cf2d5acd38880b3d8a64cb410358505012a6f9b7aebb838cd9a", "contextual:78cae54f7e112202716a4a3be0441df4fca1c6f5a30fdc26dc9c676064140731"]]</translatorcomment>
-            <translation>La tabella di partizioni target è cambiata dopo l’apertura dell’editor</translation>
+TolkTolk records: [["953e33f79fc8cd7b53acec7413bad28c66c99c1a8640961a65122e98aa6af21a", "contextual:4e8f1b0c5e19f7a2abb9779cace1b2226b3e699b3237b931cdbdc9e982e9cf1d"]]</translatorcomment>
+            <translation>La tabella della partizione target è cambiata dopo l’apertura dell’editor.</translation>
         </message>
         <message>
             <source>The approved target disk is no longer suitable for installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c33d1e5dc1982cdc7165b074bd7923e698776224b5703903f664ba2cfe299009", "contextual:52de855642fa1e641f2d446ef662b5101b4fb49c7879547a653a7ffc0213ca7d"]]</translatorcomment>
-            <translation>Il disco selezionato non è più idoneo all’installazione.</translation>
+TolkTolk records: [["8b6c405ae88aa9882c433c2dbf6be35bb6dcabf79df335a44f61be6ab30328d5", "contextual:c3ec6bce8eeeafb65d418c53e7c56c32261393b7bfa47486ea8da47bf224af3f"]]</translatorcomment>
+            <translation>Il disco target approvato non è più idoneo all’installazione.</translation>
         </message>
         <message>
             <source>The selected disk no longer matches the approved storage preflight.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f059c3c8105d370d5895bc611405883159d3cc352a2d5fb0f818c23fdc961b17", "contextual:c1c025e825e9ab99ecd93975d8343672dc05cbfb0c877bc3718e230afcdc3a86"]]</translatorcomment>
-            <translation>Il disco scelto non corrisponde alle specifiche di configurazione pre-installazione approvate.</translation>
+TolkTolk records: [["5b625e58355aa29b87cbb14e83ec2f884993bdc8edc68cabfc28a2a173ad04a3", "contextual:91f4b4c75d46ad4192c566c8ef9c0301d0dfe41ddc0db01c76bdd639def0512a"]]</translatorcomment>
+            <translation>Il disco selezionato non corrisponde più alle impostazioni di archiviazione approvate.</translation>
         </message>
         <message>
             <source>The created LVM disk does not match the approved GPT layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f00949a6ec10ccf0df097bef72398379aad0eecad08beadb86e3f6e25d74bd0f", "contextual:e02142764a563051769c7734d097d646f0cbbfaed0fc2195b1562fa868575049"]]</translatorcomment>
-            <translation>La partizione creata nel disco LVM non segue la disposizione GPT approvata.</translation>
+TolkTolk records: [["4a976b47d4f99cc4fb4112953f2394998b6894b92f338b8658513129cc68ac1e", "contextual:1c8b96b852e9f6b4d2d07280621220b09c3f3e2e0eae90b01500c33cff9d2380"]]</translatorcomment>
+            <translation>Il disco LVM creato non corrisponde alla configurazione GPT approvata.</translation>
         </message>
         <message>
             <source>A created LVM disk partition differs from the approved layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ab5b4df6af503ddc7ba8fafb95f791a452b0d8d5d169dcc4c7218475b17f08f", "contextual:ec0b73ec6c06ace3b957b2f642da29276ffd1899f95a9b412e99a34fcd4db4be"]]</translatorcomment>
-            <translation>Una partizione del disco LVM creato differisce dalla disposizione approvata.</translation>
+TolkTolk records: [["64df850aa659795fd152940499c3ff28b7eedd1d38a59496e0fd8dbc8b9d2357", "contextual:71042ff9ee2c9c568bfbc3c6b482e3aa87af858bf2c6b6a93dc08b1ef53252ab"]]</translatorcomment>
+            <translation>Una partizione disco LVM creata differisce dal layout approvato.</translation>
         </message>
         <message>
             <source>The LUKS mapping name nx_lvm is already in use.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["61f9287c8d1c3d8218bdd3ec8763b7fc17d1fc9e3bd5481fd58ff4f4ec66ac8b", "contextual:5f7bce5e084bf67c901ba267cace645030ad967c470550418cdc6d846508385e"]]</translatorcomment>
+TolkTolk records: [["61f9287c8d1c3d8218bdd3ec8763b7fc17d1fc9e3bd5481fd58ff4f4ec66ac8b", "contextual:48344894e6659914d17d569526842c3ee20eaeb3621b097367f865d5f4915fe8"]]</translatorcomment>
             <translation>Il nome della mappatura LUKS ‘nx_lvm’ è già in uso.</translation>
         </message>
         <message>
             <source>A created logical volume differs from the approved LVM layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d8c9006041dbc80f531bca96e21a6e16b2a4bac329d2bc7f16dcf35a0efb8fb8", "contextual:9686f3e7fde5b2b4deaceb019a3577f58c6d11fc01c64b8908cb57f60097f247"]]</translatorcomment>
-            <translation>Una partizione logica creata differisce dalla disposizione LVM approvata.</translation>
+TolkTolk records: [["1a5b175b124d5e3b1875ef259cb2747c87144dbc959d86c6c022c596fde1f5af", "contextual:69216d3b95fcff3051cb704283fe5a92507bf7108871bceed003394418769439"]]</translatorcomment>
+            <translation>Una volumen logica creata differisce dalla configurazione LVM approvata.</translation>
         </message>
         <message>
             <source>Could not save network profile %1: %2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aef743e7188881f036f3d8ac88cd57a1ce2d06b17fede0db531e23ff50fa1d0c", "contextual:6820f8150b029218f7b8c30e324ee3598b22e2d75e0d11e7379dec4385b382ca"]]</translatorcomment>
-            <translation>Non è stato possibile salvare la profilazione di rete %1: %2</translation>
+TolkTolk records: [["f4535c4c64f53a52a2cc420ed723702435996773b855df258061b24608fceb5e", "contextual:4455cbc0bc9fd35ac7a69261e820466835b0c973450331307663d1ec83d12761"]]</translatorcomment>
+            <translation>Non è stato possibile salvare il profilo di rete %1: %2</translation>
         </message>
         <message>
             <source>Could not create the encrypted boot key.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8d5a3260618223f8d164837a9bce164c1327ed1a80705763f1ceb6481e3ff4f3", "contextual:fe840965d6afefe3bc901c32c7f3e2bec1408cc797bbf78fb4a660baf43b93e4"]]</translatorcomment>
+TolkTolk records: [["8d5a3260618223f8d164837a9bce164c1327ed1a80705763f1ceb6481e3ff4f3", "contextual:267d936f44b1788e330aab415287e7dc3ce85bb1de6444b751e225d961043d1a"]]</translatorcomment>
             <translation>Non è stato possibile creare la chiave di avvio crittografata.</translation>
         </message>
         <message>
             <source>Could not write the encrypted boot key.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["534274187ea992c860d97acb9eb557b475a1283c3231c7662ab09389fc709c96", "contextual:6950341794d9c88119053744c0c40db5062ec50f2dfa292430637bf60db085a7"]]</translatorcomment>
+TolkTolk records: [["534274187ea992c860d97acb9eb557b475a1283c3231c7662ab09389fc709c96", "contextual:a6a80e488e516caae46b0e64d5aafb64dc1b97cfffff0363cbe65aa81d1f0693"]]</translatorcomment>
             <translation>Non è stato possibile scrivere la chiave di avvio crittografata.</translation>
         </message>
         <message>
             <source>The encrypted boot initramfs configuration is missing.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["90deeff881bb84428e0c7d0dd8fddc32bfc3d75e47e12979882c83d03e993886", "contextual:8b6430f4e156d65ee75d7304914782d36f3aa45ef6142cf25869e6626da882cf"]]</translatorcomment>
-            <translation>Manca la configurazione dell’initramfs di avvio crittografato.</translation>
+TolkTolk records: [["242be8f8c2f87addb3fd4c740b55c3d19c7fd9065bba445f72a6f6502356c617", "contextual:cc63e13d52e5c144f4854d8fe7a887ae01311de036605873d611a1d54a74c61c"]]</translatorcomment>
+            <translation>La configurazione crittografata dell’initramfs di avvio manca.</translation>
         </message>
         <message>
             <source>Could not read the target locale configuration.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5dcb0a617992d74a71617e3196e15430855b5313fc7540d40bd91fb32bac699a", "contextual:4f6dd2ee5e8395795da9bdcd36ab62260fb6d0e3b4dd996bc18bc1ac2cb8d78e"]]</translatorcomment>
-            <translation>Non è stato possibile leggere la configurazione della lingua target.</translation>
+TolkTolk records: [["c52e5e74595bf0b854fa1b0336c2e72dfc95c9808c01dc10530a1f2fa4af9771", "contextual:fed479c80228b6764b4b35bcde453918948d8d7d2f8319d13bb42e8b70e3ddc6"]]</translatorcomment>
+            <translation>Non è stato possibile leggere la configurazione della lingua di destinazione.</translation>
         </message>
         <message>
             <source>The selected time zone is not present in the installed image.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["31cb5de049ab0a5a02a4413038de23bde02aba6196a79b317913601c161c3620", "contextual:7039d812c3b6ea83bd50310f9ff0715398c1abc03f246c3baabe5a11df2e28e1"]]</translatorcomment>
+TolkTolk records: [["31cb5de049ab0a5a02a4413038de23bde02aba6196a79b317913601c161c3620", "contextual:f487a378177660038584e2beff61685e58d90fc279a01958edbf75cda6f5b2f1"]]</translatorcomment>
             <translation>L’ora fuso selezionata non è presente nell’immagine installata.</translation>
         </message>
         <message>
             <source>Could not set the selected time zone.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aea04134ee85d6604e53d14bb5c332bb84241eed7c0cdbd9e7ecc73380a17d7d", "contextual:acb935a3d87d5ed88e8bccb08896b8a28f7c37bd9dbbb10995b38e5dcff1b24c"]]</translatorcomment>
-            <translation>Non è stato possibile impostare l’ora fuso selezionata.</translation>
+TolkTolk records: [["825888abe341843a39ec7dc4c259127d32c7e731a0a7a8b6fbbca2c6a616a1c7", "contextual:983ff0adc873021d10d64dc94cd30026c0c183a77714a18c6f8893d6bad20757"]]</translatorcomment>
+            <translation>Non è stato possibile impostare l’orazone selezionato.</translation>
         </message>
         <message>
             <source>Could not read greetd configuration.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["edc93f2f7e086540ed79c296b756177863f18bfeac9876eaabb341b2e7f614f3", "contextual:4004b59713b4b916f62c440155b19b3bbf5c7e160d9fae6098e13e4dc82fc0c5"]]</translatorcomment>
-            <translation>Non è stata possibile leggere la configurazione di greetd.</translation>
+TolkTolk records: [["34984809fde3d05be0dc1a0bd4a35f51c0cdda29e5ad09bdb83bd1cd059d04e6", "contextual:8d06649bc7ec0538c25b71d8ae5ea7465c653fa6d99610ca84aa3c5796d98601"]]</translatorcomment>
+            <translation>Non è stato possibile leggere la configurazione di greetd.</translation>
         </message>
         <message>
             <source>Installation stopped. The target may be incomplete and may not boot.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f94a3fc0062a59921eab5ae416b418d345f1adc678bdeb717348e1dca8846c77", "contextual:e4f64c95e2374c74497bd348c645ae9d9c4e5efcc6f3bc090fb3ae7f9687c092"]]</translatorcomment>
-            <translation>L’installazione è stata interrotta. L’obiettivo potrebbe essere incompleto e non avviarsi.</translation>
+TolkTolk records: [["4c06c6c28cd7a6fb8a0280008070f3ad8aa33db3de69cc12885b035985d878db", "contextual:6e6abc24eed5d9b0f7bcfe3cf0061e34c4ecef958504eb9ae71562ac6ac4cd3d"]]</translatorcomment>
+            <translation>L'installazione è stata interrotta. Il sistema potrebbe non essere completo e potrebbe non avviarsi.</translation>
         </message>
         <message>
             <source>The plan is not eligible for real installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1892d11d68ca135cab172ee62c1de31d2725e9dc93fe978dd1152de86636ce3b", "contextual:b1e8703021fc338a3b5aba74ec3424663a07c4913d75654ce9f1f2796e7baa9f"]]</translatorcomment>
-            <translation>Il piano non è idoneo per un’installazione reale.</translation>
+TolkTolk records: [["7f1e6d829a9ad2d87b2b17ff26dda0dde2b804b57f717076163986bff9dd8cf6", "contextual:ee5834e9d8077110ce71adf77b1f714ccc253c12c5999ea7da6bf96f887d572c"]]</translatorcomment>
+            <translation>Il piano non è idoneo all’installazione effettiva.</translation>
         </message>
         <message>
             <source>The target disk path changed after authorization.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7cc7b9f7ae082352a232629b9578efa958887449233906647f985746c868d78a", "contextual:55053a82416532aad6d3931e15b2fed0891dec71d2ea8dec311f857eb27dfa65"]]</translatorcomment>
-            <translation>La path del disco target è cambiata dopo l’autorizzazione.</translation>
+TolkTolk records: [["5e25b906b6e3faa881d3ec8096e9bea69e1fb6e109ed923d395bc1e8f85bcdd9", "contextual:f33e04b520a3bcf8184deb39893ec815d0ee243b30e8dbc162778e0675951fe1"]]</translatorcomment>
+            <translation>La path del disco bersaglio è cambiata dopo l’autorizzazione.</translation>
         </message>
         <message>
             <source>The LUKS mapping name nx_lvm became unavailable after authorization.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1c8d53e0280d6f207ac24ef0743f1ad729302db0dcf7abccb2f64b45dbc6bebe", "contextual:0e7230763a09618442cca103365a6fb88edfd510666137f7e1921f8070f09a60"]]</translatorcomment>
-            <translation>Il nome della mappatura LUKS nx_lvm è diventato indisponibile dopo l’autorizzazione.</translation>
+TolkTolk records: [["8fb276f9ada36cf3b3aaeb4dae738e5ab514b161f584595673c7a0c7499d35fa", "contextual:b4c22e128a9adbb5381a881dab32833e3498fb4e56fb1ebdbc7a00a4e09b8a75"]]</translatorcomment>
+            <translation>Il nome della mappatura LUKS ‘nx_lvm’ è diventato non disponibile dopo l’autorizzazione.</translation>
         </message>
         <message>
             <source>The existing GPT partition table could not be verified.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d230cb56687f4270a070d2d1ae3cc8afff1172b26918414a816a3dd0ae1c4fd5", "contextual:53e2f9d1b71180cf73ad3546ac43d2261a544ab8a2af37a20d40cc013c3034eb"]]</translatorcomment>
+TolkTolk records: [["d230cb56687f4270a070d2d1ae3cc8afff1172b26918414a816a3dd0ae1c4fd5", "contextual:6550ef7c0e2ad71823748a3c2387be935ac097c98975226f5879e1ba99290828"]]</translatorcomment>
             <translation>La tabella delle partizioni GPT esistente non è stata verificata.</translation>
         </message>
         <message>
             <source>Preparing storage</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3419fd40610adbdb376de25dafa40fd8f0a64b8810bc7486bfd47bdc7ed72edf", "contextual:1c7ddcc7c3e4d054fccdfd8f094bb9930bdeb14d0edb3ad25ada67bf4347f62e"]]</translatorcomment>
-            <translation>Si sta preparando lo spazio di archiviazione.</translation>
+TolkTolk records: [["fbc39b18bbe16495309d4b0bfb038395476f56b0aa47fa5a81f32c5181b540ce", "contextual:d3e27f05cabea89c402ec5ece68e912a5231ae29391e221ffd012829ceea428e"]]</translatorcomment>
+            <translation>Preparazione dello spazio di archiviazione</translation>
         </message>
         <message>
             <source>Applying the approved storage plan…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["808a00f1d63f4bda57484b92cf4acd6bdfbb00f110e2cdb6ddfb764b07be82c4", "contextual:1c7ddcc7c3e4d054fccdfd8f094bb9930bdeb14d0edb3ad25ada67bf4347f62e"]]</translatorcomment>
-            <translation>Si sta applicando il piano di archiviazione approvato...</translation>
+TolkTolk records: [["d880e6b12e556b6f4defed1686ee47345e1f2bd06d9e7260a7d9324980a6653a", "contextual:d3e27f05cabea89c402ec5ece68e912a5231ae29391e221ffd012829ceea428e"]]</translatorcomment>
+            <translation>Applicando il piano di archiviazione approvato…</translation>
         </message>
         <message>
             <source>The selected EFI System Partition changed after authorization.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5377ce21d94925edec567f734a764c82ced28d113c0431a9e442a14d36e1e4d3", "contextual:b6b8540c6560c40448ec8db8a4de00c542223b9a1bd60233e39c3c02b7cb2263"]]</translatorcomment>
-            <translation>La partizione EFI System selezionata è cambiata dopo l’autorizzazione.</translation>
+TolkTolk records: [["3900aa7ab7bf51f17db51f035d8bccd3d57e0354da922c36e4c782ad550e1c9b", "contextual:24a340a0cc3035df2bb0b71470b9cd3743ddcabc77e526531daed47c628ed21e"]]</translatorcomment>
+            <translation>La partizione di sistema EFI selezionata è cambiata dopo l’autorizzazione.</translation>
         </message>
         <message>
             <source>A selected logical volume or its backing devices changed after authorization.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b3ad48cdb9475b8bd438b37bc8df16fa29d9fcba4eb4aa00ac745e1bcc2888a7", "contextual:c1fc39a1434179eec31be50130788eae550a03f108724f3c73bd5dd08e82d3dc"]]</translatorcomment>
-            <translation>Una partizione logica selezionata o i suoi dispositivi di supporto sono cambiati dopo l’autorizzazione.</translation>
+TolkTolk records: [["ef48e200b547dc249c552183346c74297ff644d305e69814d4d8ec8004f434ff", "contextual:69e3e1368714ab542f01466e6bac6deac2974e905d43df11f59f276a3bcda2a9"]]</translatorcomment>
+            <translation>Un volume logico selezionato o i suoi dispositivi di supporto sono cambiati dopo l’autorizzazione.</translation>
         </message>
         <message>
             <source>The approved storage plan is missing a required partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5f8ea3d06d587d4e0749c5f1c41bde987f53dee8783196fe8f70d6c62d972dfb", "contextual:af8177b36c563579fdaaa76f792dc5b9fa557b2e6ec6d407a31a4d4ec5b6ef45"]]</translatorcomment>
+TolkTolk records: [["5f8ea3d06d587d4e0749c5f1c41bde987f53dee8783196fe8f70d6c62d972dfb", "contextual:1a62bf27f2d120bce58a26bcb50e98a6c41f948fe83fb7a3f983b2400c088c17"]]</translatorcomment>
             <translation>Il piano di archiviazione approvato manca di una partizione necessaria.</translation>
         </message>
         <message>
             <source>The existing GPT partition table changed while adding Nitrux partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d275235f08c4fa904e23aa9c58bb40f583cd815e8af1ca26eac5f216a9e6db54", "contextual:f0dde3b2fc1b63b386ff8c13276e3a6b4da9565f9b0f3fe1510f211dff770aab"]]</translatorcomment>
-            <translation>La tabella di partizioni GPT esistente è cambiata durante l’aggiunta delle partizioni Nitrux.</translation>
+TolkTolk records: [["d264f8699ad7b1f42d85a1372e993b25289efec8ce1b154667a2c0d25b55d3b6", "contextual:808d3d547dfa1526339b1d65351a15cd8a5ce8cbcbc6ff3ccef9d2c189669248"]]</translatorcomment>
+            <translation>La tabella di partizioni GPT esistente è stata modificata durante l’aggiunta delle partizioni Nitrux.</translation>
         </message>
         <message>
             <source>The target partition table has unexpected changes.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9fc11bb22b667ef4895b08466858115d1a62ad95b45f1c4b13b456ee809050a9", "contextual:0f4ea301df2548a4a4a451ce87e1fca38d9ad0936b05d6daf79fa6cf4fdd2df8"]]</translatorcomment>
-            <translation>La tabella di partizioni target presenta cambiamenti inaspettati.</translation>
+TolkTolk records: [["027840dcd40e0d0a5a35578fce50648835e9adb356c0a082b44e1161d1ceeca9", "contextual:014ca29a8aaa8312e6ea75be2943bdba331bb4946a40cf1023f26b315220d689"]]</translatorcomment>
+            <translation>La tabella delle partizioni di destinazione presenta modifiche inaspettate.</translation>
         </message>
         <message>
             <source>An existing partition changed beyond the approved resize operation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ef5dd250c06f065a04b2a6ce0c957ef7663353cbfc24823e274daa77677f0dee", "contextual:3fe10c8ad5ff37155c11b77af2505822ed259fc50f09ec3c5020ada335715a50"]]</translatorcomment>
-            <translation>Una partizione esistente è stata modificata al di fuori delle operazioni di ridimensionamento approvate.</translation>
+TolkTolk records: [["189751db113dab86271c9b667f71b6ae08bc91534886bdfa6de8b5c501fbfdfb", "contextual:a058b3e0aacef86e445d0b87cb4445043b80a93fd8e752a9e274293ae1721c25"]]</translatorcomment>
+            <translation>Una partizione esistente è stata modificata al di fuori delle operazioni di ridimensionamento autorizzate.</translation>
         </message>
         <message>
             <source>The created partitions do not match the approved layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a69138b3a9789317fa8a451c3b77235704e19c25588cc82fc697ce0e477a3fb8", "contextual:40877c58a0d2c5cf02c0bb2cac38f60a80dea77a353653932917a43434bf1807"]]</translatorcomment>
+TolkTolk records: [["a69138b3a9789317fa8a451c3b77235704e19c25588cc82fc697ce0e477a3fb8", "contextual:a1b7ecf4baf20e3e0e18fd8d3568bbd070c93813b84014ae548281cc77c3edbd"]]</translatorcomment>
             <translation>Le partizioni create non corrispondono alla disposizione approvata.</translation>
         </message>
         <message>
             <source>The applied partition table does not match the reviewed manual layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cafba44737b05512495cad5a3a0c36d31f6ac2a642c9b52f0362fd5af3c55a86", "contextual:96c85a8e5769b9182c87bfebc2d1c75712032a9074c40a3fb4d231234249fcba"]]</translatorcomment>
-            <translation>La tabella di partizioni applicata non corrisponde alla disposizione manuale esaminata.</translation>
+TolkTolk records: [["aba4dfc29ca412c0661add560b7a37f89e38cdeaa18ad8e63bb4cbe80e5e6ee8", "contextual:382860532565b855910e22cc11134f792bb6c57b7405ff7a691a5a37dddf9e34"]]</translatorcomment>
+            <translation>La tabella di partizioni applicata non corrisponde alla disposizione indicata nella guida.</translation>
         </message>
         <message>
             <source>The applied partition count does not match the reviewed manual layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ab856f87fe358c6a39fcb1ddf00bf38ea31a03c769d65ebca4a0871d1362ac72", "contextual:93cba5e3d37a5c1f473ae36a5935f1a17d434af06ea29506a596c9b7d68c77d4"]]</translatorcomment>
-            <translation>Il numero di partizioni applicato non corrisponde alla disposizione manuale esaminata.</translation>
+TolkTolk records: [["eed50a08b963727c0036e0bfd0bf5d9d621767bb1f9d83d350fee9c4c59ced22", "contextual:eb08fb3526fb662227477e690ca052b860101a50ed22815453e87ebf514232d1"]]</translatorcomment>
+            <translation>Il numero di partizioni applicate non corrisponde alla disposizione indicata nella guida.</translation>
         </message>
         <message>
             <source>Formatting filesystems</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["52474dfee0cf8e387d666ba9dc4272e21ff2d224f3df41f39a75e7be3ce3e25e", "contextual:2f6bd62267097d0881828ae04f1f9e4e579c3a3feb4f37cf5a9e70fd17458924"]]</translatorcomment>
+TolkTolk records: [["52474dfee0cf8e387d666ba9dc4272e21ff2d224f3df41f39a75e7be3ce3e25e", "contextual:440d5c1b10834177e6711eb5304ce87478d99c408074814ad42c1faac80b8ba0"]]</translatorcomment>
             <translation>Formattazione dei file system</translation>
         </message>
         <message>
             <source>Creating the EFI and encrypted filesystems…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aee28a111e4ca10d77f85544db9032711c7dbecf0abc1a9ef9e02f76cd054707", "contextual:2f6bd62267097d0881828ae04f1f9e4e579c3a3feb4f37cf5a9e70fd17458924"]]</translatorcomment>
-            <translation>Creazione dei file system EFI e crittografati...</translation>
+TolkTolk records: [["75a6048d29dc7a3e9baa6a04bda1595cd005a8f128b767658b37546a94d45c09", "contextual:440d5c1b10834177e6711eb5304ce87478d99c408074814ad42c1faac80b8ba0"]]</translatorcomment>
+            <translation>Creazione dei file system EFI e crittografati…</translation>
         </message>
         <message>
             <source>Could not create a temporary installation mount directory.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7d0072a573ea884bc231e5a96036e86c59b360537031fe8deba1fe48924c35fc", "contextual:42fee490d4aa5c0874a5405fd263d8ddc181fac16b3b06c9dd38d9c4c966ec74"]]</translatorcomment>
+TolkTolk records: [["7d0072a573ea884bc231e5a96036e86c59b360537031fe8deba1fe48924c35fc", "contextual:847b27c93504db4fd3e6cd73953e581d1966b23955d750192c844522ddd7725b"]]</translatorcomment>
             <translation>Non è stato possibile creare una directory temporanea per l’installazione.</translation>
         </message>
         <message>
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5f866cfa33ee73764f87fc790aa62e8d3a233f79197a1ea80fc09df3598e1f83", "contextual:5ef23d7b5a4f65456c40b2fabc87bb446a6f1ddb02dde57e0fed1c7514c2bc56"]]</translatorcomment>
-            <translation>Montaggio del target di installazione</translation>
+TolkTolk records: [["c902823b75492abe42b46ea7acfcf868617a75bb909f09e93072596d1f404683", "contextual:f659d0950895021896e11c86fd0cfbf91d5c750b338d9e83d94701cbf49d94eb"]]</translatorcomment>
+            <translation>Obiettivo di montaggio</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cdb43b18e2b5c54f8757b22af4fecbd185a41cb66f12980a05b4e99db2698e37", "contextual:5ef23d7b5a4f65456c40b2fabc87bb446a6f1ddb02dde57e0fed1c7514c2bc56"]]</translatorcomment>
-            <translation>Caricamento dei nuovi file system…</translation>
+TolkTolk records: [["45d0e95efded98fea3cbe800616571e4ead1d0284196ad1931cf2b9082d804aa", "contextual:f659d0950895021896e11c86fd0cfbf91d5c750b338d9e83d94701cbf49d94eb"]]</translatorcomment>
+            <translation>Sta montando i nuovi sistemi di file…</translation>
         </message>
         <message>
             <source>Could not create filesystem mount points.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5059d9a3fc51e5f89d8941c4fbe4e6525653b6b63083f7ae193c9b60330c7373", "contextual:828a424ac2acc6451867702b630417a0be594591d01c1c27a05affd1dab63efc"]]</translatorcomment>
-            <translation>Non sono stati creati punti di montaggio per i file system.</translation>
+TolkTolk records: [["7ba43ddf7d5e4a96834b0164159b079821b7e01eda0cb56368d27d586f91d8ca", "contextual:fb226429469856b055b86ade2542542a6d4f089eed9a8196a16be65467276895"]]</translatorcomment>
+            <translation>Non è stato possibile creare i punti di montaggio del file system.</translation>
         </message>
         <message>
             <source>Installing base system</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["70c17005b1b3796c771a53e122fc1a32661559f0678a2d4be69573416d5cabf3", "contextual:bf49b35500c17fffc987290bd60f9b0a8148690eb09afc777336dbd1f6e20e95"]]</translatorcomment>
+TolkTolk records: [["70c17005b1b3796c771a53e122fc1a32661559f0678a2d4be69573416d5cabf3", "contextual:93146746a804674294052fce575601e6b136dc50767d554477bf4cfb511a59b5"]]</translatorcomment>
             <translation>Installazione del sistema di base</translation>
         </message>
         <message>
             <source>Extracting the Nitrux image…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["abeb2ad13e0d1d9e4623603640551d93850a9c690bb8c6f933d15489c3f9ac3a", "contextual:bf49b35500c17fffc987290bd60f9b0a8148690eb09afc777336dbd1f6e20e95"]]</translatorcomment>
-            <translation>Estrazione dell’immagine di Nitrux…</translation>
+TolkTolk records: [["10138e6da8f6e55c86e2611fe660009ced31922f887423488b9f669a4c053fa9", "contextual:93146746a804674294052fce575601e6b136dc50767d554477bf4cfb511a59b5"]]</translatorcomment>
+            <translation>Estraiendo l’immagine di Nitrux…</translation>
         </message>
         <message>
             <source>The installation image is missing LVM or encrypted-volume initramfs support.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4e8d540f4ffeebcf0dde21bbb0176cbb165bfc2ecd6a62beefe4dcf2815770bd", "contextual:a5d1a3616ae0e39ec2ac7718b2338848edbb71c03415d5fd043caf9c54b96318"]]</translatorcomment>
-            <translation>L’immagine di installazione manca del supporto per LVM o file system crittografati.</translation>
+TolkTolk records: [["717cba14ce8b30225a2b5449227f5f1a66d536ef2d4aecae7d4aea204c841607", "contextual:e7893ac223926f301fc2a2bdf96473152bd37d94743eeee393a3c030142ef5a9"]]</translatorcomment>
+            <translation>L’immagine di installazione manca del supporto per LVM o initramfs di volumi crittografati.</translation>
         </message>
         <message>
             <source>The image already contains /swapfile; refusing to overwrite it.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["73e0909de1d96989e3ceb35bbb0ea1b39b03da832ee58d89df0d668048b708e5", "contextual:1b16fe6dead938c5d03c24f6e677e943f2b8b568b1226410f3e1b7496b0d37f5"]]</translatorcomment>
-            <translation>L’immagine già contiene la directory /swapfile; non si può sovrascrivere.</translation>
+TolkTolk records: [["3e48dd7f70c1da8acdbf39b39889da4054c9757d280aa64bb77a774486475851", "contextual:e4979788017c14564d01a694205e7fdd29420a2c28338fb60634967a4077e906"]]</translatorcomment>
+            <translation>L’immagine contiene già il file /swapfile; si rifiuta di sovrascriverlo.</translation>
         </message>
         <message>
             <source>Configuring installed system</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7e669469c7f7c2acc01bc636193b9a28186bc8bdd6e1ce2d9c466da857e09fb3", "contextual:157c555a673f17720a6d7db193d31a59941e36e97bab864410669099b46f2501"]]</translatorcomment>
+TolkTolk records: [["7e669469c7f7c2acc01bc636193b9a28186bc8bdd6e1ce2d9c466da857e09fb3", "contextual:1dbf3f0f4550ce7aeca05046233f440e52919b29bd010e31146ef00d5e089b9e"]]</translatorcomment>
             <translation>Configurazione del sistema installato</translation>
         </message>
         <message>
             <source>Writing locale, keyboard, storage, and account settings…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["232ee37980674c532ec0a2016d92914aca146cb3015fe18071f19463b1334ff2", "contextual:157c555a673f17720a6d7db193d31a59941e36e97bab864410669099b46f2501"]]</translatorcomment>
-            <translation>Scrittura delle impostazioni di locale, tastiera, archiviazione e account…</translation>
+TolkTolk records: [["2d74059ef7a4eb11e1981a8763a892fb785d77da066cfa9322579801444f9bd9", "contextual:1dbf3f0f4550ce7aeca05046233f440e52919b29bd010e31146ef00d5e089b9e"]]</translatorcomment>
+            <translation>Sto scrivendo le impostazioni per la lingua, la tastiera, lo storage e gli account...</translation>
         </message>
         <message>
             <source>Configuring Nitrux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["46c024f975b69e66f7fb2afc54390d156ab1ec4ae4f4b013e70164e447b21c22", "contextual:bc538480187a08610a1b9d8e06d4596f90ee25708fbad5ca89323f423eaa32d7"]]</translatorcomment>
+TolkTolk records: [["46c024f975b69e66f7fb2afc54390d156ab1ec4ae4f4b013e70164e447b21c22", "contextual:cf15ba919446f50f495228199e7024f9aa326e34bad45b5e81ce9a21fa9072db"]]</translatorcomment>
             <translation>Configurazione di Nitrux</translation>
         </message>
         <message>
             <source>Selecting the kernel and generating initramfs images…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["097e6a9cba3ce5416e3524bb9fe9f72dfc34fb6b63190926af19cadc77b8eeb1", "contextual:bc538480187a08610a1b9d8e06d4596f90ee25708fbad5ca89323f423eaa32d7"]]</translatorcomment>
+TolkTolk records: [["097e6a9cba3ce5416e3524bb9fe9f72dfc34fb6b63190926af19cadc77b8eeb1", "contextual:cf15ba919446f50f495228199e7024f9aa326e34bad45b5e81ce9a21fa9072db"]]</translatorcomment>
             <translation>Selezione del kernel e generazione delle immagini initramfs…</translation>
         </message>
         <message>
             <source>Configuring UEFI boot</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["11376f270c35f2e9040c401e7f2898f9f771fb7bbc9fb52b9a983be99813e18b", "contextual:8b52b55bb1441fc32866da9b450d4ff8ff0058c9c5e4a5c38b3f1c71fd7261e4"]]</translatorcomment>
+TolkTolk records: [["11376f270c35f2e9040c401e7f2898f9f771fb7bbc9fb52b9a983be99813e18b", "contextual:dc191a6ffe23b7202a8c951b7ee7ec3d545672da5ae3d2f609e4d44bb76eacf9"]]</translatorcomment>
             <translation>Configurazione dell’avvio UEFI</translation>
         </message>
         <message>
             <source>Installing Nitrux signed boot files…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b184a137a0dac2c6a782da513f21556d143f0cf648f0361e3feaba2c5f11d784", "contextual:8b52b55bb1441fc32866da9b450d4ff8ff0058c9c5e4a5c38b3f1c71fd7261e4"]]</translatorcomment>
+TolkTolk records: [["b184a137a0dac2c6a782da513f21556d143f0cf648f0361e3feaba2c5f11d784", "contextual:dc191a6ffe23b7202a8c951b7ee7ec3d545672da5ae3d2f609e4d44bb76eacf9"]]</translatorcomment>
             <translation>Installazione dei file di avvio firmati di Nitrux…</translation>
         </message>
         <message>
             <source>Could not read GRUB defaults.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a975582823f9f1dccf14351b9236f3a54a80289eafd9d1fb0aa1e7bf031b882f", "contextual:4dc8df3de7e93c8c5e00bd562bc595ed4458b868a9e8d74fb55516b986489f4f"]]</translatorcomment>
-            <translation>Impossibile leggere i valori predefiniti di GRUB.</translation>
+TolkTolk records: [["0b6726726c11dc41d90ccde390af93bb0f70e51617b8b7642974bf059670e677", "contextual:df283c899236e17005f514575238376d7d38ee0b73a730fef24ceafcad784ec1"]]</translatorcomment>
+            <translation>Non è stato possibile leggere i valori predefiniti di GRUB.</translation>
         </message>
         <message>
             <source>Could not make the security test boot entry generator executable.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fbe83fecd077473980bc8f50c315fec5716f19691fc491b22a1c41ea49e8825b", "contextual:7dbc009ceb341948d24ab189439eb23edcccd6815feba1b36bcac30dda045a5d"]]</translatorcomment>
-            <translation>Impossibile rendere eseguibile il generatore di entry di avvio per il test di sicurezza.</translation>
+TolkTolk records: [["92a2ca00c924b778cee1bb06d015f3d5cce3762de1c202694b237a9c1c3bd529", "contextual:1c92697e1c0be196d13ece583a8abbfa0f28e79245fbd2f988a91434c1b354a9"]]</translatorcomment>
+            <translation>Non è stato possibile rendere eseguibile il generatore di voci di avvio per il test di sicurezza.</translation>
         </message>
         <message>
             <source>The EFI partition is missing shim or MokManager.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["098cf9a79d92831ea36e449725f4380c1ff5a77b2722bdc45f0b575a2c0bbf90", "contextual:bfc8dae42d7caa41086475c6cae18358b9647e50a0634511747d9987450e189c"]]</translatorcomment>
+TolkTolk records: [["098cf9a79d92831ea36e449725f4380c1ff5a77b2722bdc45f0b575a2c0bbf90", "contextual:3a28757314905b4bb1581c4ceb9dda1d0c89d8977e6e90d69d57b30117501219"]]</translatorcomment>
             <translation>La partizione EFI manca dello shim o del MokManager.</translation>
         </message>
         <message>
             <source>Could not prepare Secure Boot verification.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e7844f30018b62aa4d48a2c08f3df32fe62cbd07aba98901d9509dbc162c3528", "contextual:7f9323cb0c2ef52bf7ea749c903e38ddb8ddd6784a8478a5939b4a2e0cf012e5"]]</translatorcomment>
+TolkTolk records: [["e7844f30018b62aa4d48a2c08f3df32fe62cbd07aba98901d9509dbc162c3528", "contextual:7ba153060606718a8a140c73001ebf64c1d55e1580894105249339c8a8a85a03"]]</translatorcomment>
             <translation>Non è stato possibile preparare la verifica di Secure Boot.</translation>
         </message>
         <message>
             <source>The installed kernel is missing.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["68862a594cf3d26d47d98cc737479da9d70615915f982e3ea09cbfb2e6c3d440", "contextual:43020d8270c25b976fd14c45f38def7d529ef1eb1535861ad87bdc7030e5663f"]]</translatorcomment>
+TolkTolk records: [["68862a594cf3d26d47d98cc737479da9d70615915f982e3ea09cbfb2e6c3d440", "contextual:9380ece87bfe4ad7c2072761e743170d235287be2d4121a4e2c13b1e33fd4994"]]</translatorcomment>
             <translation>Il kernel installato manca.</translation>
         </message>
         <message>
             <source>Could not read the firmware Secure Boot state.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7d710db0b54958d0ac0f8b5a357afa40d95df22bf1eb1f3ea01b2e39b7e4d75e", "contextual:afa169714f0c148fc3c2d1a62bedae197de9878fea13516ab5f1958f36459f53"]]</translatorcomment>
-            <translation>Non è stato possibile leggere lo stato della configurazione Secure Boot nel firmware.</translation>
+TolkTolk records: [["a30f2ca03885604a09a00556bab35e1d3a789efac96627afedf8a975535fb481", "contextual:51579df81ec5bb04c355d8ac3edf57c1eeb606c503f73befb1844e65720e537a"]]</translatorcomment>
+            <translation>Non è stato possibile leggere lo stato della funzionalità Secure Boot del firmware.</translation>
         </message>
         <message>
             <source>Invalid firmware Secure Boot state.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["dac05db2cada7927ea88fce026d1c6dd68c051110806370030abf4aa552f333f", "contextual:a2ac3c5747ed87964dc7ae692c7c1dd2f8e8b7c0f97b09e288ffa9cb1173b9dd"]]</translatorcomment>
-            <translation>Lo stato della configurazione Secure Boot nel firmware è invalido.</translation>
+TolkTolk records: [["6e6d9c69efc4bf0cc795c45b5449d81269a55f97ab046456854feb266876b779", "contextual:7acbb0b6ba721c160954dda9c4ea92110451d3d7a61a0f7d09be2c346fb3f846"]]</translatorcomment>
+            <translation>Stato non valido della Secure Boot del firmware.</translation>
         </message>
         <message>
             <source>Secure Boot</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["208b86c7637b82ee891d0c3edbc15a778a4db94c2f7ea6a27f8397d56b6e0cb1", "contextual:c9d7c60f7004c52bb9bfe97be4b69b7fff935cf696af6909b8dbab4cb7f263fe"]]</translatorcomment>
-            <translation>Secure Boot</translation>
+TolkTolk records: [["b993126a4ffb82f5eeece6533c81ff2f877ca24db785ca73cd0827e6d571a548", "contextual:764882bcc57ac61f0f00fa6b2e7d08a74d8d52e0b5c62967d9da4c9c302d2cf0"]]</translatorcomment>
+            <translation>Avvio Sicuro</translation>
         </message>
         <message>
             <source>Approve the Nitrux certificates in MokManager at reboot using your account password.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3a276a4f02d33f1ba4bc95250ea279aa3c21187b02680d791a74df7865a4c611", "contextual:c495efc7707c66c2205f83eebc9b2b852dc98c675e508096d721d37c8c62d8aa"]]</translatorcomment>
+TolkTolk records: [["3a276a4f02d33f1ba4bc95250ea279aa3c21187b02680d791a74df7865a4c611", "contextual:39af02ce144e5fc169b408c681a82ef0357e17bff8a68fc82fec84dceab7bc88"]]</translatorcomment>
             <translation>Approvare i certificati di Nitrux in MokManager al riavvio utilizzando la propria password.</translation>
         </message>
         <message>
             <source>Finalizing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0e2d9dc723d26634f071b8072a314fa03f3a17939b63a8577da316b1f861998e", "contextual:f4e65d329b637b43da2158725bbd98fc602acb42f13a3a2e0cbc410352a3990b"]]</translatorcomment>
-            <translation>Finalizzazione</translation>
+TolkTolk records: [["af3afaf8589e011bd09378828e5abe69379fe0a1d9d1f04e54c2665fa5641468", "contextual:12bcf9c529bda6c8b83f7c5b95c36c6ffa8921d337ed7853e4f86156c905282a"]]</translatorcomment>
+            <translation>Conclusione</translation>
         </message>
         <message>
             <source>Removing live installer packages…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2188ca905cc19a89e9eb3d3b30317d0f66615c521aaa3286a110732ee03d9fad", "contextual:f4e65d329b637b43da2158725bbd98fc602acb42f13a3a2e0cbc410352a3990b"]]</translatorcomment>
-            <translation>Rimuovimento dei pacchetti installatori dinamici...</translation>
+TolkTolk records: [["e0399ab7fc5e78176674f588152a31cfcf0396d1e419c6d56442410bf95816da", "contextual:12bcf9c529bda6c8b83f7c5b95c36c6ffa8921d337ed7853e4f86156c905282a"]]</translatorcomment>
+            <translation>Rimuovendo i pacchetti installatori attivi…</translation>
         </message>
         <message>
             <source>Finishing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0052205c862f09bf0aada647c8e91ef6941f33675fc615954fd4d2c55a5cf057", "contextual:d293e1dc93c65ca15625daa62406190e595bc0e62ac1a57972c702e90d372187"]]</translatorcomment>
-            <translation>Finishing</translation>
+TolkTolk records: [["88482834519e6c37cda08d885aa0583c22e10cbefcc9ec886c67defe3c2042c6", "contextual:fbe389074d02a9a3334027d6cf87fbd609e449bf9e85c5207ee4b3a09aabf44e"]]</translatorcomment>
+            <translation>Concluso</translation>
         </message>
         <message>
             <source>Installation stopped</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a2af97cdf4f9f4299b15ab45c0c322111e57d910087443fcd08a071a1482ec2d", "contextual:d293e1dc93c65ca15625daa62406190e595bc0e62ac1a57972c702e90d372187"]]</translatorcomment>
+TolkTolk records: [["a2af97cdf4f9f4299b15ab45c0c322111e57d910087443fcd08a071a1482ec2d", "contextual:fbe389074d02a9a3334027d6cf87fbd609e449bf9e85c5207ee4b3a09aabf44e"]]</translatorcomment>
             <translation>L'installazione è stata interrotta</translation>
         </message>
         <message>
             <source>Unmounting the target filesystems…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["86846116a588ce0b3e79fb17b8749c882cdc607f8b0e6e14eb03d1bdd97c042e", "contextual:125e62f778ab06f1d79794124dc1a6b69952603f1ce80cf3aaf61a860bb862fd"]]</translatorcomment>
+TolkTolk records: [["86846116a588ce0b3e79fb17b8749c882cdc607f8b0e6e14eb03d1bdd97c042e", "contextual:330dd11e3c576f152c639b410a222a42afe751eea35ae1a8a465b49545c456cc"]]</translatorcomment>
             <translation>Staccando i file system di destinazione…</translation>
         </message>
         <message>
             <source>Complete</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["143b270a32602d412babf2724ec0640dda0d5a43485e5a7520b05b53fa94b303", "contextual:14a6679dd955eaef4aeef04534f4d64f659041dd6d3221c1c0b55eaaff2910f2"]]</translatorcomment>
-            <translation>Complete</translation>
+TolkTolk records: [["948d392455cc69c46a767464e4956c3e4d974679cc78e201a89e6da81b4d6ef2", "contextual:24ccf33591d404cc84425966ebb204c0711bfdf9488376e0ce9b620e60182389"]]</translatorcomment>
+            <translation>Completato</translation>
         </message>
         <message>
             <source>Nitrux was installed successfully.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a94693f7e7bf2f00d837ab5c3c46b6424362d4c56b65c544e1b037b31c3c28da", "contextual:ff21bb31e7f47884a4591117b3381cbac393acb6d3c3b95c1ab54bf5ffa73a8f"]]</translatorcomment>
+TolkTolk records: [["a94693f7e7bf2f00d837ab5c3c46b6424362d4c56b65c544e1b037b31c3c28da", "contextual:1600ec05c0ae6ab94afcc0815fd8d1c7ab666776bef136a6411c2bd4160b29b2"]]</translatorcomment>
             <translation>Nitrux è stato installato con successo.</translation>
         </message>
         <message>
             <source>The plan contains missing or unexpected fields.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["adc93170bb26736cc0c134fbf1725620098abacc4390ad721f7f43e702f01444", "contextual:33eeb48e5c1590953e6b99b2fb15ae0a9e024847507e1786f78d2101a30cc1cb"]]</translatorcomment>
+TolkTolk records: [["adc93170bb26736cc0c134fbf1725620098abacc4390ad721f7f43e702f01444", "contextual:05fabfbaa3568893fcd0dae425f16143d18cb8f17fd6aa4b26aa4470ce08c878"]]</translatorcomment>
             <translation>Il piano contiene campi mancanti o inaspettati.</translation>
         </message>
         <message>
             <source>The plan has invalid firmware flags.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3bafe17e959e12d4dccfd8e83a5e1b3935f8e863bdf8be218434fc9c78210b69", "contextual:6b2253a138d422f1398cff7d06e0c8ced4965c550bd20413080d42306a5ba3b0"]]</translatorcomment>
-            <translation>Il piano presenta flag di firmware invalidi.</translation>
+TolkTolk records: [["b85d2d330d028d0c620a999be2b65397da0d275e1d044cb51e35c3227f19912c", "contextual:9eddf1e868f7978d90bee235e4cfde319e2819fbe85172aab431c08365cc50bc"]]</translatorcomment>
+            <translation>Il piano presenta flag di firmware non valide.</translation>
         </message>
         <message>
             <source>Debug-only plans cannot be sent to the privileged helper.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9eb8b8590202d2d8f3beb16ae775312f6b6534a3c8d86f321d2310c687b7b904", "contextual:848145f8aa99cf09667faefbbc7b507bddfab186f7666b2ab8907613a56eb86c"]]</translatorcomment>
-            <translation>I piani per l’uso esclusivamente in modalità di debug non possono essere inviati al helper privilegiato.</translation>
+TolkTolk records: [["355b6d19c2b9135c8321d6b0c3a87638a5584c5d3dc506f05b242786981fb58e", "contextual:3a370e87336e2568f7be66775e5cf1edc6ef6135113af461ac56bf64e9ee3369"]]</translatorcomment>
+            <translation>I piani per l’uso in modalità di debug non possono essere inviati all’aiutante privilegiato.</translation>
         </message>
         <message>
             <source>This helper requires a verified UEFI environment and GPT plan.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6c23387507755bc3691d1cc86d0e74b82380c95a23651882c8db4f6962c03462", "contextual:b9dd77d271076c41b7166b6904abbe9fb0d103776a72e00f801cb0bb74305316"]]</translatorcomment>
-            <translation>Questo helper richiede un ambiente UEFI verificato e un piano basato su GPT.</translation>
+TolkTolk records: [["b52a775a530e6a6532d4620d350f2443d7656fd1227cfbb031fdf4efe8b34cf1", "contextual:af72b1472fe41e6e4021eea8a63a14a558480826cd815c9667337fe1d3b102be"]]</translatorcomment>
+            <translation>Questo strumento richiede un ambiente UEFI verificato e un piano GPT.</translation>
         </message>
         <message>
             <source>The image source is invalid or unsupported.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1af75120bfb30436dd714c2f15614ca1ea1e9470d168ed671276260fe49f3f01", "contextual:9cd194c7b2debcfa2da3458d21a840cf2b8b02779a11ac0103268bd9b5695a8d"]]</translatorcomment>
+TolkTolk records: [["1af75120bfb30436dd714c2f15614ca1ea1e9470d168ed671276260fe49f3f01", "contextual:c3efd3c5c087a7e76dda38826068939a5591bf71a3a3109b9c21b12b240e48e4"]]</translatorcomment>
             <translation>La sorgente dell’immagine è invalida o non supportata.</translation>
         </message>
         <message>
             <source>The installation image is not a readable file.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b5518dc516094b23206a6bf6eb6a66861d5af816d6f07a6a8b739c3c1c804555", "contextual:414320e5749c13053291b6c7f047c09e30991afd27e03fa2108454ca2b005b94"]]</translatorcomment>
+TolkTolk records: [["b5518dc516094b23206a6bf6eb6a66861d5af816d6f07a6a8b739c3c1c804555", "contextual:2a691cc6a3699b1559cf298abe5e444ac540488187473f14c212e11142a96955"]]</translatorcomment>
             <translation>L’immagine di installazione non è un file leggibile.</translation>
         </message>
         <message>
             <source>The plan contains invalid or empty configuration values.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7d8a5df79bd1cd74f14d241783bd98ab3e9d078222347d943fe579fdd8d6fbf5", "contextual:0df132e4bf6c6ab0d3b66b5cf9b594a46fe75ae9db80662b0987f1bef946f666"]]</translatorcomment>
+TolkTolk records: [["7d8a5df79bd1cd74f14d241783bd98ab3e9d078222347d943fe579fdd8d6fbf5", "contextual:b808ec2010663b4ea285218942625018031126fa62316f4fc3a2679e0384b5a6"]]</translatorcomment>
             <translation>Il piano contiene valori di configurazione invalidi o vuoti.</translation>
         </message>
         <message>
             <source>The locale or time zone identifier is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5dbdbbb4eccf8552e9707ec637a8ebe3990e2c4f74b35dbbb17c2a8b72225b92", "contextual:e2e6e83659503d36d161b0e6fff05936ef78e55e9ce009982038bdb1d96b22e4"]]</translatorcomment>
-            <translation>L’identificatore della lingua o dell’ora zone è invalido.</translation>
+TolkTolk records: [["2f872f2a06ccad6c055e54f408eae0c69ad5b8d919f386a92ee6180feaa60ab5", "contextual:7469abb1e0d9676590c628614822db6339c61025a2ee9150f7984969d7f89bd0"]]</translatorcomment>
+            <translation>L’identificatore della lingua o dell’ora non è valido.</translation>
         </message>
         <message>
             <source>Keyboard settings contain unsupported characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aaaa196c64f8d8be07b7f294e46f52abd7af5963e74902af6163ef1021489bd6", "contextual:89f9fb35a76a46ac1ea8a6848f1b990573826c9c7958fc8f526c2e9c6023cae4"]]</translatorcomment>
+TolkTolk records: [["aaaa196c64f8d8be07b7f294e46f52abd7af5963e74902af6163ef1021489bd6", "contextual:8cbcda9d3d05cdaf47f598165af58decfd6add49db463b3b147d9778cb696c5f"]]</translatorcomment>
             <translation>Le impostazioni della tastiera contengono caratteri non supportati.</translation>
         </message>
         <message>
             <source>The plan no longer matches the live system discovery results.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5745824d61ca5c15fd4562fafcbc80d1b60118aabcd450e5bbb58af522e58ba6", "contextual:73b710cba4f7eb65c776feecd52dda74826a5ca3fa712ea6d690c4e1d4e93458"]]</translatorcomment>
-            <translation>Il piano non corrisponde più ai risultati della scoperta del sistema attivo.</translation>
+TolkTolk records: [["5cf7cfadbc6fdb7a4a4197fba8140b8594a92c962be6354d381986013c0ebe6f", "contextual:1d6a4d7ab31d557701428edb3c113ca2a2921847f6b8ff5f35b646763dd7cb38"]]</translatorcomment>
+            <translation>Il piano di configurazione non corrisponde più ai risultati ottenuti dall’analisi del sistema attivo.</translation>
         </message>
         <message>
             <source>The storage selections are malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6ac5b977316c35c15ec4dc4ba56c6538bf8739b4e44fcee7d8ebc2f237a07c55", "contextual:ae6b3b0c9c9d0c82172ad835d5d2cebd84ff1076143af635786fa1b3081384ff"]]</translatorcomment>
-            <translation>Le selezioni di archiviazione sono errate.</translation>
+TolkTolk records: [["08ae23b4000de8bdb2ab639a8ea8547efe5043992567b8048260a8dc9caa330f", "contextual:849c59552b36eb19a3735f53bb8ea2c38d4242223a8f50c5c68a40121f0ab7d5"]]</translatorcomment>
+            <translation>Le selezioni di archiviazione sono irregolari.</translation>
         </message>
         <message>
             <source>The partition labels are malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9baed6939edd40cfa050ef5e161aceaab040ba42724dea0033f55164f7851463", "contextual:d0ed25629c5c26600109a92b8646790b3573adb76bd4f86c3c017b5049ed9f9f"]]</translatorcomment>
+TolkTolk records: [["9baed6939edd40cfa050ef5e161aceaab040ba42724dea0033f55164f7851463", "contextual:e0ce0edf30aca811a4490c29f9cfe10b0c52ab3aae99d59944b510fcc620b182"]]</translatorcomment>
             <translation>Le etichette delle partizioni sono errate.</translation>
         </message>
         <message>
             <source>A manual partition assignment is malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ce5440fa12ffd15fd1d715a50d694ca302e71797ebc101b7dc21da962211f9af", "contextual:2056a8f096bdece2fd9a6a16d3dfd67d6fedb93dc44728bbfc17012f56bb47fe"]]</translatorcomment>
-            <translation>Un’assegnazione manuale delle partizioni è errata.</translation>
+TolkTolk records: [["074411c2700a41abf18cfc8f45a6158ad2f8614355e7dc8957e52dc2cb3a70a6", "contextual:ab5bbd05c5d7b93636fa35e22ba2d6e0658c2b434196208364f2357ca941bc0e"]]</translatorcomment>
+            <translation>Un’assegnazione manuale della partizione è errata.</translation>
         </message>
         <message>
             <source>A partition size is malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["239a8e47b01beaa7c7fb5383726f9477895cc576454be559dcf73920eff51b8c", "contextual:4ee09db49b7561aec7d9f0d06574217af7bdd524285c7412e2f874b116d16e06"]]</translatorcomment>
+TolkTolk records: [["239a8e47b01beaa7c7fb5383726f9477895cc576454be559dcf73920eff51b8c", "contextual:c501a33c615dfa4933c54029cb25f881c83a1235cf144a588c9133788e49d402"]]</translatorcomment>
             <translation>La dimensione della partizione è errata.</translation>
         </message>
         <message>
             <source>The plan does not match the configured Nitrux defaults.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3c522c10a954241222cd088642e903dfe9baf575e549fa08ff9a615d9f02ecd2", "contextual:28988bb110d790c9d7649e8e34cd9ad970cc7933cca11a6dbed49d7c5a327cab"]]</translatorcomment>
+TolkTolk records: [["3c522c10a954241222cd088642e903dfe9baf575e549fa08ff9a615d9f02ecd2", "contextual:5c570f9b57e6c4388a5a6703124c05447fe2fae5e4d5dc2996f105f81ad46326"]]</translatorcomment>
             <translation>Il piano non corrisponde alle impostazioni predefinite di Nitrux.</translation>
         </message>
         <message>
             <source>The EFI partition recommendation is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7d5f646453e75e69defa767eb9021ecf174164bd42731b2bd19263222cdb82c8", "contextual:0c4ff161df0a17229881bcdc1ee2ecb6aaac661f27c1a537f094f8636d0aac49"]]</translatorcomment>
+TolkTolk records: [["7d5f646453e75e69defa767eb9021ecf174164bd42731b2bd19263222cdb82c8", "contextual:57b1792f7de83b809e81568544c011f8df300e1bf5dc1e83755b15fcf3aeff70"]]</translatorcomment>
             <translation>La raccomandazione per la partizione EFI è invalida.</translation>
         </message>
         <message>
             <source>The account options are invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["baff13f65a9ce2a5ebd7c731e3edd215be052820367c09733ebccba2c2d1e2d4", "contextual:03acaa6c95bcee7d6a5c6f9c4c50db0bccea75c3e5e7371034da222cb6d5b79d"]]</translatorcomment>
+TolkTolk records: [["baff13f65a9ce2a5ebd7c731e3edd215be052820367c09733ebccba2c2d1e2d4", "contextual:695fbf7e7f5772c2f3e1831740d447deb59755719c9b4c31d2151b454dec8801"]]</translatorcomment>
             <translation>Le opzioni dell’account sono invalidhe.</translation>
         </message>
         <message>
             <source>Password confirmation is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e9073f6e7fca75533d0f10f8ca2370d5e4d252f810a00b8bdf5afcd927bc4043", "contextual:599816ab6cb273c6d9bcb8a4d6a44b5192ac3ca326c5786abbf635dfeb0ada92"]]</translatorcomment>
+TolkTolk records: [["e9073f6e7fca75533d0f10f8ca2370d5e4d252f810a00b8bdf5afcd927bc4043", "contextual:27e796c7a9e867666fa5ac0e335ff23839d598de6e42863bb9e2ff01f1679928"]]</translatorcomment>
             <translation>La conferma della password è invalida.</translation>
         </message>
         <message>
             <source>Encryption passphrase confirmation is invalid.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8df21613db32bba61b34a070f742cc2560be3fd1ff4dc5e08af6bb52756ddbd8", "contextual:b34765f928fd2a8c15a8dd53e94bb93625f0de086b692a5642fb3797f9bd31b2"]]</translatorcomment>
-            <translation>La conferma della frase di accesso crittografico è invalida.</translation>
+TolkTolk records: [["cdb83f6ee4cd63c1bdeb6f108dc76a0f5ef997e9bac6d61c9f4794311772c97b", "contextual:da4775a5626fb247dc5e37af6f658bc72b721028e3d6fbe431e44644592a52b2"]]</translatorcomment>
+            <translation>La conferma della frase di passaggio per la crittografia è invalida.</translation>
         </message>
         <message>
             <source>The user group list does not match the configured Nitrux defaults.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4c362f46cc83fbd0e642f13158676ea86cc88099ce8528afa34fe0617d42087", "contextual:77d949e78832d8e8681286a4b51d83bd4c584cb07643915bbc9660fd55eb8ea0"]]</translatorcomment>
-            <translation>L’elenco dei gruppi utente non corrisponde alle impostazioni predefinite di Nitrux.</translation>
+TolkTolk records: [["2bc8683bd7471d08ac0e7f2bdc3f548e2e8b3541f6dc3fe10cd53fbeacfe5c86", "contextual:27ecdcddbd5ffc5c872823545f7f5b32348f4d8980cab7fcb2553fec5a0a39cc"]]</translatorcomment>
+            <translation>L'elenco dei gruppi utente non corrisponde ai valori predefiniti di Nitrux.</translation>
         </message>
         <message>
             <source>The selected target failed the read-only disk preflight.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["780ecfd05d4f400e3c6234daa414b5d5a36c143b420812923ce9e89bb656f719", "contextual:57e8dba1723a897a64d2d5077c1bce74cf87b3733f90afd34b17dbaea53075d3"]]</translatorcomment>
-            <translation>Il dispositivo selezionato non ha superato il controllo preliminare del disco in lettura sola.</translation>
+TolkTolk records: [["f8c03f147d87d0cff727bc5b8ba88c82bfa91f88689698f61b0d112f58a66270", "contextual:ee157c526dc998bb200069b86f37cf06664e1859415f1eafe648366e7768ad84"]]</translatorcomment>
+            <translation>L’obiettivo selezionato non ha superato il controllo preliminare del disco in modalità lettura sola.</translation>
         </message>
         <message>
             <source>The encryption settings are malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1d11e071e5780fc296aa4822023a3da54686404bd3c3aac73319f9b3365e37bb", "contextual:406948c6ef6c0586c9f6c21addaf178750190b16b33e7b79d4e702e73ee3b181"]]</translatorcomment>
+TolkTolk records: [["1d11e071e5780fc296aa4822023a3da54686404bd3c3aac73319f9b3365e37bb", "contextual:1fc295a5648ccc70c9bd87385f5ccf1b807b350aba09a6f75ec042c191d810f1"]]</translatorcomment>
             <translation>Le impostazioni di crittografia sono errate.</translation>
         </message>
         <message>
             <source>The partition layout is malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3dc94c7a93cf7e0ed26de2fa219f0838115b9a6119533e929746286c9f8343b4", "contextual:e66094e16d4d7870fa332b94d0264fca1387aaebf134fe399e609ef9258defb6"]]</translatorcomment>
+TolkTolk records: [["3dc94c7a93cf7e0ed26de2fa219f0838115b9a6119533e929746286c9f8343b4", "contextual:743ca05a68e5c3cbe8cba78d43fc4b5113cf281d1e88d028583587ea456edfd0"]]</translatorcomment>
             <translation>La disposizione delle partizioni è errata.</translation>
         </message>
         <message>
             <source>The partition layout is incomplete.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["55d61bcc5deef5d2d134c12d82b219cd927240f1c3891eb3e6653db3feaf0f82", "contextual:628ba4e369eec802502a28a0258f77872e48bfdbc358765cbdebdc2fd010ba9e"]]</translatorcomment>
-            <translation>La configurazione delle partizioni è incompleta.</translation>
+TolkTolk records: [["a0239be849a28f2522b2d08669015514c2cef700ad84bc2edd63eea0a71fe447", "contextual:dfc389e0e4d4980f718f63e0245017a308a5e02916b8f8a37618044a52039173"]]</translatorcomment>
+            <translation>La disposizione delle partizioni è incompleta.</translation>
         </message>
         <message>
             <source>The submitted storage preflight result is malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c18042faac33b8c4aa2a78fd1f8cb4539e63a3d66882cb28dbc0a9aada062ba8", "contextual:7203cef525844b19045c53e88239bc5b2276da378045cd9dd374e4c4dbe966b6"]]</translatorcomment>
+TolkTolk records: [["c18042faac33b8c4aa2a78fd1f8cb4539e63a3d66882cb28dbc0a9aada062ba8", "contextual:18b7e0254f659d336215bc6e2de82e8e5a30d4d10d63c136eea6049e3b791f29"]]</translatorcomment>
             <translation>Il risultato della verifica preliminare dello storage inviato è errato.</translation>
         </message>
         <message>
             <source>The privileged storage preflight failed: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eb9d78bd916f0d163b4915b17e05e4e7fb40de4f77a5327d01f4ca172d27fd8d", "contextual:3ede17d092c569f26a5c1cb6dde299342d45e849d5ef6b00504bd7ba5d27e697"]]</translatorcomment>
-            <translation>La verifica preliminare dello storage privilegiato è fallita: %1</translation>
+TolkTolk records: [["b0b83007207f2afffd943a00ff1b5503ff6cee10d0df4fe0a36bb167b9c38a3c", "contextual:ec4faa876b0510706af55ede1c5fee08ae923f773d7c28a64cdfbb31ada355e5"]]</translatorcomment>
+            <translation>Il controllo preliminare dello storage privilegiato è fallito: %1</translation>
         </message>
         <message>
             <source>The selected disk or image no longer matches the approved storage preflight.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eb874c712f0fdf6e6faf9bbd8e7f47a5d1da5b914d14d02b6dca06d4bd012768", "contextual:331a506402cca7ce06f2366341906378e887ff0cb9b7d0f9f2c9134b7e5aec51"]]</translatorcomment>
-            <translation>Il disco o l’immagine selezionati non corrispondono più alle configurazioni approvate della verifica preliminare dello storage.</translation>
+TolkTolk records: [["7a3ca06542542f7f59c40f273098bed9ee392f1a13a40123b03374fa01d913ec", "contextual:2e40af96c818a5e031a9ebd6d22da8835e284eee886af41e7a69193d944142af"]]</translatorcomment>
+            <translation>Il disco o l’immagine selezionati non corrispondono più alle impostazioni di archiviazione approvate.</translation>
         </message>
         <message>
             <source>The helper rejected one or more plan values.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["08d10a10d93cf37fc402c6e133a8e5a408cfb969840272177f7366e409e80889", "contextual:bb8918f5ae141d078db1ff193727c65f127df83dfe07999575ba69ed240897b3"]]</translatorcomment>
-            <translation>Lo strumento di assistenza ha rifiutato una o più delle configurazioni proposte.</translation>
+TolkTolk records: [["4354b73034aca489878b5b7fc0e9f76d770c64cfd224d62c47d18cd886fb93d1", "contextual:2a03f00a89c8bf30e9bceae6f7a2e0f043fedea4a5a21b9bb579e9bbae7b133c"]]</translatorcomment>
+            <translation>L’aiutante ha rifiutato una o più valori del piano di configurazione.</translation>
         </message>
         <message>
             <source>The helper could not construct the partition plan.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3ab8f519f2cf8858b63cde6b18cb3d8f8550bc0dfd82e7abe68f3abdced74e67", "contextual:7c0b8ab036b31d7c3377c0b0f298bab43dd52ca641fb26e3338f1602c7482060"]]</translatorcomment>
-            <translation>Lo strumento di assistenza non è riuscito a creare il piano di partizionamento.</translation>
+TolkTolk records: [["e2a27ffbf4294917cc4dbded34aa39ec156795cec2344e79ebbf93d946af6b4f", "contextual:ed35614e05c25d52b27e592495501c3884c36f29d9ba8168f8e42966abdb9424"]]</translatorcomment>
+            <translation>L’aiutante non è riuscita a creare il piano di partizionamento.</translation>
         </message>
         <message>
             <source>A partition entry is malformed.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f721a2239e126e4807c8a8b59615e65330c40317f7046bfe8596b0747c50008f", "contextual:62cf4b5df9528e39d70d5ca1aaf0ea92a595574824984f4dd33ec0fb144e4e76"]]</translatorcomment>
-            <translation>Un’entrata di partizione è malformata.</translation>
+TolkTolk records: [["55ae85282e0e4f864ab17514cc7337f5b91cc6d129e5edef2ff9798ded596dec", "contextual:38536c36e6a45c300a16e417eb0423b29f66e9ce13cc6f1cf48b617bd36f97b1"]]</translatorcomment>
+            <translation>Un’entrata di partizione è errata.</translation>
         </message>
         <message>
             <source>A partition entry contains missing or unexpected fields.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1e8a1c509a965d3330d0957e5b68ad493841a9661289a4f4844049c802cb3eb4", "contextual:7f84348df12e97153768ae1705e33ed7679028f0a09bb35a1699095350b18a4a"]]</translatorcomment>
+TolkTolk records: [["1e8a1c509a965d3330d0957e5b68ad493841a9661289a4f4844049c802cb3eb4", "contextual:ab2525bfd49daaa96ab8b572559eb131d88f888d72d08278adaa2c1c83500f3f"]]</translatorcomment>
             <translation>Un’entrata di partizione contiene campi mancanti o inaspettati.</translation>
         </message>
         <message>
             <source>The partition layout does not match the validated Nitrux layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["829ae2846f294da86c5725af27c9cddd21ad92a9b48af4ba0add9b48d1a3ebd7", "contextual:a067db81ef8de638a7f79c6169c32b2992f039572ec09de1c85df7e52b681d55"]]</translatorcomment>
-            <translation>La disposizione delle partizioni non corrisponde alla configurazione validata da Nitrux.</translation>
+TolkTolk records: [["752758ed876a09a95bf604b436b801a03d85d2fe3fb860fbf683aadd5cd4e936", "contextual:6394f76373d794638361a9b201788987fa163b128478c2895d3ffe2740987179"]]</translatorcomment>
+            <translation>La disposizione delle partizioni non corrisponde alla configurazione validata per Nitrux.</translation>
         </message>
         <message>
             <source>Installation stopped before validation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ce86ef3db3335b03b4d78b641ea29450b7e753fb224d3de2889ed3010e699698", "contextual:70ee823b02311aea18355964d8feb6eb7973e77a32ebc606b4c0b3131275c37f"]]</translatorcomment>
-            <translation>L’installazione è stata interrotta prima della validazione.</translation>
+TolkTolk records: [["ffe03dcbedd8edbe98090cf7fceca196273fd4728108c6dff05effa04e742c22", "contextual:f58d45b6a6628d30e475e4c4a886423069e42a2ae21ca002482b8778b93fd48a"]]</translatorcomment>
+            <translation>L'installazione è stata interrotta prima della validazione.</translation>
         </message>
         <message>
             <source>Installing Nitrux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["39dc357378df89b744ba9811dd96d83c25d0b6af757a548d80beeeb569270ecf", "contextual:25503aea3a862f2f8415001737f5f29220832f66e8332dbc3b758e411ceb5840"]]</translatorcomment>
-            <translation>Si sta installando Nitrux.</translation>
+TolkTolk records: [["bcfc6c3a1d76d9aabe4b7ac634dbb5d9728e60c8e2cbdb1115380327684fe561", "contextual:d53d22cb854b78b39828d73183aacbfa58d6ceb8d5dc8c593faff73425fdc1a9"]]</translatorcomment>
+            <translation>Installando Nitrux</translation>
         </message>
         <message>
             <source>Could not inhibit sleep during installation: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["839970b3378c57197ee594c2b285eef4a11ba0d96f7362280839f12cac205c94", "contextual:ceeecaa377d8b4d0e37bbb1b243a9b7e0b0e060428e336d04b311dbf9e72a4d9"]]</translatorcomment>
+TolkTolk records: [["839970b3378c57197ee594c2b285eef4a11ba0d96f7362280839f12cac205c94", "contextual:b5e595f74f453e97262acacd0c63997260b61dd1b1997060972f0e7e68f56e3b"]]</translatorcomment>
             <translation>Non è stato possibile impedire lo stato di attesa durante l’installazione: %1</translation>
         </message>
         <message>
             <source>No inhibitor was returned.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e8dadb039371b73a01f70ed8d94a752eb7ac9b50488bf1a72d5f24da2e9c9a2a", "contextual:eb07319e8386bc4fb1e82f4827a423762fe6b8e7c6258fb8c53881cf30b48a63"]]</translatorcomment>
-            <translation>Non è stato restituito alcun elemento per l’inibizione.</translation>
+TolkTolk records: [["5eb798952d176bc119e1e2883627e3f951bac0c288718f0dd47ef7b68bfd5d6b", "contextual:109f6b707ac50735d44d9433a42a3cce6c32bd3c7eb8b357eb7da0a9ccc84d43"]]</translatorcomment>
+            <translation>Non è stato restituito alcun inibitore.</translation>
         </message>
         <message>
             <source>Sleep, idle, and lid inhibition acquired.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["57c03614766c953c57ec96438cb134220a89a295f5425d6a1ae3cf92a8ed34fd", "contextual:ace4bd1a547db5f5e9b75997d0cb8d8b31ae5facb6b0359517b3c349c2dcb44a"]]</translatorcomment>
-            <translation>Sono stati acquisiti i diritti di inibizione dello stato di attesa, dell’utilizzo dello schermo e del movimento della copertura.</translation>
+TolkTolk records: [["b793e42701c3742d4fdc5153a57b8e97781237d3729985c93e0a018bc2dcb182", "contextual:0c3b05d13d34035886d932c013c862fc70a5743c98be1a924e74ec89be6fa8af"]]</translatorcomment>
+            <translation>Acquisita l’inibizione del sonno, dello stato inattivo e del coperchio dello schermo.</translation>
         </message>
         <message>
             <source>Validating the installation plan…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7a0f7509d7ed40552b37d44ff3bc002abcf2b1908540ddda71b6b6d821fca963", "contextual:88cbc270db688bd643036c73a07665a0f83b11f19f0104ccd60752566ab0a2df"]]</translatorcomment>
-            <translation>Verificando il piano di installazione…</translation>
+TolkTolk records: [["50e9eec3fc65079be22a2cef0b17dfbd2a82a0390f5ed259de057ab29a93fa34", "contextual:d5b90a85f867327dbbe78bfc962ae0c029d1c0c10ee271fae05a8f61a9fc51e8"]]</translatorcomment>
+            <translation>Verificando il piano di installazione...</translation>
         </message>
         <message>
             <source>The privileged helper rejected the plan: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5a0a124ccf859c025da6eec68bacab08bdc56493be3b25d76483d14ebd59351e", "contextual:8f7afdb2567bfbdc78cc59ef4801dfdecf1b322aa366a55d79231413f1148360"]]</translatorcomment>
-            <translation>L’aiutante privilegiato ha rifiutato il piano di installazione: %1</translation>
+TolkTolk records: [["5ea3a4fc0e108890ec2bb3ddc8c6bd8ed10b865d3921a3c16bf29f955483bb25", "contextual:160433f12f5de224e451f1178fda50ad0b75e15631c7c96e61a17ac1f852a085"]]</translatorcomment>
+            <translation>L'aiutante privilegiato ha rifiutato il piano di installazione: %1</translation>
         </message>
         <message>
             <source>Installation stopped after validation; no storage changes were made.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["62e2191c74c49679037415874d0dd11c01456115b9a0110b115b255cd0a7dbe7", "contextual:f4ca4ee7235e9ab94ea1f3993fc3e5b4cf0beb45fd4b0da45edce55799ef736f"]]</translatorcomment>
-            <translation>L’installazione è stata interrotta dopo la verifica; non sono state apportate modifiche allo storage.</translation>
+TolkTolk records: [["514d0457b92da0d0173b270b6ec51672e81743beeecb92996b4850f4e2619e9e", "contextual:5a967722afb5396044201d3635a31504bae038bf72dab33e214fcde1b1936ce0"]]</translatorcomment>
+            <translation>L'installazione è stata interrotta dopo la validazione; non sono state apportate modifiche allo storage.</translation>
         </message>
         <message>
             <source>Installation started for %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2b796a0a1bdd59c7d78152ab27d98f0ef79ac97fdc1a81e8a270f9459a30aca7", "contextual:7fe7c06231ea75622035a5b91b5579e66d4797b8bd3bc3ebefdc7e7ba33872cf"]]</translatorcomment>
-            <translation>L’installazione è iniziata per %1.</translation>
+TolkTolk records: [["dbc939040f9b517f181b2dffd4da1c62f217d62c8573f19c40efc634533f6925", "contextual:01c7362d82629f4862df7f0cf12897f25ca7e45ccc67d025c402ebcc7627979c"]]</translatorcomment>
+            <translation>L'installazione di %1 è iniziata.</translation>
         </message>
         <message>
             <source>Started: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fff67e3305d0a1b157c764207b237ebcb20d8f0bad74152550d6c36cb63ea0bc", "contextual:23f7001c36c1ae40b34d79da69af60eada744b12b2e51c7f092947171c505de7"]]</translatorcomment>
+TolkTolk records: [["fff67e3305d0a1b157c764207b237ebcb20d8f0bad74152550d6c36cb63ea0bc", "contextual:1a591a5cb449840d2623a6729d47ba82be555a86356a1d9baddcb2a0f88d4bb1"]]</translatorcomment>
             <translation>Iniziato: %1</translation>
         </message>
         <message>
             <source>Sleep, idle, and lid inhibition released.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["aa60cbfb06f696f24d853b41a0135d3b024e5bc865e92274336e91e4ab92b558", "contextual:194bd2c53c7b32d35fc91bfb01d5e059b44a894c95503b63ed6fc467b0182324"]]</translatorcomment>
-            <translation>La sospensione del sistema, lo stato di inattività e l’inibizione della copertura dello schermo sono stati rilasciati.</translation>
+TolkTolk records: [["0b88b3fc5113f7f50ad01109cff847504376eff80f641afb550397142f646921", "contextual:de8faebe2a333ee825b5e1f1cd0861b1a8c5d71b1a73680530521fd3967b7cc0"]]</translatorcomment>
+            <translation>La funzione di inibizione durante il sonno, l’attività inattiva e l’apertura del coperchio dello schermo è disattivata.</translation>
         </message>
         <message>
             <source>Installation completed successfully.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["01605cad46a7994e15f31a21be12c2237b5cd5915539b5eb37e365886bad791e", "contextual:dbeec508ab1bb8b96c61d13cb607fc7f0449741abb675ac79d3d18385110d99f"]]</translatorcomment>
-            <translation>L’installazione è stata completata con successo.</translation>
+TolkTolk records: [["d879168a5203474517aaac842ac527ec6d6ace1d1f0bb5eb578c4fd0cd1cba2b", "contextual:df37e7243ad739326e32eddfe86a0c33f9f0440a9e245a540e8c4b0e456f3f76"]]</translatorcomment>
+            <translation>L'installazione è stata completata con successo.</translation>
         </message>
         <message>
             <source>Installation failed: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1a0d450105a4ce8b40a55ba08e2ec5f86ca9542e923f8921c3bd12d9e702d64e", "contextual:880b99a30fe7b3df8332290ab2828b263babb49da43e99006ceb684b12a432d0"]]</translatorcomment>
-            <translation>L’installazione è fallita: %1</translation>
+TolkTolk records: [["66b8131a0ecc9f4c40c97dc74e4c94e607124cab407e53a3b1c8cbfcde4fdda3", "contextual:2fee5cc318842256075cd970d8d58c03057a33839d016564ed905c858d4a61bd"]]</translatorcomment>
+            <translation>Installazione fallita: %1</translation>
         </message>
         <message>
             <source>Failed</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ea676e413f9ae437afa275f2ce38784fdeeb99c28adb916a3da0d5439bfbdbe5", "contextual:6bedf383e967fed9423a9d3a9595c9e86fb97bb35b8a7e8da8189bc9158f588c"]]</translatorcomment>
+TolkTolk records: [["ea676e413f9ae437afa275f2ce38784fdeeb99c28adb916a3da0d5439bfbdbe5", "contextual:550be8ee2d775a656cce64f8ebef2e2c3f437d98c5d1eeb52f4392c31cd79504"]]</translatorcomment>
             <translation>Fallito</translation>
         </message>
     </context>
@@ -3440,355 +3440,355 @@ TolkTolk records: [["ea676e413f9ae437afa275f2ce38784fdeeb99c28adb916a3da0d5439bf
         <message>
             <source>Regional Settings</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["057dc10f541ed7248d4013665b216bde2268cc16679d4eef6a3339ca3bc7fceb", "contextual:ee7790b58d77ff74bd270932130c9a0ae4ef7c2f533f6f516c190261123b1a6d"]]</translatorcomment>
+TolkTolk records: [["057dc10f541ed7248d4013665b216bde2268cc16679d4eef6a3339ca3bc7fceb", "contextual:c6bb02e651e29bb9a58ed5cef642892b5746ef832bed27ed730d46657f8e248b"]]</translatorcomment>
             <translation>Impostazioni regionali</translation>
         </message>
         <message>
             <source>Language, regional formats, time zone, and keyboard layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d551b4ed2c35c69cef25bf4f90efd8062827a3140db5185469fea108291ab9aa", "contextual:0405a149225f9ac23cc1b1166815015b4e813bee237c79c389e3ee27dcac6112"]]</translatorcomment>
-            <translation>Lingua, formati regionali, fuso orario e layout della tastiera.</translation>
+TolkTolk records: [["ea5eabcc1c608fc35fd51d694a43cba61db442cec43c4792635c5be3dc37a635", "contextual:23d4df94d22ade07ee1139df910297a324731f6354ddc3e485a585360fd73f76"]]</translatorcomment>
+            <translation>Lingua, formati regionali, fuso orario e disposizione della tastiera.</translation>
         </message>
         <message>
             <source>Language</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:c7f842f26cd6045e89e28ed6c999ae4a774590ecd33a6adff28ede8a11357842"]]</translatorcomment>
+TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:6e553bb5ae1f37d559112ca9c9cedfffcdcb28028c6fc8e1a99424adf0039f06"]]</translatorcomment>
             <translation>Lingua</translation>
         </message>
         <message>
             <source>Not selected</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f6efb48c19f2a7196f9320fe7a609eebad98e3af5c173a3a546ac3d237bfa478", "contextual:26eeb6a3c66c79c6f2b63dfc823f006d636e69e31fb94a3caf6a7840c98a99ab"]]</translatorcomment>
+TolkTolk records: [["f6efb48c19f2a7196f9320fe7a609eebad98e3af5c173a3a546ac3d237bfa478", "contextual:37fe194fbd832b9e72fdcc1df5801204e86952e775004d041b3e188cc6d58c22"]]</translatorcomment>
             <translation>Non selezionato</translation>
         </message>
         <message>
             <source>Locale</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:fd77c7611695751e674064173cc0a6ddcaef8587a1d548717a6b3044acc8ad3d"]]</translatorcomment>
+TolkTolk records: [["0fcc9b7d744c5feeeaad15919402773216cba26b703a5ad3e0724c2ab2d315ee", "contextual:f636f27bc74343a8122cf05f39620409bc8933b3395dd823601eadec91fc428f"]]</translatorcomment>
             <translation>Lingua</translation>
         </message>
         <message>
             <source>Time zone</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fb8bc4e335c4ffdbb80606b751ceac9de18679f7d4ebf3d9a13cddc1604fe7f4", "contextual:fcffc6a1f2c486d7dc9823365a8e8ea24348e506764c08f87d29bedc7ea91e63"]]</translatorcomment>
+TolkTolk records: [["fb8bc4e335c4ffdbb80606b751ceac9de18679f7d4ebf3d9a13cddc1604fe7f4", "contextual:b49c8c4aab97f95f13923438f068c5d99a6e8ed8bff378e1b0a2425cdac35326"]]</translatorcomment>
             <translation>Fuso orario</translation>
         </message>
         <message>
             <source>Keyboard</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a8890f71c7223d2fc8c63f246cde8300907c18d2d004b7d55e6be1e71fd58bd2", "contextual:46beba0b32fc033695c638a671447d7e87600d626506e1afb74afa3797a626be"]]</translatorcomment>
+TolkTolk records: [["a8890f71c7223d2fc8c63f246cde8300907c18d2d004b7d55e6be1e71fd58bd2", "contextual:041f37922f3f6574f9a23ec9fe4c7411994d632a0841e039482a8f0bd065c8c1"]]</translatorcomment>
             <translation>Tastiera</translation>
         </message>
         <message>
             <source>User Account</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c0032df8adda3769e90074c88c64aab649cd5c1a596251ab24f4bb00d23b3cae", "contextual:ca7098131163cc0759c10843d9275c53b1e49f544593960b4b8fa2eb060de5f8"]]</translatorcomment>
-            <translation>Account utente</translation>
+TolkTolk records: [["417a6bb35891267ff142e8fb890f5def6f3a9701c819efc134cd6178c5e90a6d", "contextual:5e79a15fcdf14afd0219fb8475a78e467ea10f2b35a3a17535987be897cf1667"]]</translatorcomment>
+            <translation>Account Utente</translation>
         </message>
         <message>
             <source>Account details and sign-in settings for the installed system.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0731d8be5c4fb2ccaefa293e44dd2caab7d25bddce8fa92158acf4f8b6c3512e", "contextual:ccbcb2d0c5aa807eab9ad2d892283e8324617fbf9240ce3f17af8e30286a3696"]]</translatorcomment>
-            <translation>Dettagli dell’account e impostazioni di accesso per il sistema installato</translation>
+TolkTolk records: [["039f096099d81c3b481e8ac260e0c13e2f26132342f2f8159e715b8d5e791d21", "contextual:0ce2262542eb8a9b2966b540036f051b83950a0ecf2f3234f1e60aef8d2500ec"]]</translatorcomment>
+            <translation>Dettagli dell’account e impostazioni di accesso per il sistema installato.</translation>
         </message>
         <message>
             <source>Full name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["52015b04c01add60c5237067fc02d3e5e4abdc4bdc05a295bd0d1923f073ac7f", "contextual:80db3e2558da3dc73fad9c1e18ea5e99acf8386d54cad76e19adb9f6160548c2"]]</translatorcomment>
+TolkTolk records: [["52015b04c01add60c5237067fc02d3e5e4abdc4bdc05a295bd0d1923f073ac7f", "contextual:390ff1fb56a209554a0a14a3ea18e4823134b6741e36f4aaaa0759b1f42d7d76"]]</translatorcomment>
             <translation>Nome completo</translation>
         </message>
         <message>
             <source>Not configured</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ab4de7b28a0c33b13b1f94262a92479e45801fd21e78c8eefffd7979d36b334a", "contextual:a2a55b174497997c874cf7b2a320d5f9e8c363568857f88b7151af34ea20feaa"]]</translatorcomment>
+TolkTolk records: [["ab4de7b28a0c33b13b1f94262a92479e45801fd21e78c8eefffd7979d36b334a", "contextual:1cfc8f5a500da58845b9ac95f99bcd71b9b750fecc66ee09bd579a5a557d6613"]]</translatorcomment>
             <translation>Non configurato</translation>
         </message>
         <message>
             <source>Username</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["89335e64deac74dbf501e802f6d0520ec1952a2ecf3a937fbc0a012e61919d5d", "contextual:0aa2e1a616484b71dcc170734a4d88bacc708c0963e99e3eb5de08d30f066036"]]</translatorcomment>
+TolkTolk records: [["89335e64deac74dbf501e802f6d0520ec1952a2ecf3a937fbc0a012e61919d5d", "contextual:2ac9cee3a32d2389cda30e64edc45d4e8cc49bdfd397c2f10e159587307f5ba4"]]</translatorcomment>
             <translation>Nome utente</translation>
         </message>
         <message>
             <source>Computer name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["70cb900126ec00bdeed0555bc3e93e960d99e5620ccbf0c334636700dc095ed3", "contextual:39354db1f713493d0468875a2f3686b8ab76c2e94ecc21b3a0e1fe2d70c6b01b"]]</translatorcomment>
+TolkTolk records: [["70cb900126ec00bdeed0555bc3e93e960d99e5620ccbf0c334636700dc095ed3", "contextual:9669106c9ce6646602bb2ba323a508a46804cfac22ed18d3fccf937d4f564780"]]</translatorcomment>
             <translation>Nome del computer</translation>
         </message>
         <message>
             <source>Automatic login</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e792d583056562d8aa37e5586ce46e117ce3d41b419d2724e1fe2ec866c18f5e", "contextual:f10eca46b1195ce54ea7614856b53db66929905ec62a867c09b91941e557aee9"]]</translatorcomment>
-            <translation>Autologazione automatica</translation>
+TolkTolk records: [["c7700b50c5bc1ebee13bd1fbb4485dbe4d16fe0dee624a8c2a5655d247de5940", "contextual:fc3b6f3db0a1a252d9ba0c80ee85c7fcd73d36ccaa5aa23e274e333437e25db0"]]</translatorcomment>
+            <translation>Connessione automatica</translation>
         </message>
         <message>
             <source>On</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["39df52d249a64fe99319f2051da0de0ad9e7a4c5abad198d50dbb84589868973", "contextual:c21ce0234361862e40656488b5b1097e2ac3824ce389ddbcf078af7a38f88714"]]</translatorcomment>
+TolkTolk records: [["39df52d249a64fe99319f2051da0de0ad9e7a4c5abad198d50dbb84589868973", "contextual:f75a3880e0755e73b4fb754e2c158011e057daab4baeef93793d80fe012fc71b"]]</translatorcomment>
             <translation>Attivo</translation>
         </message>
         <message>
             <source>Off</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c2fba499eaa93aba9b630ae984d98dc3844a7c6ec2974a9f289db116e33945e8", "contextual:c21ce0234361862e40656488b5b1097e2ac3824ce389ddbcf078af7a38f88714"]]</translatorcomment>
-            <translation>Disattivo</translation>
+TolkTolk records: [["8157ad5d94fe8260c8c840629aabb807d91291f7c540e54a06d1152c406c23b7", "contextual:f75a3880e0755e73b4fb754e2c158011e057daab4baeef93793d80fe012fc71b"]]</translatorcomment>
+            <translation>Disattivato</translation>
         </message>
         <message>
             <source>Storage</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["46f8021753ef1b6b2a838ddef3344d87b6686fb1946971c70c2248f44f10e9cb", "contextual:3bd5e6b09a21f09e1ef632362c4188493d7802f1e20f277af05c76ab86b6a9e1"]]</translatorcomment>
+TolkTolk records: [["46f8021753ef1b6b2a838ddef3344d87b6686fb1946971c70c2248f44f10e9cb", "contextual:ac0dad69ecff6d61019a924557e1d7ce5f06b39fa727c2fcb38b4b4d074952d6"]]</translatorcomment>
             <translation>Archiviazione</translation>
         </message>
         <message>
             <source>Selected disk and planned partition changes.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["05074ff2851fc561a6a685b88576ea5a966c4249903ca1fa7e4e03c1a61e979d", "contextual:a5427b194a04590a04166d7fd1e49a64e275b05d4e6f9a921df982efdfdbb6c1"]]</translatorcomment>
-            <translation>Disco selezionato e modifiche alle partizioni pianificate</translation>
+TolkTolk records: [["16bdc142007dde153a7ddd19531e6273fb121a2dce6dff4c15abf2cf2706dc78", "contextual:ca694bfe2db22e4695a25897f2979321cff41930a0a9bb4462508f28655b7bec"]]</translatorcomment>
+            <translation>Disco selezionato e modifiche pianificate alle partizioni.</translation>
         </message>
         <message>
             <source>EFI disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ca2aa4318112c42ad1a8c63f68d2d73cda1a2d15542a820095970834e3be712a", "contextual:bf7d10d106ce990685d69f3a080ffcfdc6137a9f7a01caa81b2024ad8798a0a0"]]</translatorcomment>
+TolkTolk records: [["ca2aa4318112c42ad1a8c63f68d2d73cda1a2d15542a820095970834e3be712a", "contextual:7bb805596f8e6db31fd4021effe50e3805f3839c8859ff9c6cc604bcd84b76c2"]]</translatorcomment>
             <translation>Disco EFI</translation>
         </message>
         <message>
             <source>Target disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4523ba515d8ba8c5cbbb44d4de46567ff7b519282df9b057075ffb49c05b9a58", "contextual:2dfa4935d1891ee2c748f16c82526af966c6ca5d5e71477596d9f4bd376bb18c"]]</translatorcomment>
-            <translation>Disco target</translation>
+TolkTolk records: [["b24d1eaae04db758d39821d84b7c8e881e8b5680b46146dab73629b1b3aaa7f1", "contextual:3f3e29282d0af65cc6b1a1d9c3015044930056be75c9e33b12ca753d29cf1b0f"]]</translatorcomment>
+            <translation>Disco di destinazione</translation>
         </message>
         <message>
             <source>Partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4b797974cc70072ed1caa7a9f89e923e1e1e407be65d30bd40c76c8255fdf56b", "contextual:ff26205d401bea7fa6da169c013135a93bd843ccd41a1420e17adcf926969355"]]</translatorcomment>
+TolkTolk records: [["4b797974cc70072ed1caa7a9f89e923e1e1e407be65d30bd40c76c8255fdf56b", "contextual:90c69ce837c4774708c61ee410c11c3399fb6078fa9627ded554dce94171ffd9"]]</translatorcomment>
             <translation>Partizionamento</translation>
         </message>
         <message>
             <source>Use existing LVM logical volumes</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a593509760f719f4f8a6d06ee5c6862ea8dcfe4e28348f2a45995cf2234932dd", "contextual:5be57cdf948c254c3888820c0afa405c79feb0cdaf5ffb82573c15ec8f2f4bc8"]]</translatorcomment>
+TolkTolk records: [["a593509760f719f4f8a6d06ee5c6862ea8dcfe4e28348f2a45995cf2234932dd", "contextual:2e426166f0457a5378d17c2bc97067392e20208b8bca1f2c8aba717246998382"]]</translatorcomment>
             <translation>Usare le volumi logici LVM esistenti</translation>
         </message>
         <message>
             <source>Erase disk and use LVM</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6541470dde3c879f12b3a21919d5fe8827bf2fcb1e501bdffe3ba69452eeb487", "contextual:00bcc50bac386d7cb9d77abe914207e0292ee3433cb72fe931abe0ba87270cc1"]]</translatorcomment>
+TolkTolk records: [["6541470dde3c879f12b3a21919d5fe8827bf2fcb1e501bdffe3ba69452eeb487", "contextual:8d1bfe18e1c4b39cc3c0826873caee0898277b5d089c64230b833bc656c3c3ca"]]</translatorcomment>
             <translation>Cancellare il disco e utilizzare LVM</translation>
         </message>
         <message>
             <source>Use the whole disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["31a827a360985fb16f8cf48ab634734de44c3d07ce9c7dd75dde7b9a2b10ae56", "contextual:637e7ffd5b8385467e48d1ecdd15ba5a746307d224bdb333d48fd20a91225a02"]]</translatorcomment>
-            <translation>Utilizzare l’intero disco</translation>
+TolkTolk records: [["5e0530d0cab3d22c96345d8b74bfbb8646014f2c68fb48f828af9c6fc79791a0", "contextual:ea1776209747de60edc385e5e2bc3febac3b99c6027ddf9764f02f6c203cfc7c"]]</translatorcomment>
+            <translation>Usare l’intero disco</translation>
         </message>
         <message>
             <source>Install alongside existing partitions</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5b6afc3aaf7b4647724f7aae612a09c38869d674e459b2566d9e26d1f6b32e4f", "contextual:e3f3401d54a8c44222eaad0eef11dee42b5667decd6870ecbca4a5aa1a9bd48e"]]</translatorcomment>
-            <translation>Installare accanto alle partizioni esistenti</translation>
+TolkTolk records: [["322bc1b669dfb10d6dcbf553b271abdad05bb92c87eccb8e0ac2645387641594", "contextual:df0e3533424d574e39d5bd7fed8d65fea28e71aba4be147044cd4fc7e0ef4f76"]]</translatorcomment>
+            <translation>Installare insieme alle partizioni esistenti</translation>
         </message>
         <message>
             <source>Manual partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:32d6459a0b67364c7f887830172f66c4a7ede418926d8027e24b1e70a798ac63"]]</translatorcomment>
+TolkTolk records: [["d155cf85079da00a2b3312f4c2a419d743cbefdfc2239cd8522c0b07e0bff850", "contextual:851413dc8e01a2a87890e0b912ad94698967783119709eb775e5db5cc1dba7a6"]]</translatorcomment>
             <translation>Partizionamento manuale</translation>
         </message>
         <message>
             <source>Swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["326d4959f66e6dfbbcc156a1e825d82aed6e2529162b41edbcb44d5e7c98af00", "contextual:29531bd84b1da586e2e8a52dc3aaa59b789260e72fffff3fe9565edb2d46821a"]]</translatorcomment>
-            <translation>Scambio</translation>
+TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:f12f4d8e3405a3e81bee38a272f3d48297fbcf9a54f605e00d67decf324f31a6"]]</translatorcomment>
+            <translation>Swap</translation>
         </message>
         <message>
             <source>Suspend mode</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5098f79a0c38af5d2674efbfe2b26bf83751526525d64ab6114c2449a99fc289", "contextual:a12015a6fe104a7d4df5292c0ccc2d0edebeecc658f82a2bdea43f85a8d12cd9"]]</translatorcomment>
+TolkTolk records: [["5098f79a0c38af5d2674efbfe2b26bf83751526525d64ab6114c2449a99fc289", "contextual:ff857371a6c9a8ff2a81c3fc42f2b43159285aefc22660575d38e6c3428e6512"]]</translatorcomment>
             <translation>Modalità di sospensione</translation>
         </message>
         <message>
             <source>Hibernation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d9348da63c50ef0a2029d415ffff1323a9be1f2442bd2da90412d1a3cc69d14", "contextual:7d68059790d86966514827844391c4efbd6f2087d2585b3b2d3b43fd9d93c4e4"]]</translatorcomment>
-            <translation>Azione: Sospensione</translation>
+TolkTolk records: [["aec974d94c4c3540dfcc1f80744a13fbcf5779c0a4dd9769ce4113daab9c3f2e", "contextual:987ce66842591ef3b4a10191738c07b6e63e4d3dfee032d3ead66fb57c0f85ae"]]</translatorcomment>
+            <translation>Azione di sospensione</translation>
         </message>
         <message>
             <source>Swap file</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ba1009a44c55f1c8f7fb32ac1dbe75c17efa9784af0585c4f7ab2922fa06a733", "contextual:b321c46516c6969936027a5c4c532a098a683abd91a8219a6afa18b61ab64681"]]</translatorcomment>
-            <translation>Azione: File di scambio</translation>
+TolkTolk records: [["7e3ac562ee8fbe3cbace668fc905b66bfec6404338eb7f6485f570fadccd5219", "contextual:35a9a466eba7641c9b636f32c0cce898efcf679ab9436f6840da827365ea9c2d"]]</translatorcomment>
+            <translation>File di scambio</translation>
         </message>
         <message>
             <source>No swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7054358f96baf88a9a3cc2d9179c7960d5ae479827e51449f73130854843be4b", "contextual:d6a299d64d174439c8433c87dd46eae640abc1508b53a9d68039d666a86a876f"]]</translatorcomment>
-            <translation>Azione: Nessun file di scambio</translation>
+TolkTolk records: [["6f7bc98c9e92a92de950669d3648fa1ab9c390135135bc87a61b57423d8f8028", "contextual:a1efabd92fc03e502bacf3a641e34509bc452f7fc72c2f73c7e463263206206c"]]</translatorcomment>
+            <translation>Nessun swap</translation>
         </message>
         <message>
             <source>Logical volume</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cee75708dd2311d8bdcbec6332da907ff1af1a545c01e42d59efe97a6f0d1ba1", "contextual:bc400b62b426e11a18d95f3b925c14dba1291f475d8d119b2910880e2ab9a5a9"]]</translatorcomment>
-            <translation>Azione: Volume logico</translation>
+TolkTolk records: [["f7988b18489db0cb3d6302c66f34821df9728e98dcce79bda193b40f90efd892", "contextual:6f060e44d3a0b54161c548fb0d5cc178d798f4a09dba483bcb550e108e800cc2"]]</translatorcomment>
+            <translation>Volume logico</translation>
         </message>
         <message>
             <source>Suspension</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d9348da63c50ef0a2029d415ffff1323a9be1f2442bd2da90412d1a3cc69d14", "contextual:9c947745139a98cf3b407991f9e3002333a1ee2ae6992e8f7f5d0b8d434ff633"]]</translatorcomment>
-            <translation>Azione: Sospensione</translation>
+TolkTolk records: [["666d9bed1920f75e6cfe408aabe078a3f1ded72c883d5f6f2d17718e2d463ae8", "contextual:3e9b5a8f1d8f2299fc2e0dddf5936359ac817fe662ccff040b18356e699635c9"]]</translatorcomment>
+            <translation>Sospensione</translation>
         </message>
         <message>
             <source>Encryption</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2786cdf04192aaa067d1ab8c8c3e09950795cf20e2ae42ee41d5e7a1cd30046f", "contextual:4a5923436aecdb9072bc4e9b06564cc82bcdca05a2e21fc7dd245545d5216582"]]</translatorcomment>
-            <translation>Azione: Crittografia</translation>
+TolkTolk records: [["40c05bb421be431c4e72ca5c5fa2134bf7e05cb25b89b5bb1cb60aa01c5df8d7", "contextual:e7f8b9435e2fad7f96084819b0b892c2bae34b08071a16040f28137958cd690e"]]</translatorcomment>
+            <translation>Crittografia</translation>
         </message>
         <message>
             <source>Existing encrypted LVM; passphrase required at boot.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a0419036538a04e448a258de81c4dafe246fcf5bb812e885b9cfb4dde5c04e86", "contextual:15056dffa28313ab25c8931845c6ef8561bd2b57ffc26004d170d5c98ff58d62"]]</translatorcomment>
-            <translation>Azione: LVM esistente crittografato; necessaria password al boot</translation>
+TolkTolk records: [["6a84e03062c7a45b52f2f4d2c7a9a8d96c3106bcd750c5d84b04359484e979a6", "contextual:e3aec9003f5a32aa1e62e937e7e21340d20a01c51ea03c037299395335709592"]]</translatorcomment>
+            <translation>LVM crittografato esistente; è necessaria una password al momento del boot.</translation>
         </message>
         <message>
             <source>LVM physical volume encrypted; EFI remains unencrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["19d7a74b24512e612eaa0dc80c0ad91aeb4ccc16d668c36921a285747efc7f65", "contextual:61c2118a0b4a3337cbcc7d3c88d36ab6edf232afa85bf314c01a4a7b4d50a9d2"]]</translatorcomment>
-            <translation>Azione: Volumen fisico LVM crittografato; EFI non crittografato</translation>
+TolkTolk records: [["cf91135ac3f88e95119474d74e57a2e02e65790dc1a6375a7c047e53172c48cb", "contextual:98e9f10266e630df0eff1d56976a1c083c8b56b2a3e5724fe08da145d0a744d9"]]</translatorcomment>
+            <translation>Il volume fisico LVM è crittografato; l’EFI rimane non crittografato.</translation>
         </message>
         <message>
             <source>All Nitrux partitions encrypted; EFI remains unencrypted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9b07e9fde6004c8d9b547ed10a696ffac9e1f1256795c394b1992abfc2b153cb", "contextual:d1570cf743dcfebdbc15d49fe965c4525926199e2d6a5e9e585df454450efc72"]]</translatorcomment>
-            <translation>Tutte le partizioni di Nitrux sono crittografate; EFI rimane non crittografato.</translation>
+TolkTolk records: [["ceba165c99d88f93ebfa50fd8bc628b9ca05cc22e41db3f6dd7ffc3ecd04dee1", "contextual:c9b4dca614fc2bf14a0da9622e20063332c6794f27574da1b742f5607696ecad"]]</translatorcomment>
+            <translation>Tutte le partizioni di Nitrux sono crittografate; l’EFI rimane non crittografato.</translation>
         </message>
         <message>
             <source>swap</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["da47c2f450a4f9d538d86d600d55149afd39d6672fdd1f30c68ad5be21cadad8", "contextual:c42263658cfcaf05a013287ea606d3753d02ac802c038a121abf711687fc71ec"]]</translatorcomment>
-            <translation>swap</translation>
+TolkTolk records: [["6ec282d40a8a71fedd600a3e89828653228d1b3b02a7561a7fca118503847ebc", "contextual:4aa7ae2100fdde38aec535829274577219eb0ec7904c9dc1e5ee8664bb335e14"]]</translatorcomment>
+            <translation>Swap</translation>
         </message>
         <message>
             <source>Encrypted: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b10de80d81057055149ec32b8c9d6750dea2870746d400779a40f290f44ced0c", "contextual:eccb409fc570f36107ac277565d1cbb5333802319ed783cc885bf411f7ca72ce"]]</translatorcomment>
-            <translation>Crittografato: %1</translation>
+TolkTolk records: [["a48e4277ea1176a99e54cddba97f74f00088f166da215994101ce40bf48a8acf", "contextual:28e36065575c2c30152712feac84079ce297afb30318e85e55ba97822a6ad039"]]</translatorcomment>
+            <translation>Cifrato: %1</translation>
         </message>
         <message>
             <source>Existing partition size</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["619d6a8806d5b2afeb3e96df4f226ff78abfa59c6fd83b461c755e5299c6b3b1", "contextual:20efe687172feaec3197b91b22cdeb45a0cfe99814cfa507e5d3eaa51494bce8"]]</translatorcomment>
+TolkTolk records: [["619d6a8806d5b2afeb3e96df4f226ff78abfa59c6fd83b461c755e5299c6b3b1", "contextual:143f03644b2021468b7b173c1bc494db36434be5c72690720ba67d7d53847fe4"]]</translatorcomment>
             <translation>Dimensione attuale della partizione</translation>
         </message>
         <message>
             <source>%1 (%2): %3 GiB → %4 GiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1ac1cf6213b9fff3357821f17b9610b05707746d3b594efb66b27fef5454d071", "contextual:326773a982ebf95714b85cfeca946d799b6ed5a6fb44f7a103a2745938695ff8"]]</translatorcomment>
+TolkTolk records: [["1ac1cf6213b9fff3357821f17b9610b05707746d3b594efb66b27fef5454d071", "contextual:b551ee050a62cf61d4e624311754323ad1be4ff32bbe95daba5f9f9eb5bdb58c"]]</translatorcomment>
             <translation>%1 (%2): %3 GiB → %4 GiB</translation>
         </message>
         <message>
             <source>%1 GiB • %2 • %3</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["640bf185363bb1abcf3b8afe982fe0c8ff631e6b490c4d16d382bb0945110b7e", "contextual:73a5b64ca65e1210be7d12e89c6b10e6108e04fb44bb837903a869ae31816ad3"]]</translatorcomment>
-            <translation>%1 GiB • %2 • %3</translation>
+TolkTolk records: [["9f1dd001b969735ddeaf834f1cee3a7fddd00ff5915c76f557680d75e6748754", "contextual:2542949e19e2d7270653c37151381e60cda97386a3deb5121303594ad052facf"]]</translatorcomment>
+            <translation>%1 1 GiB • %2 • %3</translation>
         </message>
         <message>
             <source>Partition layout</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["208859801c4ca02001b6d0da9e839dd9e68b51d43edb4f23a4c44a8703ef4251", "contextual:9f17cad00bd9cd543d8864035630ae1c08d1f856a16ba5d2dda1d39c171866ad"]]</translatorcomment>
+TolkTolk records: [["208859801c4ca02001b6d0da9e839dd9e68b51d43edb4f23a4c44a8703ef4251", "contextual:8e64e32122683ef793702e61e88c851ad13cde7be2186aa5594bd9d99cdb5250"]]</translatorcomment>
             <translation>Disposizione delle partizioni</translation>
         </message>
         <message>
             <source>Assign /boot/efi and / in the partition editor.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9185a2f8be560ddcd2152a7ef899b85a69e484485ad60a360629ab1d42a405f0", "contextual:808aab87158922ed6e282a98115582ac157c019a3c0e5cfbd35c246b047bd03b"]]</translatorcomment>
+TolkTolk records: [["9185a2f8be560ddcd2152a7ef899b85a69e484485ad60a360629ab1d42a405f0", "contextual:2f7ccc402a0889f6d98f96e1e45d04b226782bca7d85d9f580ca78901c64c51a"]]</translatorcomment>
             <translation>Assegnare /boot/efi e / nell’editor di partizioni.</translation>
         </message>
         <message>
             <source>The filesystem layout is not available.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3316cc8082d162a13f43f2f34ff96f9ec467aca0e7760f3397e6a11a8050e072", "contextual:74a71e2a2f13e60c10f72bca0a73ac5af96a77663a945ea525c9f3ccbff44c7f"]]</translatorcomment>
+TolkTolk records: [["3316cc8082d162a13f43f2f34ff96f9ec467aca0e7760f3397e6a11a8050e072", "contextual:e59a489e1c90ab76d430f4da19479ca18a3f90a221f4898b4552d8e180b979de"]]</translatorcomment>
             <translation>La disposizione del file system non è disponibile.</translation>
         </message>
         <message>
             <source>Your configured partitions.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cdebaf437b43b4126f10d80ef9b581959b8a017e68f6f0dd0356e86fe96982b6", "contextual:3ee75e3a2e4708044a97e36e24125c5d6119414926e2712336ad60efc88470f5"]]</translatorcomment>
+TolkTolk records: [["cdebaf437b43b4126f10d80ef9b581959b8a017e68f6f0dd0356e86fe96982b6", "contextual:9a8fdfbd906edd5e43d5022d7cc7f870d7bb2a7639d617a0d7a414c8b0c61041"]]</translatorcomment>
             <translation>Le partizioni configurate da voi.</translation>
         </message>
         <message>
             <source>Partition sizes follow Nitrux’s recommended layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ae323493bb0402a156e298eccc6e839e95a84cee425adc8a9d0cd59fb4606690", "contextual:ea25b475f2cacb9dfc7ccd17baa6ac009405e768adcf145413452b3ff4d75f30"]]</translatorcomment>
+TolkTolk records: [["ae323493bb0402a156e298eccc6e839e95a84cee425adc8a9d0cd59fb4606690", "contextual:cc1ad4ce156cc99337faf7f45294c188ff34b5ab9708c7492aaffbd9da20d652"]]</translatorcomment>
             <translation>Le dimensioni delle partizioni seguono la disposizione consigliata da Nitrux.</translation>
         </message>
         <message>
             <source>%1 MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d35b8a94a766df096900a22091b95dfa81d193bced53ef368d72d314cdbd49a5", "contextual:34af7e77886b96c1885efc7719fe23f15bf2c54c762d745a6b0de893e8628c94"]]</translatorcomment>
+TolkTolk records: [["d35b8a94a766df096900a22091b95dfa81d193bced53ef368d72d314cdbd49a5", "contextual:5b5746ebc0822aaf3440944195f5dcc32aa901c693eb53eed8779aa9b6dec4c5"]]</translatorcomment>
             <translation>%1 MiB</translation>
         </message>
         <message>
             <source>%1 GiB</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["39c9ab1ed6ae961e4fb02b7c147a767621cf59878cc75b52e1b0217f8d5a556c", "contextual:36d070b77b04b2756ebf8c6a1d6b70f33d0c2356112abbf1cb7ee33217ca6b52"]]</translatorcomment>
+TolkTolk records: [["39c9ab1ed6ae961e4fb02b7c147a767621cf59878cc75b52e1b0217f8d5a556c", "contextual:15f84421f9cc02670a894b142872db180e79858f4a406117ddf00ca5ee3abae9"]]</translatorcomment>
             <translation>%1 GiB</translation>
         </message>
         <message>
             <source>I understand that installing will format the selected logical volumes and install boot files on the selected EFI partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["02b783c40d855c6afbc5349e3461ac400fc9357b69deca42610099dccc9d56bc", "contextual:c57bc28bf819ae289c0dd785ba8b4bd7ad8d49c643201dc52c50df06007eea1a"]]</translatorcomment>
-            <translation>Comprendo che l’installazione formatterà i volumi logici selezionati e installerà i file di avvio sulla partizione EFI scelta.</translation>
+TolkTolk records: [["ad677624964daa1b522a89ff38fc01ec839a42129f09dfa14efa909452a30a29", "contextual:afac72e24fea20ab0c677b1d4afa79577033297b1b5e751390064cc9b9861304"]]</translatorcomment>
+            <translation>Capisco che l’installazione formaterà i volumi logici selezionati e installerà i file di avvio sulla partizione EFI scelta.</translation>
         </message>
         <message>
             <source>I understand that installing will erase all data on %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["407eb8994c79174cfdbd65d97d143e8b0e6abf0b87fa5f918be74e559acbbff6", "contextual:f7d5d62fdfdcdc9b1c150af5480493ca38cbcfccdf0a02effcbc800a6b5c19f3"]]</translatorcomment>
-            <translation>Comprendo che l’installazione cancellerà tutti i dati presenti su %1.</translation>
+TolkTolk records: [["a5e47c330e1732872849eca8bfa792d3e95f19abdc9c9553ca87024ba62f619f", "contextual:a347ea2e3e0fb5b1d4697b32fbe1f1e2f3fe019232be82b8f174ef02b70d2939"]]</translatorcomment>
+            <translation>Capisco che l’installazione cancellerà tutti i dati presenti su %1.</translation>
         </message>
         <message>
             <source>the selected disk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1970497053615239647dc60ade14dc4ad10b90a9673b2036f2046195c8b6b153", "contextual:b9263131841e5d0e3611de12300aebda9676d14d45f53dd5c592a1032f7ac664"]]</translatorcomment>
-            <translation>la disco selezionata</translation>
+TolkTolk records: [["d2a5dc23e3129771ff890693b595618602d53e225b4438609a6c05d6b56eaff0", "contextual:4c160f5c2b913432a007efbad5e6a7d9e72af2e7b4102336281adf449f113660"]]</translatorcomment>
+            <translation>il disco selezionato</translation>
         </message>
         <message>
             <source>I understand that installing will add and format partitions in unallocated space on %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["60c07df80c89990facc0bf4bf06c0309498919b172896836cae1a255c2462a1d", "contextual:f9a5a6470c6f8ff55e8150ce33c79547a2cd31d5c69e7455f5b0f561982b7688"]]</translatorcomment>
+TolkTolk records: [["60c07df80c89990facc0bf4bf06c0309498919b172896836cae1a255c2462a1d", "contextual:e5d75971fd730ecb4652bff994fd6ad8514e84f1ada571cb1744718ba4ea75c3"]]</translatorcomment>
             <translation>Capisco che l’installazione aggiungerà e formaterà le partizioni nello spazio non assegnato su %1.</translation>
         </message>
         <message>
             <source>I understand that installing will replace the partition table and format assigned partitions on %1.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ddf522e8aabf3cb4c61f67cabea25055e853c93c47aeafd2d3e1076af8cc7e76", "contextual:3bea19cd90f9b7a2396177c384bf828ed6e90bbcd7a23a08ee0f7e58478010b5"]]</translatorcomment>
+TolkTolk records: [["ddf522e8aabf3cb4c61f67cabea25055e853c93c47aeafd2d3e1076af8cc7e76", "contextual:f11feee0656abf136cfc6aa3d8dbd74f9aa064db3d91102fd12b59b0e4da1641"]]</translatorcomment>
             <translation>Capisco che l’installazione sostituirà la tabella delle partizioni e formaterà le partizioni assegnate su %1.</translation>
         </message>
         <message>
             <source>I understand that installing will apply the selected partition changes on %1 and install files. Only partitions marked Format will be formatted.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0693c5267d2fa29f1b5f49d8fea491f5bc78581e2397992932ee3d2f5cf0bf7b", "contextual:5f2e3c7cb55856234bd71d3fe67985d5ddbf0f249616501bcb273bf014b5cb8a"]]</translatorcomment>
-            <translation>Capisco che l’installazione applicherà i cambiamenti selezionati alle partizioni su %1 e installerà i file. Solo le partizioni contrassegnate come ‘Format’ verranno formattate.</translation>
+TolkTolk records: [["2e06b64fe244aa6ec8896d3a6c56d0b03629e8d2490a9095cbd4ec4e50ee0cb9", "contextual:bbca9da941607e9ed291e1073e120bab39ae87984f4056deb6895deca5c1211b"]]</translatorcomment>
+            <translation>Capisco che l’installazione applicherà i cambiamenti selezionati alle partizioni su %1 e installerà i file. Solo le partizioni contrassegnate come “Format” verranno formattate.</translation>
         </message>
         <message>
             <source>Kept partition data will be moved. Interrupting a move can cause data loss.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["233abcf65bb4de06bf2420306d0cd2f74c4e174bb501f689585308e6a8faab5f", "contextual:ff5bcba40ef97bf6b9c44d851d537dcacd7ee56e31b173a3c973398ae97c1d67"]]</translatorcomment>
-            <translation>I dati delle partizioni mantenute verranno spostati. Interrompere lo spostamento può causare la perdita di dati.</translation>
+TolkTolk records: [["33042ce8e63ee0b7f0c1abac082935f591416acad884a60085a58e41c9f040a6", "contextual:bb1bf11bd5bf45a4fbafacc733064537d4b7a4798cbd68d87bf98e143f3f7464"]]</translatorcomment>
+            <translation>I dati delle partizioni mantenute verranno spostati. Interrompere il processo di spostamento può causare la perdita di dati.</translation>
         </message>
         <message>
             <source>Installation Plan Validation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9ad32b28480f10b213d123e47f8b8d1b081312b9889271904a58b7a4e9c41006", "contextual:7b2ebefa9022f7e2fa108f24f0f52ef59bcde92b4a62dbe08a00264803e00aa0"]]</translatorcomment>
-            <translation>Convalida del piano di installazione</translation>
+TolkTolk records: [["9f45b9ebf07566bc6fd1a59296a487030f8052c651ceae1177f7481bc412b185", "contextual:5aa972dec09fdade4c36169e48e5fb0f5d49cf721f1b7240ae697910308133d5"]]</translatorcomment>
+            <translation>Verifica del piano di installazione</translation>
         </message>
         <message>
             <source>Resolve the issues below before installing.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a1585cc5fd61bffc48a3e650cf3cefe684c7a99b8c5f9daf347c9d579717e376", "contextual:172b9689606981558ecb2e398b5c72157e5f92e244d414196f777050182e38ff"]]</translatorcomment>
-            <translation>Risolva i problemi elencati di seguito prima di installare.</translation>
+TolkTolk records: [["c68a7f8592519f06c0457c0627b3ba5fe89d09728fa97248460d8dc7f18fd04a", "contextual:fac589cc29d683bc5113f44b39f68338981582bd05cc8c0e2098fd41e6748b04"]]</translatorcomment>
+            <translation>Risolvi i problemi elencati di seguito prima di installare.</translation>
         </message>
         <message>
             <source>Installation issue</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["305d1ea8d6a64f168e95ac2a1633e19c30d92ecbd1fce5bb693889e4429d618f", "contextual:5c2bb0af84bdaa8d3b74c8ed24d88e30c55df9cf13e096e611a0b04d7e15bf61"]]</translatorcomment>
+TolkTolk records: [["305d1ea8d6a64f168e95ac2a1633e19c30d92ecbd1fce5bb693889e4429d618f", "contextual:5c8431b60ccd2b9741c5f7a1f931d83c91c5fa8693d4a347ff825c05cd9cfc73"]]</translatorcomment>
             <translation>Problema di installazione</translation>
         </message>
     </context>
@@ -3797,176 +3797,176 @@ TolkTolk records: [["305d1ea8d6a64f168e95ac2a1633e19c30d92ecbd1fce5bb693889e4429
         <message>
             <source>Username must start with a lowercase letter or underscore and use only lowercase letters, digits, underscores, or hyphens.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["816c6038b5ae6891dd66c0a66a45373de1fcb768ca50b8256dee40137993e4ca", "contextual:c186c2b233fa505adaf4700a35361819b6bcbd814cc4ac3340be270835d8dfe7"]]</translatorcomment>
+TolkTolk records: [["816c6038b5ae6891dd66c0a66a45373de1fcb768ca50b8256dee40137993e4ca", "contextual:3f14e13409192a1090fc4db70c4832979edf829be506c405f8315ba4226e7cad"]]</translatorcomment>
             <translation>Il nome utente deve iniziare con una lettera minuscola o un trattino e può contenere solo lettere minuscole, cifre, trattini o punti di sospensione.</translation>
         </message>
         <message>
             <source>That username is reserved. Choose another username.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d3e27148812fa32ed8b5ca627e7425fbb68eb3481f0465d1a27318affbf07887", "contextual:21bf10a3a6b73b59c667e2dbc64aabc9509bbd53bfaa30ef353888636ab4c6ed"]]</translatorcomment>
-            <translation>Quel nome utente è già riservato. Scegli un altro nome utente.</translation>
+TolkTolk records: [["34f13f56dbc90b1af9de1e4c798c91b4a703e91afc2b37800b590ac7d3d0441f", "contextual:c89e114995b21cb1a1ad3d11a2fcedeb79b4c1e06249f0bf7e2919917d2e87c2"]]</translatorcomment>
+            <translation>Quel nome utente è riservato. Scegli un altro nome utente.</translation>
         </message>
         <message>
             <source>Computer name must use 1–63 letters, digits, hyphens, or underscores, and begin and end with a letter or digit.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1d472ca5181df4494fca0c7c35741b5dd9ce90f7b7ba7da1605af27ea09840bc", "contextual:cb2244012f44afeb57dee3b372277065b3c4faaa92fadbf575472b87ff2b057d"]]</translatorcomment>
-            <translation>Il nome del computer deve contenere da 1 a 63 lettere, cifre, trattini o punti di sospensione e deve iniziare e finire con una lettera o una cifra.</translation>
+TolkTolk records: [["941e738d43745630b139758d720d4c1b33fde411b19e6346884b36d8beaa3c3b", "contextual:c884316b8c5b64b0ab812ae0cbc384787a9f881090175c6cf63526deccac2f66"]]</translatorcomment>
+            <translation>Il nome del computer deve contenere da 1 a 63 caratteri, tra lettere, cifre, trattini o underscore, e deve iniziare e finire con una lettera o una cifra.</translation>
         </message>
         <message>
             <source>localhost cannot be used as the computer name.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5b06c3a2e54ee27ca119f526bfb4d34bb91daf88a0de7c3b0e87196961d2a15f", "contextual:38961b1d127bcdabc03564da555628e9553bb54f4c54ed3ab030c03690b64b98"]]</translatorcomment>
-            <translation>Non è possibile utilizzare ‘localhost’ come nome del computer.</translation>
+TolkTolk records: [["bd67ccfe5e0ea1bf5d7a04f4d46db837fe89869045eccbaca657b06275d16cd8", "contextual:c9967b32985739130cc55c48a1311284bc27449a497a981ba33ecaf7d953375e"]]</translatorcomment>
+            <translation>Non è possibile utilizzare "localhost" come nome del computer.</translation>
         </message>
         <message>
             <source>Create a User</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9d5f9e950c9f2e47bd347ff702241bccaaa3d30489ca9cf714a8ab0598a67a25", "contextual:55b1c36c65534e1f4e2c4324efa51fbb3a565e524f813a1d8be7be9ae783b6a1"]]</translatorcomment>
-            <translation>Crea un utente.</translation>
+TolkTolk records: [["41cb5465e6b6b5f8068eee3ac7b572da9559b612d616ec4b45a765f5beb6ef5e", "contextual:c3ca5210e9c21684cc27f14927935ebf7bed2e156d3ca888d2d24dae74c7f8f4"]]</translatorcomment>
+            <translation>Crea un utente</translation>
         </message>
         <message>
             <source>Create the first user account.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["414ae395bdf252b551673a18b94ee7edd1f6b1a5ee577ce8503661e962d09a69", "contextual:17e728810a2878a03923b0a9bcbf672b69229067e0701486151abfca182cea3c"]]</translatorcomment>
+TolkTolk records: [["414ae395bdf252b551673a18b94ee7edd1f6b1a5ee577ce8503661e962d09a69", "contextual:59e260c3a7b6d5f978d56e7548cdd912da6e34efe883376284bd31412bd220a4"]]</translatorcomment>
             <translation>Crea il primo account utente.</translation>
         </message>
         <message>
             <source>Account Details</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2b51c7f7a66d0cb26a0104f23cc411a0be692ced64908d937d7c66af17308485", "contextual:85a0d628ff34130fe74351e141243012dc81618f7323b96c09029c852cadc84a"]]</translatorcomment>
-            <translation>Imposta i dettagli dell’account e del nome del computer.</translation>
+TolkTolk records: [["b3fd96e4f25a4b8f4329de0097fc27e8e3eb593de1d0b45f8fc39ff0a8d2cecf", "contextual:945ff66a3481c4cb65e5b08dd6d4dc3df51cc216fe9df2d18f5f815d5c93b43e"]]</translatorcomment>
+            <translation>Dettagli dell’account</translation>
         </message>
         <message>
             <source>Set the account and computer names.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bc7235ca61cfdecfa947ffe6c56783025d0e8a6a705403c53531f966de77ffb7", "contextual:eac2f9b580d8489c781a89e9f0fb9ea6afcf4a4f67ddf7f2e829736fdec1d927"]]</translatorcomment>
-            <translation>Impostare il nome dell’account e del computer.</translation>
+TolkTolk records: [["e8c67354130b92403cfabfd8c3780b3fa6b112e895a96601104b68dbe6a7f496", "contextual:2e3635ce96c4f3ef09920cd5bcba1dfcb10676e827bdda018960641919c9f8f3"]]</translatorcomment>
+            <translation>Impostare i nomi dell’account e del computer.</translation>
         </message>
         <message>
             <source>Full name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["52015b04c01add60c5237067fc02d3e5e4abdc4bdc05a295bd0d1923f073ac7f", "contextual:d946fe6aff251506bde31b5ee76560921f05c40dfc452c3f7705be4f9546a705"]]</translatorcomment>
+TolkTolk records: [["52015b04c01add60c5237067fc02d3e5e4abdc4bdc05a295bd0d1923f073ac7f", "contextual:7dccd1672f15f9301b1cc62f87f89620b184df16547c185d655bd8a802191e69"]]</translatorcomment>
             <translation>Nome completo</translation>
         </message>
         <message>
             <source>Name shown for this user.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f1c4a6584b3bb6981afc3ee2112c64e42121ebb84ea82c2b262f123a311a7d3a", "contextual:94cc13fcfe60ebccd09449b66e82e5ac25207d0bd5d7c9bc842d61d0bfac9ae8"]]</translatorcomment>
+TolkTolk records: [["f1c4a6584b3bb6981afc3ee2112c64e42121ebb84ea82c2b262f123a311a7d3a", "contextual:75fc0a0d3d7939e01a9a2a15f7d4f6410a57536bd3884d1d80c38b4ebaee00ce"]]</translatorcomment>
             <translation>Nome visualizzato per questo utente.</translation>
         </message>
         <message>
             <source>Username</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["89335e64deac74dbf501e802f6d0520ec1952a2ecf3a937fbc0a012e61919d5d", "contextual:3ffb6d484f2ae389a4c79bea969ffb305139317279480a964531581c9922d02c"]]</translatorcomment>
+TolkTolk records: [["89335e64deac74dbf501e802f6d0520ec1952a2ecf3a937fbc0a012e61919d5d", "contextual:525a1de4d2bca2f5b77ac77332f738034088b6ac07526ea7f09abbe1e0bf8628"]]</translatorcomment>
             <translation>Nome utente</translation>
         </message>
         <message>
             <source>Used to sign in.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9a576667c5ba16f9a5ff1f4a2b031826685e635841489388f0cf531b02d74d73", "contextual:cf8c330145df77e350f6006ce77f2a4bf6cba7734882dfc549d0254c9db47987"]]</translatorcomment>
+TolkTolk records: [["9a576667c5ba16f9a5ff1f4a2b031826685e635841489388f0cf531b02d74d73", "contextual:27d4596820d0a3ee2b3ab4cabe314afb36d6be1a80adcbfccd0596e91b53611a"]]</translatorcomment>
             <translation>Utilizzato per effettuare l’accesso.</translation>
         </message>
         <message>
             <source>Computer name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["70cb900126ec00bdeed0555bc3e93e960d99e5620ccbf0c334636700dc095ed3", "contextual:6bdbcf3295557e6bfce25e03e4747b2b7ec18296bf69f2d22d4a1fc3a0b4ce4f"]]</translatorcomment>
+TolkTolk records: [["70cb900126ec00bdeed0555bc3e93e960d99e5620ccbf0c334636700dc095ed3", "contextual:3fe12c6fe861bf30a87549152b9600cd712bafe73e9072ad3f48be0c5172f927"]]</translatorcomment>
             <translation>Nome del computer</translation>
         </message>
         <message>
             <source>Network name for this computer.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a8f01ae38f8488e92b5649bf9438010262311619992a470344e3066bce4d44c9", "contextual:69e04c4b663585132783d22ff50a0a3c157cd3da977c1b57604c97b3c31b0ffc"]]</translatorcomment>
-            <translation>Nome di rete di questo computer.</translation>
+TolkTolk records: [["b352244a1d1440bf0a2537e4c183bb6aeab8bd7c5c4baed563891d6f4599c53f", "contextual:0ef09d3c6400082ee7456676423ed14ada336c9cf2b55219679167a387e15c67"]]</translatorcomment>
+            <translation>Nome di rete per questo computer.</translation>
         </message>
         <message>
             <source>Unsupported account name</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3b05931de7d473c942bee9ba83b1d137cd2454fab41e3ef43aa14f7715d3387b", "contextual:76a7db31b001980bf9b12697a97b803f3552ac0546907f919ba9a146579c63b6"]]</translatorcomment>
-            <translation>Nome account non supportato</translation>
+TolkTolk records: [["5323c3dcb38581091c23fe6162aa08495cd3b60c0b2a4085b03c0662051dd333", "contextual:bd03df0662df18fc161736879f9f19af7a31e37fb6f38698a86bcd3056aee372"]]</translatorcomment>
+            <translation>Nome di account non supportato</translation>
         </message>
         <message>
             <source>Password</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a", "contextual:1aa9860dbbb44c57500e5b21267e16d3ac7d940e13fe3e0ae788514ae96c7e28"]]</translatorcomment>
+TolkTolk records: [["e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a", "contextual:773870c457290a5fd8e5e9aa2cac2a836ef3e2c8b4047184303d7a233a082c82"]]</translatorcomment>
             <translation>Password</translation>
         </message>
         <message>
             <source>Use 1–64 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bc81f925e61876656b548bedec566d9a661cb832f6674f65e4396c3e5d183145", "contextual:af503fa46e193803572db3f37479133168291ce8db948009911e3de76b084e08"]]</translatorcomment>
-            <translation>Usare da 1 a 64 caratteri</translation>
+TolkTolk records: [["75e8ab6a23d113596c5e36e464cdd85f09690184df8d283ea9a7fb9282d8daff", "contextual:822886942169fee09dbf416941e1629aa129e5eea8e02180fe02d6caee15b974"]]</translatorcomment>
+            <translation>Utilizzare da 1 a 64 caratteri.</translation>
         </message>
         <message>
             <source>Use 12–64 characters.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["76cb5767f920dec43bc2628abce8d503b045ffd6fd29bb2999891584e3c8fd66", "contextual:af503fa46e193803572db3f37479133168291ce8db948009911e3de76b084e08"]]</translatorcomment>
-            <translation>Usare da 12 a 64 caratteri</translation>
+TolkTolk records: [["25b74d57bb3ff83570c83ab797d267e0ebcfc70a2c7125bbe50ffb17c482b7d2", "contextual:822886942169fee09dbf416941e1629aa129e5eea8e02180fe02d6caee15b974"]]</translatorcomment>
+            <translation>Utilizzare da 12 a 64 caratteri.</translation>
         </message>
         <message>
             <source>Set the account password.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["f51c424884cba617e2dc03e2c585229faa7c05fd3caf6058bcdcb861123d203d", "contextual:20307b263cd4643d3c33ad691f676a6bb19d46a3554e496ef88aac24a5094f3c"]]</translatorcomment>
-            <translation>Impostare la password dell’account</translation>
+TolkTolk records: [["d94bd0f6fb5b89227404d81383c35138a155a44c50219215dd68e8f8969aa648", "contextual:3281c51f4bb0cd6ed888374748e266f2ddfc2f4f184001d56f7aff146a003cbd"]]</translatorcomment>
+            <translation>Imposta la password dell’account.</translation>
         </message>
         <message>
             <source>Confirm password</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a27fb2578dd2d6601d4a267d6a424b52ac177badab216299af8452cba6059611", "contextual:7e462c89f8b57ee4b7a8e2b970364dd1443f8ca536b296097411faad48f4845c"]]</translatorcomment>
-            <translation>Confermare la password</translation>
+TolkTolk records: [["2c060947e6fef97a572aee5d875363a425f109c28ce64f3ca188a6e787823b43", "contextual:1fc936ce41fb9a1c8651e42beb1d3d6e3ff68ec76800be775529571ac372ee70"]]</translatorcomment>
+            <translation>Conferma la password</translation>
         </message>
         <message>
             <source>Repeat the password.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["30714bc98cec6b24567807e596ebaf708ab9547b0635aacdac15efd317900b28", "contextual:429fcab3f2b29158d2d2039be79fde61d9ca7216d25e0a77ce8bae3236b9396c"]]</translatorcomment>
-            <translation>Ripetere la password</translation>
+TolkTolk records: [["3c33afb83ee80fc9e3b4a78a31f79218c7c53952d8210c929f93424d57096aff", "contextual:2345e4fb3ba9ec6f1112f8d11ed602120616006d92e3e21a2644489627781f9a"]]</translatorcomment>
+            <translation>Ripeti la password.</translation>
         </message>
         <message>
             <source>Allow a weak password</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7c631315c19e004205552921c07b4cab96afee8d8480cbd4baf9d9172ed30845", "contextual:48a397337547485f8fe0d1551dfddd1e50f9b2366ff886961895c0da57721c93"]]</translatorcomment>
-            <translation>Permettere password deboli</translation>
+TolkTolk records: [["385a2fc78bff5ce8c3e1f0e69ebefecd0d17c688939c5b485bdb4f6ceb0a2369", "contextual:33e354749b7a861ee5d5868e5cde2b92763384620a2cc40971ffa8ca2be373cf"]]</translatorcomment>
+            <translation>Consenti l’uso di una password debole</translation>
         </message>
         <message>
             <source>Allow shorter passwords and skip quality checks.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["12d75c765cbc019869891c9ea883e4ec9f16309a4bc2029a75ed80c36ea3e8f7", "contextual:dc865adaf3f6f702b7a1714747c943c63b1a4bf0cbd642ad74bc39c493759405"]]</translatorcomment>
-            <translation>Permettere password più corte e saltare i controlli di qualità</translation>
+TolkTolk records: [["d96205be707194f27b03500d747f2e7bd5c9975ccf37bedd3119c21dace5c48e", "contextual:3d285fd7b32957e10694cc37081bda74f2e5bad1c438ff0c7df251c165c5e47e"]]</translatorcomment>
+            <translation>Permettere password più corte e saltare i controlli di qualità.</translation>
         </message>
         <message>
             <source>Security risk</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["631546e0055a9f9edd37d8b535590976f8518481538906ba9df043d24b38abce", "contextual:021f0ea4c05fd3ad6ea50598c527e97eac064ac719eb2d1526234104f5759313"]]</translatorcomment>
+TolkTolk records: [["631546e0055a9f9edd37d8b535590976f8518481538906ba9df043d24b38abce", "contextual:a8006342ebba016efb33ce1f7a9b3d3cfef20fe0e25a00f37cd9ec9e214c4d0e"]]</translatorcomment>
             <translation>Rischio di sicurezza</translation>
         </message>
         <message>
             <source>A weaker password is easier to guess or compromise.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["953f43fcf5a06abfd9a0262b90f828afa855bf7b07c2dcf5151b39d65d104f8d", "contextual:008f592a456be4b1ca8ccdaf19cdda2ae0633dd2ba61fd2acf64b91f8d8edf3a"]]</translatorcomment>
+TolkTolk records: [["953f43fcf5a06abfd9a0262b90f828afa855bf7b07c2dcf5151b39d65d104f8d", "contextual:9e90daaed18a95f312c072800665520ee5ba566d09b8f87018aa4d97f4af5180"]]</translatorcomment>
             <translation>Una password più debole è più facile da indovinare o compromettere.</translation>
         </message>
         <message>
             <source>Sign-In Options</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["063420d1bfaceb885e94520fd12b8c0ce2413e74df0f8db30c0b4aec34ff1cbd", "contextual:4ba7426d4cec8c50429a45aa980a1d562d0035ed72da338b54a77c6c51e23fb8"]]</translatorcomment>
+TolkTolk records: [["063420d1bfaceb885e94520fd12b8c0ce2413e74df0f8db30c0b4aec34ff1cbd", "contextual:117c55f400cb1692e5701753499116bd4fc5e8858f20a1e32a0dea2cb671bce1"]]</translatorcomment>
             <translation>Opzioni di accesso</translation>
         </message>
         <message>
             <source>Choose sign-in behavior.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["444af7330951e608447c53bb2d37c711629059c88ca73e95ded11a42ef8cb1ea", "contextual:abd9aa2787650a1f9af06b187ae8e0eb12a33516ac95a8416b14a75286c4c5dd"]]</translatorcomment>
-            <translation>Scegliere il comportamento di accesso</translation>
+TolkTolk records: [["fd0b51c198925ad32aca4482f183b7743d228f24aaea9a8b95a595a73b569991", "contextual:6e71c1bfa67d64aef6b391e4d8e47859984ec56da9f50be10385a4e550f2d9e4"]]</translatorcomment>
+            <translation>Scegli il comportamento di accesso.</translation>
         </message>
         <message>
             <source>Log in automatically</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["61cc82549e29d792a18d076fa8017db4aa44d16fdfbc935645db5f3a394653af", "contextual:34ae18be9aa6282335259242fb08818e037f45cf231ed9a29340715e5cf0c7b4"]]</translatorcomment>
-            <translation>Accedere automaticamente</translation>
+TolkTolk records: [["f0acef56642beedcebd2ed3f84b1c548e739cee1df2c933de9781a183d929f29", "contextual:8f19d6f9dbf81245e3f916ec02c2f82a439213ab860f530fda40801a7561c18a"]]</translatorcomment>
+            <translation>Accedi automaticamente</translation>
         </message>
         <message>
             <source>Sign in automatically.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["effd5749baf60023fbb6a037f349486a8ce8f6f8529fb785ddfd0b78e8272f9f", "contextual:8a241fb53313013957a2804b0e90cfddc12b14c3db86e5e9f6d634862de72f3a"]]</translatorcomment>
-            <translation>Accedere automaticamente.</translation>
+TolkTolk records: [["50ada4ad2d5eccd4dd6c7e7ee43d1be9117de86213e7d4b5c1c31dfb2ab0604c", "contextual:f0c1bdfa66e5bcf2ec6dfa50c3718349723dbe54785b0d877ffccdc02af84e39"]]</translatorcomment>
+            <translation>Accedi automaticamente.</translation>
         </message>
     </context>
     <context>
@@ -3974,188 +3974,188 @@ TolkTolk records: [["effd5749baf60023fbb6a037f349486a8ce8f6f8529fb785ddfd0b78e82
         <message>
             <source>Select a Language</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["101fc7c40ee1e3c8e05dda634292a0b487e4696933eb873e2de2ce7b242a0567", "contextual:0469be0cf66784d831d1f03550c80bc4924d7ed64b2c3c0b650f23ea0b993473"]]</translatorcomment>
+TolkTolk records: [["101fc7c40ee1e3c8e05dda634292a0b487e4696933eb873e2de2ce7b242a0567", "contextual:024b072c64bc2529676775ecd3e792b64a9694868bcac9f415501e4809ff419a"]]</translatorcomment>
             <translation>Scegli una lingua</translation>
         </message>
         <message>
             <source>Set language, regional formats, time zone, and keyboard.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1239707c13a44c1da32caceb52d41a9159b604f722e6d645d0d4d074323a7d26", "contextual:e48b5786345f1dfea80df4d532847d728cde4fd43de40f5070c78dbecf467a22"]]</translatorcomment>
-            <translation>Imposta la lingua, i formati regionali, l’ora e la tastiera</translation>
+TolkTolk records: [["7f1b1f9579ec63f278d9eb2850df1931fb6f1a59a428aa092f87656b94a4e351", "contextual:39eb90b97f991cf08210a7a1718fa24ed54473a418d5c79e52be319c41506efc"]]</translatorcomment>
+            <translation>Imposta la lingua, i formati regionali, l’ora e la tastiera.</translation>
         </message>
         <message>
             <source>More languages</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c6dc1a4f26e6226de3b8f34a3ab675fca9ef13be6ee4edb10de5ac09dbfb23c9", "contextual:1e3c7e91731bef382699b4e252c09a553a71c581852878793b324d4681c77945"]]</translatorcomment>
+TolkTolk records: [["c6dc1a4f26e6226de3b8f34a3ab675fca9ef13be6ee4edb10de5ac09dbfb23c9", "contextual:6fb2fea22db939c4acd7345fc3dec0c7ab7abde20ebe6f63a15d8296f68e7ab1"]]</translatorcomment>
             <translation>Altre lingue</translation>
         </message>
         <message>
             <source>Selected language: %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["99bf0fcd13155439931883b1a9521664e345f360908ab2d358b425c31ee95739", "contextual:0c296bb58eee1798a591d0664acbff67b32f4702c354f906bbfe14bd7af625b0"]]</translatorcomment>
+TolkTolk records: [["99bf0fcd13155439931883b1a9521664e345f360908ab2d358b425c31ee95739", "contextual:0d8dcaeea6ec0a040abe32d1b5a30263a7a74afcec3f0f174a21d363d75a69ad"]]</translatorcomment>
             <translation>Lingua selezionata: %1</translation>
         </message>
         <message>
             <source>Choose from all available languages.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8569dc4224eda22ccfd385d4a85f126742dae42f2510844f9a6538289c038981", "contextual:60d62d5e53906381fed61bcd9a678d1f9fe42c62b9eb1e73a9f57d3a8f43e0e2"]]</translatorcomment>
-            <translation>Scegli tra tutte le lingue disponibili</translation>
+TolkTolk records: [["0d4986daaf1de7d684750bfd66755bdefe4e316864a16baf5827e15c5afc717d", "contextual:048ccc868afd471ea4f07b5d9b06c1b4fea3dd6a541677eb8fea8a669d5b5057"]]</translatorcomment>
+            <translation>Scegli tra tutte le lingue disponibili.</translation>
         </message>
         <message>
             <source>Choose</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e0d9806ad1e92c26bf0c6a30f4a9750a8f4fcc0edd4faf93fcee4c8246aa39d2", "contextual:6e4232e0cc055aeded78a676bd0b2ee028322c70d90fc15d730bc7dc045efa01"]]</translatorcomment>
+TolkTolk records: [["e0d9806ad1e92c26bf0c6a30f4a9750a8f4fcc0edd4faf93fcee4c8246aa39d2", "contextual:20be5f22f2dde96c8106210e90beaecfefd972e3c5cb6a51e3399d6c9ca2db0c"]]</translatorcomment>
             <translation>Scegli</translation>
         </message>
         <message>
             <source>Browse all available languages.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e3bdbe7547fa5b01de0fe6625e8e0f648abe2bce7e0f92f4d88eb4f65f9871b0", "contextual:c1b874a2d3a71d81e84044979dd5eaa14a887e8aa6599bfacfa066aaa126edf8"]]</translatorcomment>
-            <translation>Esplora tutte le lingue disponibili</translation>
+TolkTolk records: [["a38ebab35b8f6fdedcb4b37b2147f1a7bc8ad6eb78a5f00836bf25a2c1bb4c37", "contextual:d2d381556dacfe45ede81cce0f755a66f1748e3ffe6059b37e90319636fb34d9"]]</translatorcomment>
+            <translation>Esamina tutte le lingue disponibili.</translation>
         </message>
         <message>
             <source>Locale and Regional Formats</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["29d832fc69be4c590151c928fcfcf63045da6a6670a54fafcc2ae1e7230ec7f2", "contextual:1a2824c264574d4f3bf7c665bf583698c67ee82c5beb2032714f1518bd5ea6f9"]]</translatorcomment>
-            <translation>Formati regionali e localizzazione</translation>
+TolkTolk records: [["2970e338bbd9e034193584b6201e5595903aaaf7dfc332b342e712718bb462ef", "contextual:81660ad6b9040269bbd9cebc2f01b8a25ea01e9280bc7ced9f3f984cc5eb277c"]]</translatorcomment>
+            <translation>Formati locali e regionali</translation>
         </message>
         <message>
             <source>Set regional formats.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["28bdcb187c39e0645eb56a7eb254ae01a7c2b69970bc2ce7d6255b1901ad844f", "contextual:ebc04cf09aed352aea96fcd3b53c9f3598d71de5360a35148e5acd75d8d52aa7"]]</translatorcomment>
+TolkTolk records: [["28bdcb187c39e0645eb56a7eb254ae01a7c2b69970bc2ce7d6255b1901ad844f", "contextual:db398002e57eb059af83d93b6c842f27611ef1f522c0268ab1ca139c925a0bd3"]]</translatorcomment>
             <translation>Imposta i formati regionali.</translation>
         </message>
         <message>
             <source>No supported locales were found on the live system.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["86ea233adab82a4a629dc596f19c5ddf352f41c3a08a4b6cadbd3cf3f8bec716", "contextual:bec2129b579d90d0711d2c449a1f01d9da14c4ac712c95de4adcd5a7c5a9a9d8"]]</translatorcomment>
-            <translation>Non sono stati trovati formati regionali supportati nel sistema attivo.</translation>
+TolkTolk records: [["ebc21e2ee5086da97c39880d49d2b31fcfd6381cdf74ebc953f5ff08cdea24db", "contextual:85cb4b68f7feb0ff5d36cff71d4c1122aa7132ffad08d1bc4ca60d7d9702420e"]]</translatorcomment>
+            <translation>Non sono state trovate lingue supportate nel sistema attivo.</translation>
         </message>
         <message>
             <source>Country</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a9f08a2ee1dfa520e54009c16a00e959f917151716fca7289267f6db5c51d2de", "contextual:83cda94a4ef9b5db5cfaa02a6ad1bd0c0e8f04e9a426577a85138dac42d9be26"]]</translatorcomment>
+TolkTolk records: [["a9f08a2ee1dfa520e54009c16a00e959f917151716fca7289267f6db5c51d2de", "contextual:c4b2f30745a6b693650795d2ff52ab5e3191142f2ab2c7126d358cd1c4aed1e5"]]</translatorcomment>
             <translation>Paese</translation>
         </message>
         <message>
             <source>Choose a time zone region.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c89b3684d7f66843434ab564517897091660cc0162c12ac726431cfc70f65bb2", "contextual:daeb16f64d6ddd05ccd9e5f314b4fa3923f28e648b9d9dc3750a0382b6d45b49"]]</translatorcomment>
+TolkTolk records: [["c89b3684d7f66843434ab564517897091660cc0162c12ac726431cfc70f65bb2", "contextual:606353a6087425116ae4e4c04d5bfffcec5a8b8f4f8ad6d9f6e9bdd17db0d0af"]]</translatorcomment>
             <translation>Scegli una regione di fuso orario.</translation>
         </message>
         <message>
             <source>City</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["603daf6d2d5bfdc356d1a2df3161dead9c789a226705a9ad2430b28eb33d0593", "contextual:5cbce17e21ff85b8aebaa980f04aed9d21bdffa9a6502583336156442dee7a3a"]]</translatorcomment>
+TolkTolk records: [["603daf6d2d5bfdc356d1a2df3161dead9c789a226705a9ad2430b28eb33d0593", "contextual:89d4af7ee5807152f96e6bcd42c71940c9d603b990b5a587e47ff328efb0eb3d"]]</translatorcomment>
             <translation>Città</translation>
         </message>
         <message>
             <source>Choose a city in this region.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["166c6ffd50a2fe69130ad001ba3ee9c96557c663ca2502888192fd3b0edaac4e", "contextual:dc604827c351820eb60e77ecef196c1b1f20f606533fd09a7718674ad156633b"]]</translatorcomment>
+TolkTolk records: [["166c6ffd50a2fe69130ad001ba3ee9c96557c663ca2502888192fd3b0edaac4e", "contextual:898ddeb875ff19f365f8e4ff20eebbc56e70a1771cfe54294b8a808b10e0ab4d"]]</translatorcomment>
             <translation>Scegli una città in questa regione.</translation>
         </message>
         <message>
             <source>No time zone regions were found.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d559f7686dc8d9f17a5289e8f914dd387bd84d2b3b8e5bf551891f3da83db3cf", "contextual:75f3363926d738be387a5726e335529a5c5e9c95a40e324fddf01e10f4e67a83"]]</translatorcomment>
+TolkTolk records: [["d559f7686dc8d9f17a5289e8f914dd387bd84d2b3b8e5bf551891f3da83db3cf", "contextual:4a7b0f0b3357af00a11f0c40fa61d846cb2cf8a9ff5ff1ac4266d5ccf13dde5c"]]</translatorcomment>
             <translation>Non sono state trovate regioni di fuso orario.</translation>
         </message>
         <message>
             <source>No time zones were found in this region.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7bc7e411cfc023eec2706fad4246b549d85807e621a89ca49647083849969eb7", "contextual:4a1714520d169d78b0b14cf9cd733b1482bd8398fc915ec54ddc9f372092d9cd"]]</translatorcomment>
+TolkTolk records: [["7bc7e411cfc023eec2706fad4246b549d85807e621a89ca49647083849969eb7", "contextual:8c948272effeeca3c375dcbc40d897fa320cba6c8859d7ec9d225a450379bcd1"]]</translatorcomment>
             <translation>Non sono stati trovati fusi orari in questa regione.</translation>
         </message>
         <message>
             <source>Keyboard Layout</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4cbeaee5dbc4c7b26ee2c7496c13ff3cc86aee28965a11f19d40a5ba20449cad", "contextual:e32af133e93bc60203c2ea8aaa23525d28e391b64a48192a584438afe9e3402d"]]</translatorcomment>
+TolkTolk records: [["4cbeaee5dbc4c7b26ee2c7496c13ff3cc86aee28965a11f19d40a5ba20449cad", "contextual:08a3d3130f298b24f00f8167bd502a24e4b205e9781d4e802f390477cc891260"]]</translatorcomment>
             <translation>Impostazione tastiera</translation>
         </message>
         <message>
             <source>Choose the installed layout.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["63008a5a498c2675589113efcd9492ffa499f69b2b0919aa4f1f4867fe31ff0c", "contextual:fbd1f98ce1d87ea697717e41b42eae41bd4ef8838f608d4f1ecdd1824d30f5ea"]]</translatorcomment>
-            <translation>Scegli la configurazione tastiera installata</translation>
+TolkTolk records: [["cef262a28623f0672fa335dfe485cf99c82d1a0de0bc8906480565eee1d86cc9", "contextual:d47b401d07c53a6c8f1442665cd1b02a728e6abc91f3f768af0a3289ea9206d3"]]</translatorcomment>
+            <translation>Scegli il layout installato.</translation>
         </message>
         <message>
             <source>No keyboard layouts were found on the live system.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d418a636101095feb49cdaa112f5581e03df3be461bcd26263daf48ce83486a8", "contextual:8b5052e28668d5ae1315f0c67fb8479233326ceaf16214fe0e05aca37168772a"]]</translatorcomment>
-            <translation>Non sono state trovate configurazioni tastiera nel sistema attivo</translation>
+TolkTolk records: [["d37075aa15f96bb02f3a62380efcd8c46f3f9fc172209c4accb4091542a31d42", "contextual:35b289b3d970e941679fd834cd99814351a0a9731fb6db4984f9bc83b79d92bd"]]</translatorcomment>
+            <translation>Non sono state trovate configurazioni di tastiera nel sistema attivo.</translation>
         </message>
         <message>
             <source>Advanced keyboard configuration</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ac03c8824b7bf7bcd15e0f9e34c8614e3e117c62cccdcff9ef3ed4281f451e8d", "contextual:824dba7bf4dd49a6138363f57be014f09a69f0298906f8f5b89316bdaaa1bbb3"]]</translatorcomment>
+TolkTolk records: [["ac03c8824b7bf7bcd15e0f9e34c8614e3e117c62cccdcff9ef3ed4281f451e8d", "contextual:6a0b7eead06510eba43af6fb28d2c527413b5fec2dbb128f6b54abffd9807b1f"]]</translatorcomment>
             <translation>Configurazione avanzata della tastiera</translation>
         </message>
         <message>
             <source>Set optional keyboard details.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["2e84655bec8bbfbd384350cb964ef6eb1bcddfa9b80bc00912076a25d4a98428", "contextual:ff0e2a8247a0d40f6bdfdb76317c1dbff2f01b8903328cbe389cba2e83609846"]]</translatorcomment>
-            <translation>Imposta i dettagli opzionali della tastiera</translation>
+TolkTolk records: [["e010c230051f090fc9e3529ca78e8861c6fbddbe446ccd613b509c8318ee97b5", "contextual:31ac304a87b08a40c6b763c126881aa288a27c558c702eb4d04b1d751fbdab9a"]]</translatorcomment>
+            <translation>Impostare i dettagli opzionali della tastiera.</translation>
         </message>
         <message>
             <source>Variant</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ef38c9dbc3749aeceab01f179da107fce8df3d10a8435f707f8548b851ac8dea", "contextual:83463361c1de0aa9ef8b1217dc1094b48605e7291c1c00e6692240ae0a1c7463"]]</translatorcomment>
-            <translation>Variazione della configurazione tastiera</translation>
+TolkTolk records: [["a0f6dc6453d19cf9630fceef3ac3dfe252ea02d6e2bcfbe542b8536e65470f27", "contextual:7ff04d7d8192280332cd312208f919f505261a1d9493201221443573767940c1"]]</translatorcomment>
+            <translation>Variante</translation>
         </message>
         <message>
             <source>Layout variation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5bb65d3b02874b65f300d914dacf4ebb15c968f53513d38383462d075203e02c", "contextual:fa52776ad66f6f9469fde11d9de26a7545e427fca9e3b021ababb47ebf9e4257"]]</translatorcomment>
-            <translation>Variazione della disposizione dei tasti</translation>
+TolkTolk records: [["ffe453002fd61b80b2cca78c7f2d007f68c720d1dac0115fd5b2ddcf219cdd8b", "contextual:c5c0aa2851a41c479ae2d8624bb09f781e0e84971599c53d811558c4d474f109"]]</translatorcomment>
+            <translation>Variazione di layout.</translation>
         </message>
         <message>
             <source>Default</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7315f406dbc3c7ebe8ff789a835cb987f2d2232f28c2802f71702f325ea20361", "contextual:91746a61a928d4c1885099adcfa9f32b072a12ba5001c26f0d086af21eda10e6"]]</translatorcomment>
+TolkTolk records: [["7315f406dbc3c7ebe8ff789a835cb987f2d2232f28c2802f71702f325ea20361", "contextual:254e4d65a988d3bbc0efa58a5b83cebcf9f4cca0a448b766b6f096cf5df242ae"]]</translatorcomment>
             <translation>Predefinito</translation>
         </message>
         <message>
             <source>Model</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5e2c614c23f02239bc03c6c04fcb681950f9e72bf8fdff6be79c79841cbb10c0", "contextual:f38620e5fc962ba9176ddb1fd0631a92d4f38ff08b3f3df408a71d00b47ef8a4"]]</translatorcomment>
-            <translation>Model</translation>
+TolkTolk records: [["a5ab3212dad17406ed775429f0eae8c5c3ed98ec57b11d8cab9da479c94582ab", "contextual:618a0c330c0d5101814c4c516d94559d3afbc8ea53a22edfa0d8f4377fb4a1b3"]]</translatorcomment>
+            <translation>Modelo</translation>
         </message>
         <message>
             <source>Keyboard model.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["90beb50313d3cff98e29255ad80d9dd1b70650f06c11dfe8fac6f8992a0cbbc5", "contextual:e81763c5f0645e63f37c2ef9eb4baea435e64634e8ab60fd6917c30e578cfda0"]]</translatorcomment>
-            <translation>Modello della tastiera</translation>
+TolkTolk records: [["2c492f322bb42ecf7f17f5d6e41551c8e82bd84f2238ede2a606aebeddd937ef", "contextual:4b717331b310c79f8d990161706116e08c60551a66116e5526c91e50cb1646ed"]]</translatorcomment>
+            <translation>Modello della tastiera.</translation>
         </message>
         <message>
             <source>Options</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5131ebf79de0168dbda98af6764611ea92eb168fea22ff572240fce97363f0c2", "contextual:33a43cb6d620d56623b7ec1a1a0c9c3ef28def1e6d0e46ad88be3593cacb450b"]]</translatorcomment>
+TolkTolk records: [["5131ebf79de0168dbda98af6764611ea92eb168fea22ff572240fce97363f0c2", "contextual:57e2ed873190d06bfd8ff66e5b99cf82bcd553b65e69285bcaf2b2397b399bb0"]]</translatorcomment>
             <translation>Opzioni</translation>
         </message>
         <message>
             <source>Additional keyboard behaviors.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5af58b41fda7b63cddb07ed28d99a24dd9a05170ec7777b55141bc3539cb10dc", "contextual:8247387d2cf415b91655ead54967293530bd91f719c7fb11be857f96cbfe92f8"]]</translatorcomment>
-            <translation>Altre impostazioni della tastiera</translation>
+TolkTolk records: [["3f34fea4d13fb5bf337054150eb38ca83a928c2161c8d12f4419277fc4f7e611", "contextual:86d7878f24aa7b228cf8e0509dba748208dffae607cdf655ab1cb7d2b79a1805"]]</translatorcomment>
+            <translation>Comportamenti aggiuntivi della tastiera.</translation>
         </message>
         <message>
             <source>None</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8358947da8cb48f37ec69d3f886c2eaf3eb007c19a872949b2702b38c23962a6", "contextual:de37ba7799e212cfab0aea009ec050e6e83ee0deea2f9aa51f877209891024bf"]]</translatorcomment>
-            <translation>Nessuna opzione selezionata</translation>
+TolkTolk records: [["aa201262e9a77f0ab3f58f4c8a27362b7b3cf49cd1a524eb7895d1d173b16c92", "contextual:0ef912a57d0f84d27b957f6fb2911eacd4e2973ef6944c2cb9ba6477c97c3643"]]</translatorcomment>
+            <translation>Nessuno</translation>
         </message>
         <message>
             <source>%1 options selected</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c82764c84b28be4b4d59a46ea29acc8f58651a66343c8052335524618558afe0", "contextual:c6f0fddb536aaa25230954079eb07a66cde857d0385eef8d7f18ee5115fc9cf0"]]</translatorcomment>
+TolkTolk records: [["c82764c84b28be4b4d59a46ea29acc8f58651a66343c8052335524618558afe0", "contextual:3c638537d0a4f359d772b6c4370228a701e4f53943288dd2942034d9e0692369"]]</translatorcomment>
             <translation>%1 opzioni selezionate</translation>
         </message>
         <message>
             <source>Additional Languages</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c6dc1a4f26e6226de3b8f34a3ab675fca9ef13be6ee4edb10de5ac09dbfb23c9", "contextual:31bd9e1120b1bd8707c8175d593f97b5136581f48a6e1d588e196ca482f47695"]]</translatorcomment>
-            <translation>Altre lingue</translation>
+TolkTolk records: [["6440b0164a38e9a02c0ca714d7549cbadbc044d64399e0cf1498e5167bf202f0", "contextual:0bc3cefab1b964f95e1fa5b36b1fa0a74940c971110e524e480bd0d8f60650f4"]]</translatorcomment>
+            <translation>Lingue aggiuntive</translation>
         </message>
     </context>
     <context>
@@ -4163,230 +4163,230 @@ TolkTolk records: [["c6dc1a4f26e6226de3b8f34a3ab675fca9ef13be6ee4edb10de5ac09dbf
         <message>
             <source>Nitrux Installer</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["69129b3a81a4c217ea5ce2964da7980769127a905f4a749b0f9fa3dfcc51851b", "contextual:7ce82caaa2669c35ce58af4b325eafc08a66cffc53cd8aaa7d2c2bdd67a93a1a"]]</translatorcomment>
+TolkTolk records: [["69129b3a81a4c217ea5ce2964da7980769127a905f4a749b0f9fa3dfcc51851b", "contextual:9cebeb516412a260ccceedfb4524593a539ec08e7ffd153356c64b65f9eee13e"]]</translatorcomment>
             <translation>Installatore di Nitrux</translation>
         </message>
         <message>
             <source>Welcome</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["adb53755cdc3d5d58180bfb76441e7b64a1d386a81657ed5b2781bbd3f04f779", "contextual:4196bbee400c13870ed3b5982e70436ed7032b4e7aea37b39d787a784f63a3e4"]]</translatorcomment>
+TolkTolk records: [["adb53755cdc3d5d58180bfb76441e7b64a1d386a81657ed5b2781bbd3f04f779", "contextual:936c14316214ec63f4f3ca55b9e28fe55a68a7b67801108f6042a13632324082"]]</translatorcomment>
             <translation>Benvenuto</translation>
         </message>
         <message>
             <source>User</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cacbd25f723d75b1482c6bb61e140674efe256490611108bf14a11bc1172bdf4", "contextual:a694127d344a665d08f810e596b456d15aea20ce5a0d56628e0537dd31dc3ff5"]]</translatorcomment>
+TolkTolk records: [["cacbd25f723d75b1482c6bb61e140674efe256490611108bf14a11bc1172bdf4", "contextual:c793a1d58e62e7bb7fbae396686df84cd3530d76c11c26556ccd678f507f4d07"]]</translatorcomment>
             <translation>Utente</translation>
         </message>
         <message>
             <source>Partitioning</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4b797974cc70072ed1caa7a9f89e923e1e1e407be65d30bd40c76c8255fdf56b", "contextual:f723f089ecffd0abc0becba02f6adf7c8579e1471ae9cd71521bfac34b3575ff"]]</translatorcomment>
+TolkTolk records: [["4b797974cc70072ed1caa7a9f89e923e1e1e407be65d30bd40c76c8255fdf56b", "contextual:8e482fb0212ef8f1907becfe6da11085bf1ae73394a7f5dfef08094641744ed5"]]</translatorcomment>
             <translation>Partizionamento</translation>
         </message>
         <message>
             <source>Summary</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5807a70b7cc07365909332fe1de001d3504338529e383f901e2b6c7c6558b9c8", "contextual:c90a38de316088a4f5b74281afd43e094e2f4f49f32229d6156c71db734aa027"]]</translatorcomment>
+TolkTolk records: [["5807a70b7cc07365909332fe1de001d3504338529e383f901e2b6c7c6558b9c8", "contextual:f4647ff6376f221835841c6495c877ea48c6a0c3c5b8b1cf44a95c759b9c4bbc"]]</translatorcomment>
             <translation>Riepilogo</translation>
         </message>
         <message>
             <source>Prepare to install Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ada49667f6e63ae667af578f5b173cb9720e51604da5a7f73c7bd68252a087a1", "contextual:a60d447bd0a613cd1695d42bd1545f69a5e2feb059530bacc93aa00c9388fad7"]]</translatorcomment>
-            <translation>Prepararsi all’installazione di Nitrux</translation>
+TolkTolk records: [["b260bde0e293f52da415c04f4919dc65f7eec0a3df97a2f71ed6da67110f081d", "contextual:a1b1ef9844b2281aa97778325f809d94a0265d9c3213b0e5749b3d8c79201176"]]</translatorcomment>
+            <translation>Prepararsi all'installazione di Nitrux.</translation>
         </message>
         <message>
             <source>Create the first user account.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["debcf3e319125b4a23d3727d736449f8bf4a4437d40aa86247ef0729a29448b3", "contextual:de6f7bac382ea151e6f59902767d9b51ef3d1c6fb8a32692cf0f5a785f651379"]]</translatorcomment>
-            <translation>Creare il primo account utente</translation>
+TolkTolk records: [["414ae395bdf252b551673a18b94ee7edd1f6b1a5ee577ce8503661e962d09a69", "contextual:d0505547de52d9e7131e7b72a487c6e1b6a54e2db405521a9e8ae515fadf5722"]]</translatorcomment>
+            <translation>Crea il primo account utente.</translation>
         </message>
         <message>
             <source>Choose how to prepare a GPT disk for Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["92847f6408471e1ec4d7861f91a144c7c09e14484c4364b6660903a3e844c945", "contextual:cd72906db1423e70bb65f2f61a07386d7a42eaf5a923b43913e52c8eff9f0720"]]</translatorcomment>
-            <translation>Scegliere come preparare un disco GPT per Nitrux</translation>
+TolkTolk records: [["24f6ea11c80fde49e813504a2f72fd0100516c5b103064d906ff4cd36487a623", "contextual:1d3f0ed51373a5cc3b6c234348ca87a04dcc988fb947327788bb89a23e158b2a"]]</translatorcomment>
+            <translation>Scegli come preparare un disco GPT per Nitrux.</translation>
         </message>
         <message>
             <source>Review your choices before installation.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["49575a646dc282b34e1a70362794649fadd29bcb5bd5bb7ba1a5cc329a7e0c5c", "contextual:037e0a65dcef035152a31953527f03c39a9e1536ec32700368421752f5716989"]]</translatorcomment>
-            <translation>Rivedi le tue scelte prima di installare.</translation>
+TolkTolk records: [["445fd7f36275133c5369765b56b9f4ac26ab8a0b14e6d936d48cdfe47f010000", "contextual:16a3c1833cd18a013dbf1a659d93368e6b624f80b5d819c9b375c2c5d7ad569b"]]</translatorcomment>
+            <translation>Rivedi le tue scelte prima dell’installazione.</translation>
         </message>
         <message>
             <source>Stop Installation?</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9f5efd988743f8f0116a8650dfac9e3bf3e4317a8b01854a8b32a508b95f702c", "contextual:821bd56a79bfea30822de342e8bacc6e7625ba26c492c743075b0b57006279b9"]]</translatorcomment>
+TolkTolk records: [["9f5efd988743f8f0116a8650dfac9e3bf3e4317a8b01854a8b32a508b95f702c", "contextual:3b763f9a7dd2f2554f488270ff12dbd5c67f9d44de6b3cab09f3ab4a94157e08"]]</translatorcomment>
             <translation>Interrompere l’installazione?</translation>
         </message>
         <message>
             <source>The current phase will finish before installation stops. Changes already made cannot be undone, and the target system may be incomplete or unable to boot.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4d6ebf99d5db457f2b8ad72fd603682e5f86ec1d9a90fe22c76215637a0f50b1", "contextual:cd7d493b14c31bde386d917dedac2199ea7cb408cbf92442f357cef22fb49c42"]]</translatorcomment>
-            <translation>La fase attuale terminerà prima che l’installazione si arresti. I cambiamenti apportati non possono essere annullati e il sistema target potrebbe risultare incompleto o impossibile da avviare.</translation>
+TolkTolk records: [["1e8fea3167af79b5c96922da9dbfec5da5042bd84cf3c55670c3f22bb094625b", "contextual:7e1342439f54f51f027fe275af385d2293c77758a500408230dda581a49c4843"]]</translatorcomment>
+            <translation>La fase attuale terminerà prima che l’installazione venga interrotta. I cambiamenti apportati non possono essere annullati, e il sistema di destinazione potrebbe risultare incompleto o impossibilitato a avviarsi.</translation>
         </message>
         <message>
             <source>Continue Installing</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["15fd3527a3483fe71f582159eb8ef9ea233bdcc0be77efc4b1f011fde3f5d64a", "contextual:556e28ba4b120c9ad8607066cf15248a0195e24fffd989d94cc41f6f4f027251"]]</translatorcomment>
-            <translation>Continua l’installazione</translation>
+TolkTolk records: [["dbc26a47262479be22f6ded31337c57530baa073d06662da2bcac8648bb42392", "contextual:e188c1eb996ffdb56034cfb6b6e6e895ec6788fe8823bc2112a9d2a6929c2167"]]</translatorcomment>
+            <translation>Continua l'installazione</translation>
         </message>
         <message>
             <source>Stop Installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d924d9c6db226525bfae4df33f590b65148948bcec573c2d8cb3bca018146656", "contextual:22269348f8e3c6cf9370e8d508671f12e4b2f2b7fd56cd57b84f26b07e0d86b0"]]</translatorcomment>
-            <translation>Interrompere l’installazione</translation>
+TolkTolk records: [["ea0cbdc1dee311f70e76dec27ff39566d0631c3f094a5a9012b46f99fab9f6d3", "contextual:a5b160aa4f64613dc6735879f24782e7ef4d55b39c33a3f2b13e60bb5c918f5c"]]</translatorcomment>
+            <translation>Interrompere l'installazione</translation>
         </message>
         <message>
             <source>Previous Installation Interrupted</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d13fd969b0e049a3ffa3ae6baa170bc344854c9ab79e55d610788c2626a6d282", "contextual:daa7c2044e5ac801fb65c746de5f7834cd89c10ffd95b5f7510ac6f385a27b2f"]]</translatorcomment>
-            <translation>L’installazione precedente è stata interrotta</translation>
+TolkTolk records: [["68c02ee673294f46af438cc18074a5a39b02624b5b30a24970ecae5d10aaa9ff", "contextual:21368941f22a529fc24e373611622c460dba47e9b7865f2e6337a4dd161aefda"]]</translatorcomment>
+            <translation>Installazione precedente interrotta</translation>
         </message>
         <message>
             <source>The previous installation did not finish. The target may be incomplete or unable to boot.&lt;br&gt;&lt;br&gt;Review the disk before installing again.&lt;br&gt;&lt;br&gt;Last saved state:&lt;br&gt;&lt;tt&gt;%1&lt;/tt&gt;&lt;br&gt;&lt;br&gt;Log:&lt;br&gt;%2</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["3daa00f66cbad5081a15fdc2e435ab5260e5268b35b77ff3556a7e4a787428c8", "contextual:53941a95eb2267ac80381881c43cb83d8ff4a9710d30312c631be46ca2522e7c"]]</translatorcomment>
-            <translation>L’installazione precedente non è stata completata. Il sistema target potrebbe risultare incompleto o impossibile da avviare. &lt;br&gt;&lt;br&gt;Controlla il disco prima di riprovare con l’installazione.&lt;br&gt;&lt;br&gt;Stato salvato ultimamente:&lt;br&gt;&lt;tt&gt;%1&lt;/tt&gt;&lt;br&gt;&lt;br&gt;Log:&lt;br&gt;%2</translation>
+TolkTolk records: [["97b7aef1a35ae8f08f4d51e0c6f84cda8bd1b2e1641dd344c271ff6357f46f06", "contextual:794e8e7c6dd5a2590f51a839ee08077f6971f0083e7f56272f832fa7e51127b6"]]</translatorcomment>
+            <translation>L'installazione precedente non è stata completata. Il sistema potrebbe essere incompleto o impossibile da avviare.&lt;br&gt;&lt;br&gt;Rivedere il disco prima di installare di nuovo.&lt;br&gt;&lt;br&gt;Stato salvato l’ultima volta:&lt;br&gt;&lt;tt&gt;%1&lt;/tt&gt;&lt;br&gt;&lt;br&gt;Log:&lt;br&gt;%2</translation>
         </message>
         <message>
             <source>Installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9f7ecbcb2bbe583d65a81ca16b80490863e068fadb9ed75801b0b3f46e71f601", "contextual:f4db2fa2d86e0242d8822379a703293cc4abbd8dc68644175bce43e3d8b2ef5a"]]</translatorcomment>
+TolkTolk records: [["9f7ecbcb2bbe583d65a81ca16b80490863e068fadb9ed75801b0b3f46e71f601", "contextual:fb2a79ded922e15c19d3fe721160e89e1d2096b12fca1f2be80e53987a47bf99"]]</translatorcomment>
             <translation>Installazione</translation>
         </message>
         <message>
             <source>Preview the installation with simulated storage.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eea3720822ee6e569a3f6909f90a4ea2db96623c2d45fccc11eca82cf10e8391", "contextual:c2328572744a63d66198d734baf9b362141f0b1aa797abf271a41237b06e5e8d"]]</translatorcomment>
-            <translation>Previsualizza l’installazione con uno storage simulato.</translation>
+TolkTolk records: [["1f3d3924270e10d243327c521540c399ebeedf30e84743810a447cedb4fd4723", "contextual:d87463883a7f84fe4e5ad1e2730c515facd37b8e0981d64a4f282edcb4f4f71a"]]</translatorcomment>
+            <translation>Previsualizza l’installazione utilizzando uno spazio di archiviazione simulato.</translation>
         </message>
         <message>
             <source>Follow the installation of Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a39c2b3e3028b061f22ee76f59833a99a8590b5a651ec416eaf4db73857989ae", "contextual:a0e1a6c3842b6ebf9ccf3a49cefb8d0f01d83399b7f1b87c42fd79e61e12d3fc"]]</translatorcomment>
+TolkTolk records: [["a39c2b3e3028b061f22ee76f59833a99a8590b5a651ec416eaf4db73857989ae", "contextual:0e2ab8fdeac5f4c83084c101f513a2195e35e6aa12f168133ae26d1d4385ff7a"]]</translatorcomment>
             <translation>Segui l’installazione di Nitrux.</translation>
         </message>
         <message>
             <source>Installer for Nitrux %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["5286537d9c3d92a3457ac53e2ac64b1ef60e7b8027ee86e09830329f3f8fc38c", "contextual:e5b204be926e865f428903ba008450db61a785726ac40697846ea691ec369074"]]</translatorcomment>
+TolkTolk records: [["5286537d9c3d92a3457ac53e2ac64b1ef60e7b8027ee86e09830329f3f8fc38c", "contextual:ad1d9dcd4ed56517e374980c31a88298d2393af483320369eff65b23c07cb59a"]]</translatorcomment>
             <translation>Installatore per Nitrux %1</translation>
         </message>
         <message>
             <source>Installer for Nitrux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1022ddb1c7c026a152235585056172ffc926e3f1d1ec96f7dae87777c195b46a", "contextual:8aae674e3a5bac2e588d3a336e14b20fb3c57b8c523fc3e4633cadb3676a2829"]]</translatorcomment>
+TolkTolk records: [["1022ddb1c7c026a152235585056172ffc926e3f1d1ec96f7dae87777c195b46a", "contextual:5d968013c0b1cbf7699cdf1aafde603c0099014019f7b08f9d0a219b2d8abe07"]]</translatorcomment>
             <translation>Installatore per Nitrux</translation>
         </message>
         <message>
             <source>This is the Squiddy installer. Let's begin the installation process of Nitrux.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["e077c9509781705804cdcc3e873375c5d9d0db6d63bc4dc5fa752bab5c7c2fb6", "contextual:bfcc79cb013dbae0ba6d717e6abcb84e587810d1d7f93ef6890ca3525a9f12ed"]]</translatorcomment>
+TolkTolk records: [["e077c9509781705804cdcc3e873375c5d9d0db6d63bc4dc5fa752bab5c7c2fb6", "contextual:d1b8b832740805f52c8961ee3f1cf73b9d4483f07b7aabe8a41d477b83d6848e"]]</translatorcomment>
             <translation>Questo è l’installatore Squiddy. Iniziamo il processo di installazione di Nitrux.</translation>
         </message>
         <message>
             <source>Battery</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8f859b82283b5fb014b2f7b8df9781977b40cb08b09f74225181b4594ade6aee", "contextual:e5c4e54bf0a10986afeea1a6e26df657a1c4eaf40ce04ed219ba8d6abfb438df"]]</translatorcomment>
+TolkTolk records: [["8f859b82283b5fb014b2f7b8df9781977b40cb08b09f74225181b4594ade6aee", "contextual:ae6bfe96b01e1b60fa476289c148cc345eacbd570760088c4eb110d5c528ecb6"]]</translatorcomment>
             <translation>Batteria</translation>
         </message>
         <message>
             <source>AC</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404", "contextual:4853b0cd968641c606539d3681a5da61dc9806597f9d8b659fbdb5f0d301251c"]]</translatorcomment>
+TolkTolk records: [["472e73d796e20aa8ff9059e6316f218e0322548f661ec4dc267507ed66317404", "contextual:06b174685f5227224d1df948570a20210b733b477a034b020f4f7ef3cd00c4c6"]]</translatorcomment>
             <translation>AC</translation>
         </message>
         <message>
             <source>RAM %1</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b26a4cbb248d8532cc6382e1aabe37257bb8a89a5050a1eb34e446b297f52ffd", "contextual:564fa4ed4fab528c31d587ab3b265319ff0bd1a6f5749a23186c0948a180d9f3"]]</translatorcomment>
+TolkTolk records: [["b26a4cbb248d8532cc6382e1aabe37257bb8a89a5050a1eb34e446b297f52ffd", "contextual:4294205f347a22591b673cc157e89a756d603e9fbd5362614fd8e1c664aa9f90"]]</translatorcomment>
             <translation>RAM %1</translation>
         </message>
         <message>
             <source>RAM unavailable</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ac406876479fe8b1e63f0f3d80cee20b4c28586cf3dc9495177c13532d65cdd9", "contextual:2ab5572f2107632d2b2ef8648e80aba9fc67b7fe8b98818e0cdb8aaf35682410"]]</translatorcomment>
+TolkTolk records: [["ac406876479fe8b1e63f0f3d80cee20b4c28586cf3dc9495177c13532d65cdd9", "contextual:8439a26f858122cf28fee6772f70cf82c0678adb893e4d7c4019d21e9fda31fd"]]</translatorcomment>
             <translation>RAM non disponibile</translation>
         </message>
         <message>
             <source>Wi-Fi</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["337253f2e8d4d14af575667d2e74aba123c5098fcf998ed7a63f1abf90830f09", "contextual:c8dff30614f6e8ea8731b1d79f0302a33825ae512dfb3d11c2a665c9cbb4f660"]]</translatorcomment>
+TolkTolk records: [["337253f2e8d4d14af575667d2e74aba123c5098fcf998ed7a63f1abf90830f09", "contextual:dd1ebdae7652bb1f516153d8c2d4e3f3358e26a68c07f7f35c059050a4a69ee8"]]</translatorcomment>
             <translation>Wi-Fi</translation>
         </message>
         <message>
             <source>Ethernet</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["681e12098d288b651d0c3644f31c490cc13dcb5c5950497446abb34bb1042ec8", "contextual:47caa9bd7428121fd15b2682fee6220a425bc62aba4b180ea1cfd2dd483cfb0e"]]</translatorcomment>
+TolkTolk records: [["681e12098d288b651d0c3644f31c490cc13dcb5c5950497446abb34bb1042ec8", "contextual:9e3ad95994c0d0435ce28e9872300b20a863ce561e6177384757368c88ca2f7e"]]</translatorcomment>
             <translation>Ethernet</translation>
         </message>
         <message>
             <source>No network adapter</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["941b2c407052d6c8c40351fb21f7efa4af908b26b3fa1da449196faea8634421", "contextual:47caa9bd7428121fd15b2682fee6220a425bc62aba4b180ea1cfd2dd483cfb0e"]]</translatorcomment>
-            <translation>Nessun adattatore di rete</translation>
+TolkTolk records: [["fe5614bd5dee556eda8a2d12117e3afa77365518c3e0b2883d809de6defcc132", "contextual:9e3ad95994c0d0435ce28e9872300b20a863ce561e6177384757368c88ca2f7e"]]</translatorcomment>
+            <translation>Nessun adattatore di rete disponibile</translation>
         </message>
         <message>
             <source>Quit Installer</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d924d9c6db226525bfae4df33f590b65148948bcec573c2d8cb3bca018146656", "contextual:58c1867e51b0d457343ce9bca77460755afddd17b05412a2e47b550eb7742e49"]]</translatorcomment>
-            <translation>Interrompere l’installazione</translation>
+TolkTolk records: [["7f0b49f46435599064be6429f4af7830eebe8e387042a275e487d7cd95e69374", "contextual:a540412de54334dc6fb05af8baf33ec942675653222d2e2e80787e2e1814a245"]]</translatorcomment>
+            <translation>Chiudi l'installatore</translation>
         </message>
         <message>
             <source>Not Now</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4760ef2eb3a0102a4046bb33d93c7bb9056014e7bd2225f001715f9865bc4463", "contextual:9faa1d00f2a139e424a2d82f23219308a45224ecdaa19c22cd8ffe4933afdff7"]]</translatorcomment>
+TolkTolk records: [["4760ef2eb3a0102a4046bb33d93c7bb9056014e7bd2225f001715f9865bc4463", "contextual:163db9387dec6009a2f90e46404466f13429b289cfaeed0f55f0cadb8b877e16"]]</translatorcomment>
             <translation>Non ora</translation>
         </message>
         <message>
             <source>Previous Step</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["61772a9eeabe21898229ec12afa4fe1273767d6bc01d14b63fa44d17b462e0ea", "contextual:9faa1d00f2a139e424a2d82f23219308a45224ecdaa19c22cd8ffe4933afdff7"]]</translatorcomment>
+TolkTolk records: [["61772a9eeabe21898229ec12afa4fe1273767d6bc01d14b63fa44d17b462e0ea", "contextual:163db9387dec6009a2f90e46404466f13429b289cfaeed0f55f0cadb8b877e16"]]</translatorcomment>
             <translation>Passo precedente</translation>
         </message>
         <message>
             <source>Return to Summary</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["77fa74a62dc888a70eece23b2c838e783c9a92a15fefc4b4d2e89d1ad019ef64", "contextual:362b9472ca2a7d34bf5e4500e213237885c9615cf033c1ff4f612d2c127ae186"]]</translatorcomment>
-            <translation>Tornare alla panoramica</translation>
+TolkTolk records: [["b39c1a1cdc3aec64c53b62ffce34ecb99714b544382caf835f99b3667575d4f0", "contextual:fe06fdbfc54fa3d19a4ff6758c5b6e85be135001caa09bdddb86ef8cb7ad2bfb"]]</translatorcomment>
+            <translation>Torna alla panoramica</translation>
         </message>
         <message>
             <source>Restart Now</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0863911a6268c5f0374a8b10c29b98cf91d97eba3b679b0fc138a26b4e1440b1", "contextual:362b9472ca2a7d34bf5e4500e213237885c9615cf033c1ff4f612d2c127ae186"]]</translatorcomment>
+TolkTolk records: [["0863911a6268c5f0374a8b10c29b98cf91d97eba3b679b0fc138a26b4e1440b1", "contextual:fe06fdbfc54fa3d19a4ff6758c5b6e85be135001caa09bdddb86ef8cb7ad2bfb"]]</translatorcomment>
             <translation>Riavvia ora</translation>
         </message>
         <message>
             <source>Install Nitrux</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["0cb08afc47da489bd43b2fc3f3f675d094a9bacf1399dee63eeeefad5d6766ec", "contextual:daf7064336ff79e27f549fa0559170181ba3932edfc049450ccf395551b94a22"]]</translatorcomment>
+TolkTolk records: [["0cb08afc47da489bd43b2fc3f3f675d094a9bacf1399dee63eeeefad5d6766ec", "contextual:15a102faddf556aac95ab82a62b978acd028f6bd978cf3656cad3529a4a0c866"]]</translatorcomment>
             <translation>Installa Nitrux</translation>
         </message>
         <message>
             <source>Continue</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["960a6a2f19732c93887afeeff32f5eb63332c855e2ffd634402852bb27f49b65", "contextual:ee4f39e263d6fedd21c71c9ce5acc959077c2a094892cbc872b319a9dab1f670"]]</translatorcomment>
+TolkTolk records: [["960a6a2f19732c93887afeeff32f5eb63332c855e2ffd634402852bb27f49b65", "contextual:b9a832d5cf2b6ff08d2a36e96fd807e2bda07a20fea64fc1a1ab266dba31efb8"]]</translatorcomment>
             <translation>Continua</translation>
         </message>
         <message>
             <source>Simulate installation</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["a4ec85ea0725cd2be19e370be15c733760fea9d001b66e499c3baacb5e5b8e62", "contextual:da7102de439144ed62c41c55110f91627719d88550dcf6c0999d7fad211241dc"]]</translatorcomment>
-            <translation>Simula l’installazione</translation>
+TolkTolk records: [["506999e034a570bd31a63aba02539d71b3feedcfb0aff837a78f97df84154cf4", "contextual:20afc3532439df6ff92be7ff6ba3d91c5af4858ec5d52c6df2ab61b56dc3a660"]]</translatorcomment>
+            <translation>Simulare l'installazione</translation>
         </message>
         <message>
             <source>Installing…</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["34e1fafdd90b82fcb58f98d9737bf1f9148a5f461069338f0c3ed2f3c3d7c73f", "contextual:3687f13652cb84158ae4b45242a01bb76d7ad3aad1994de9f10074898ef4f826"]]</translatorcomment>
+TolkTolk records: [["34e1fafdd90b82fcb58f98d9737bf1f9148a5f461069338f0c3ed2f3c3d7c73f", "contextual:f8a3d8f9b13ebce930d16433df86a59ea32974a747e4ace9d8295dfe68ecc43d"]]</translatorcomment>
             <translation>Installando…</translation>
         </message>
         <message>
             <source>Install</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["c4e65a95bf2792abde342475a47006f512cd2461efa15f8e9d7e12e47e29851f", "contextual:3687f13652cb84158ae4b45242a01bb76d7ad3aad1994de9f10074898ef4f826"]]</translatorcomment>
-            <translation>Installa</translation>
+TolkTolk records: [["901a3e156cc9bd9299dc8e87eb32a2a61ea73b627e8dc62db28d39aa1afc8cb5", "contextual:f8a3d8f9b13ebce930d16433df86a59ea32974a747e4ace9d8295dfe68ecc43d"]]</translatorcomment>
+            <translation>Installare</translation>
         </message>
     </context>
 </TS>
