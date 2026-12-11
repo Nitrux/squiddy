@@ -710,8 +710,8 @@ TolkTolk records: [["ea62b266c4654dfc82bc2e664075a78554c08d5433b005962ff38fcdb50
         <message>
             <source>Start (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1d4ca11a0f34e20132a84806812279b158ce902f271c7b5b8c22095a3b7be5cb", "contextual:5716503dcb12053e2d44fb1de458672dcb7642ec2a2d2a38f7fcef5deea87b70"]]</translatorcomment>
-            <translation type="unfinished">Start (MiB)</translation>
+TolkTolk records: [["72736f24d2fb7af8b2b53107606653ea612de21fc78b411ef90d57a2269da88a", "contextual:5716503dcb12053e2d44fb1de458672dcb7642ec2a2d2a38f7fcef5deea87b70"]]</translatorcomment>
+            <translation>Débutez (MiB)</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Existing contents will be erased.</source>
@@ -962,8 +962,8 @@ TolkTolk records: [["d3a1a8a97b5e22a55ebf5c88a0321cde2caf0bca0466e8e872007faceda
         <message>
             <source>Use up to %1 MiB (%2 GiB). Space left over can be used for another partition.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["d4dcd0d79244c51de761b4e2c6b80255bc0ffac6e5d6bc0295994eaa8a61d083", "contextual:b9e915b9c7da03699468de05d9c4b3e096514908fa845606a1ad0cee4020f625"]]</translatorcomment>
-            <translation type="unfinished">Use up to %1 MiB (%2 GiB). Space left over can be used for another partition.</translation>
+TolkTolk records: [["c3cb0127adf230cc6231842a0abbeabff16dbe975184b1f168b0f2fff0bab6d2", "contextual:b9e915b9c7da03699468de05d9c4b3e096514908fa845606a1ad0cee4020f625"]]</translatorcomment>
+            <translation>Utilisez au maximum... %1 MiB (%2 GiB). L’espace restant peut être utilisé pour une autre partition.</translation>
         </message>
     </context>
     <context>
