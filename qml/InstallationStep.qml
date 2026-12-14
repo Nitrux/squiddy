@@ -80,6 +80,7 @@ StepCard {
     }
 
     Label {
+        id: installationStatus
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         font: Maui.Style.h2Font
@@ -93,7 +94,14 @@ StepCard {
                     ? privilegedInstaller.progressPhase : qsTr("Preparing installation…"))
                 : (privilegedInstaller.installationSucceeded ? qsTr("Installation completed.")
                     : qsTr("An error occurred; see the debug output for details")))
-        text: statusMessage.replace(/[.…]/g, "")
+        property string displayedStatusMessage: qsTr("Preparing installation…")
+        function synchronizeStatusMessage() {
+            if (Math.floor(installationProgressBar.visiblePercent) >= root.percent)
+                displayedStatusMessage = statusMessage
+        }
+        onStatusMessageChanged: Qt.callLater(synchronizeStatusMessage)
+        Component.onCompleted: synchronizeStatusMessage()
+        text: displayedStatusMessage.replace(/[.…]/g, "")
             .replace(/(^|\s)\S/g, character => character.toLocaleUpperCase())
     }
 
@@ -106,6 +114,7 @@ StepCard {
         // MauiKit animates the fill separately from the control's value.
         readonly property real visiblePercent: 100
             * (contentItem.children[0]?.animatedPosition ?? position)
+        onVisiblePercentChanged: Qt.callLater(installationStatus.synchronizeStatusMessage)
         Binding {
             target: installationProgressBar.Maui.Theme
             property: "highlightColor"
