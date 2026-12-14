@@ -571,7 +571,17 @@ QString InstallerHelper::PreviousInterruption()
 
 QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage()
 {
-    QFile image(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
+    return OpenLiveImage(QStringLiteral("/cdrom/casper/filesystem.squashfs"));
+}
+
+QDBusUnixFileDescriptor InstallerHelper::OpenLiveImage(const QString& path)
+{
+    if (path != QStringLiteral("/cdrom/casper/filesystem.squashfs")
+        && path != QStringLiteral("/cdrom/casper/filesystem.dwarfs")) {
+        sendErrorReply(QDBusError::Failed, tr("The live installation image is unavailable."));
+        return {};
+    }
+    QFile image(path);
     const QFileInfo info(image);
     struct stat attributes {};
     if (info.canonicalFilePath() != image.fileName() || !info.isFile()

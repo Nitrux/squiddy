@@ -315,6 +315,11 @@ QString detectedImagePath(QString* format)
         *format = QStringLiteral("SquashFS");
         return configuredSquashFs;
     }
+    const QString configuredDwarFs = QStringLiteral("/cdrom/casper/filesystem.dwarfs");
+    if (SystemDiscovery::imageReadable(configuredDwarFs)) {
+        *format = QStringLiteral("DwarFS");
+        return configuredDwarFs;
+    }
     if (imagePaths.size() != 1)
         return {};
 
@@ -472,11 +477,15 @@ bool isSuitableTargetDiskPath(const QString& devicePath, const QString& imagePat
 
 QDBusUnixFileDescriptor SystemDiscovery::restrictedImage(const QString& path)
 {
-    if (geteuid() == 0 || path != QStringLiteral("/cdrom/casper/filesystem.squashfs"))
+    const bool squashFs = path == QStringLiteral("/cdrom/casper/filesystem.squashfs");
+    const bool dwarFs = path == QStringLiteral("/cdrom/casper/filesystem.dwarfs");
+    if (geteuid() == 0 || (!squashFs && !dwarFs))
         return {};
-    const auto request = QDBusMessage::createMethodCall(QStringLiteral("org.nitrux.Squiddy"),
+    auto request = QDBusMessage::createMethodCall(QStringLiteral("org.nitrux.Squiddy"),
         QStringLiteral("/org/nitrux/Squiddy"), QStringLiteral("org.nitrux.Squiddy1"),
         QStringLiteral("OpenLiveImage"));
+    if (dwarFs)
+        request.setArguments({path});
     const QDBusReply<QDBusUnixFileDescriptor> reply = QDBusConnection::systemBus().call(request);
     return reply.isValid() ? reply.value() : QDBusUnixFileDescriptor();
 }

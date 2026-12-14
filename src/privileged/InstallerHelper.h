@@ -23,6 +23,7 @@ public:
 
 public Q_SLOTS:
     QDBusUnixFileDescriptor OpenLiveImage();
+    QDBusUnixFileDescriptor OpenLiveImage(const QString& path);
     QString AuthorizeInstall();
     QVariantMap InspectLvm();
     QVariantMap InspectTargetDisk(const QString& devicePath);
