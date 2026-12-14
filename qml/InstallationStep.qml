@@ -28,6 +28,7 @@ StepCard {
     readonly property int percent: installationPlan.debugMode
         ? Math.round(100 * completedPhases / phases.length) : privilegedInstaller.progressPercent
     property real interpolatedPercent: 0
+    readonly property bool progressComplete: Math.floor(installationProgressBar.visiblePercent) >= 100
     readonly property bool progressSucceeded: installationPlan.debugMode
         ? mockFinished && !mockStopped : privilegedInstaller.installationSucceeded
     readonly property real displayedPercent: progressSucceeded ? 100

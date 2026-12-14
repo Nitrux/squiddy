@@ -595,7 +595,8 @@ Maui.ApplicationWindow {
         }
 
         footBar.rightContent: Button {
-            visible: !root.installationActive || (installationPlan.debugMode ? installationStep.mockFinished : !privilegedInstaller.busy)
+            visible: !root.installationActive || (installationPlan.debugMode ? installationStep.mockFinished
+                : !privilegedInstaller.busy && (!privilegedInstaller.installationSucceeded || installationStep.progressComplete))
             text: root.installationActive && (installationPlan.debugMode || !privilegedInstaller.installationSucceeded)
                 ? qsTr("Return to Summary") : privilegedInstaller.installationSucceeded ? qsTr("Restart Now")
                 : root.showingIntro || introToWelcomeAnimation.running ? qsTr("Install Nitrux")

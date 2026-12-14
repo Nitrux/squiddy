@@ -16,9 +16,11 @@ ColumnLayout {
         const preferred = [
             { name: "English", code: "en", territory: "US" },
             { name: "Spanish", code: "es", territory: "ES" },
-            { name: "French", code: "fr", territory: "FR" },
             { name: "German", code: "de", territory: "DE" },
-            { name: "Japanese", code: "ja", territory: "JP" }
+            { name: "French", code: "fr", territory: "FR" },
+            { name: "Italian", code: "it", territory: "IT" },
+            { name: "Portuguese", code: "pt", territory: "BR" },
+            { name: "Chinese", code: "zh", territory: "CN" }
         ]
         const featured = []
 
