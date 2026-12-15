@@ -1913,7 +1913,7 @@ printf '%s\n' "$entries" | sed "/^[[:space:]]*menuentry /s/'gnulinux-/'nitrux-se
             QStringLiteral("calamares"),
             QStringLiteral("calamares-settings-nitrux"),
             QStringLiteral("squiddy"),
-            QStringLiteral("casper"),
+            QStringLiteral("nx-casper"),
             QStringLiteral("nitrux-live-user"),
             QStringLiteral("rsync"),
             QStringLiteral("python3-toml")};
