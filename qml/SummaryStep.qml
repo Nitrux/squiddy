@@ -332,7 +332,22 @@ ColumnLayout {
         }
 
         CheckBox {
+            id: diskErasureAcknowledgement
             Layout.fillWidth: true
+            implicitHeight: Math.max(contentItem.implicitHeight, indicator.implicitHeight)
+                + topPadding + bottomPadding
+            contentItem: Maui.IconLabel {
+                leftPadding: diskErasureAcknowledgement.indicator && !diskErasureAcknowledgement.mirrored
+                    ? diskErasureAcknowledgement.indicator.implicitWidth + diskErasureAcknowledgement.spacing : 0
+                rightPadding: diskErasureAcknowledgement.indicator && diskErasureAcknowledgement.mirrored
+                    ? diskErasureAcknowledgement.indicator.implicitWidth + diskErasureAcknowledgement.spacing : 0
+                text: diskErasureAcknowledgement.text
+                font: diskErasureAcknowledgement.font
+                color: diskErasureAcknowledgement.icon.color
+                icon: diskErasureAcknowledgement.icon
+                label.wrapMode: Text.WordWrap
+                label.elide: Text.ElideNone
+            }
             visible: !installationPlan.debugMode
             checked: installationPlan.acknowledgeDiskErasure
             text: (installationPlan.partitioningMode === "lvm"
