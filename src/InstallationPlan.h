@@ -194,6 +194,7 @@ public:
     void applyLanguageDefaults(const QString& value, const QString& preferredLocale);
     Q_INVOKABLE bool regionalSettingsChangedByUser() const;
     QString locale() const;
+    Q_INVOKABLE QString localeLabel(const QString& name) const;
     void setLocale(const QString& value);
     QString timeZone() const;
     void setTimeZone(const QString& value);

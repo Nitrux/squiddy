@@ -48,7 +48,7 @@ ColumnLayout {
                 Layout.preferredWidth: Maui.Style.units.gridUnit * 16
                 flat: true
                 label1.text: qsTr("Locale")
-                label2.text: installationPlan.locale || qsTr("Not selected")
+                label2.text: installationPlan.locale ? installationPlan.localeLabel(installationPlan.locale) : qsTr("Not selected")
                 label2.wrapMode: Text.Wrap
             }
             Maui.SectionItem {

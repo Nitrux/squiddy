@@ -488,6 +488,22 @@ void InstallationPlanController::applyLanguageDefaults(const QString& value, con
     }
 }
 
+QString InstallationPlanController::localeLabel(const QString& name) const
+{
+    const QLocale locale(name);
+    QString language = locale.nativeLanguageName();
+    if (locale.language() == QLocale::C || language.isEmpty())
+        return name;
+
+    language.replace(0, 1, locale.toUpper(language.left(1)));
+    const QString territory = locale.nativeTerritoryName();
+    if (!territory.isEmpty())
+        language += QStringLiteral(" (%1)").arg(territory);
+    if (name.contains(QLatin1Char('@')))
+        language += QStringLiteral(" — ") + name.section(QLatin1Char('@'), 1);
+    return language;
+}
+
 QString InstallationPlanController::locale() const { return m_locale; }
 void InstallationPlanController::setLocale(const QString& value)
 {

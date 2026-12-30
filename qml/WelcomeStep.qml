@@ -257,12 +257,12 @@ ColumnLayout {
 
             ComboBox {
                 Layout.fillWidth: true
-                model: installationPlan.availableLocales
+                model: installationPlan.availableLocales.map(name => installationPlan.localeLabel(name))
                 currentIndex: installationPlan.availableLocales.indexOf(installationPlan.locale)
                 displayText: currentIndex >= 0 ? currentText : qsTr("No supported locales were found on the live system.")
-                onActivated: {
+                onActivated: (index) => {
                     installationPlan.markRegionalSettingsChanged()
-                    installationPlan.locale = currentText
+                    installationPlan.locale = installationPlan.availableLocales[index]
                 }
                 popup.height: Math.min(popup.implicitHeight, Maui.Style.rowHeight * 8)
                 popupScrollBar: true
