@@ -9,6 +9,30 @@ ColumnLayout {
     property bool advancedKeyboardVisible: false
     property bool moreLanguagesVisible: false
     property string lastFeaturedLanguage: ""
+    property var savedRegions: ({})
+
+    function chooseLanguage(language, preferredLocale) {
+        if (language === installationPlan.language)
+            return
+
+        const current = featuredLanguages.find(choice => choice.value === installationPlan.language)
+        if (current && current.locale === installationPlan.locale) {
+            savedRegions[current.value] = {
+                locale: installationPlan.locale,
+                timeZone: installationPlan.timeZone,
+                keyboardLayout: installationPlan.keyboardLayout,
+                keyboardVariant: installationPlan.keyboardVariant
+            }
+        }
+
+        const saved = savedRegions[language]
+        installationPlan.selectLanguage(language, saved ? saved.locale : preferredLocale)
+        if (saved) {
+            installationPlan.timeZone = saved.timeZone
+            installationPlan.keyboardLayout = saved.keyboardLayout
+            installationPlan.keyboardVariant = saved.keyboardVariant
+        }
+    }
 
     readonly property var featuredLanguages: {
         const available = installationPlan.availableLanguages
@@ -49,6 +73,10 @@ ColumnLayout {
                         }
                     }
                 }
+                if (installationPlan.locale.startsWith(preference.code + "_"))
+                    localeName = installationPlan.locale
+                else if (savedRegions[language])
+                    localeName = savedRegions[language].locale
                 const locale = localeName ? Qt.locale(localeName) : null
                 const nativeName = locale ? locale.nativeLanguageName : ""
                 featured.push({
@@ -61,17 +89,11 @@ ColumnLayout {
             }
         }
 
-        for (let index = 0; index < available.length && featured.length < preferred.length; ++index) {
-            const language = available[index]
-            if (!featured.some(choice => choice.value === language))
-                featured.push({ value: language, locale: "", title: language, subtitle: "" })
-        }
         return featured
     }
 
     function isFeaturedLanguage(language) {
-        return featuredLanguages.some(choice => choice.value === language
-                                      && (!choice.locale || choice.locale === installationPlan.locale))
+        return featuredLanguages.some(choice => choice.value === language)
     }
 
     Component.onCompleted: moreLanguagesVisible = !isFeaturedLanguage(installationPlan.language)
@@ -118,7 +140,10 @@ ColumnLayout {
                         && installationPlan.language === modelData.value
                     restoreMode: Binding.RestoreBinding
                 }
-                onClicked: installationPlan.selectLanguage(modelData.value, modelData.locale)
+                onClicked: {
+                    if (checked)
+                        welcomeStep.chooseLanguage(modelData.value, modelData.locale)
+                }
 
                 contentItem: ColumnLayout {
                     spacing: Maui.Style.space.small
@@ -180,15 +205,14 @@ ColumnLayout {
                             choice => choice.value === installationPlan.language)
                         if (checked && currentCard)
                             welcomeStep.lastFeaturedLanguage = currentCard.value
-                        if (!checked) {
-                            const fallback = currentCard ? currentCard.value
-                                : (welcomeStep.lastFeaturedLanguage
-                                    || (welcomeStep.featuredLanguages.length > 0
-                                        ? welcomeStep.featuredLanguages[0].value : ""))
+                        if (!checked && !currentCard) {
+                            const fallback = welcomeStep.lastFeaturedLanguage
+                                || (welcomeStep.featuredLanguages.length > 0
+                                    ? welcomeStep.featuredLanguages[0].value : "")
                             if (fallback) {
                                 const card = welcomeStep.featuredLanguages.find(choice => choice.value === fallback)
-                                if (card && (!currentCard || (card.locale && card.locale !== installationPlan.locale)))
-                                    installationPlan.selectLanguage(fallback, card.locale)
+                                if (card)
+                                    welcomeStep.chooseLanguage(fallback, card.locale)
                             }
                         }
                         welcomeStep.moreLanguagesVisible = checked
@@ -533,7 +557,7 @@ ColumnLayout {
                 label: modelData
                 isCurrentItem: installationPlan.language === modelData
                 onClicked: {
-                    installationPlan.selectLanguage(modelData, "")
+                    welcomeStep.chooseLanguage(modelData, "")
                     languageDialog.close()
                 }
             }

@@ -6,6 +6,7 @@
 #include <QDate>
 #include <QFile>
 #include <QGuiApplication>
+#include <QHash>
 #include <QIcon>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -16,6 +17,7 @@
 #include <QQmlContext>
 #include <QQmlApplicationEngine>
 #include <QStringView>
+#include <QTranslator>
 #include <QUrl>
 #include <QXmlStreamReader>
 
@@ -116,7 +118,37 @@ int main(int argc, char* argv[])
     }
     PrivilegedInstallerClient privilegedInstaller(&installationPlan);
     SystemStatus systemStatus;
+    // Replace only the installer catalog loaded at startup by TolkTolk.
+    const QString catalogPath = QStringLiteral(":/tolktolk/1c37b2e1779ee7bb/messages_");
+    for (auto *translator : app.findChildren<QTranslator*>(QString(), Qt::FindDirectChildrenOnly)) {
+        if (translator->filePath().startsWith(catalogPath))
+            app.removeTranslator(translator);
+    }
+
+    QTranslator installerTranslator;
     QQmlApplicationEngine engine;
+    QString uiLanguage;
+    const auto updateLanguage = [&] {
+        const QString language = installationPlan.language();
+        if (language == uiLanguage)
+            return;
+        uiLanguage = language;
+        static const QHash<QString, QString> catalogs {
+            {QStringLiteral("Spanish"), QStringLiteral("es")},
+            {QStringLiteral("German"), QStringLiteral("de")},
+            {QStringLiteral("French"), QStringLiteral("fr")},
+            {QStringLiteral("Italian"), QStringLiteral("it")},
+            {QStringLiteral("Portuguese"), QStringLiteral("pt_BR")},
+            {QStringLiteral("Chinese"), QStringLiteral("zh_CN")}
+        };
+        app.removeTranslator(&installerTranslator);
+        const QString catalog = catalogs.value(language.section(QStringLiteral(" ("), 0, 0));
+        if (!catalog.isEmpty() && installerTranslator.load(catalogPath + catalog + QStringLiteral(".qm")))
+            app.installTranslator(&installerTranslator);
+        engine.retranslate();
+    };
+    QObject::connect(&installationPlan, &InstallationPlanController::planChanged, &engine, updateLanguage);
+    updateLanguage();
     engine.rootContext()->setContextObject(new KLocalizedQmlContext(&engine));
     engine.rootContext()->setContextProperty(QStringLiteral("installationPlan"), &installationPlan);
     engine.rootContext()->setContextProperty(QStringLiteral("privilegedInstaller"), &privilegedInstaller);

@@ -50,6 +50,11 @@ QStringList supportedLocales()
         if (!locale.isEmpty() && !locales.contains(locale))
             locales.append(locale);
     }
+    const QSet<QString> supported(locales.cbegin(), locales.cend());
+    locales.removeIf([&supported](const QString& locale) {
+        const auto base = locale.section(QLatin1Char('@'), 0, 0);
+        return supported.contains(base + QStringLiteral(".UTF-8") + locale.mid(base.size()));
+    });
     locales.sort();
     return locales;
 }
