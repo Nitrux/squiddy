@@ -34,7 +34,7 @@ jobs:
           echo 'Acquire::Check-Date "false";' >> /etc/apt/apt.conf.d/10-no-check-valid-until
           cat <<EOF > /etc/apt/sources.list.d/debian.sources
           Types: deb
-          URIs: http://snapshot.debian.org/archive/debian/20261105T143010Z
+          URIs: http://snapshot.debian.org/archive/debian/20261217T083433Z
           Suites: testing
           Components: main
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
@@ -47,7 +47,7 @@ jobs:
           echo 'Acquire::Check-Date "false";' >> /etc/apt/apt.conf.d/10-no-check-valid-until
           cat <<EOF > /etc/apt/sources.list.d/debian.sources
           Types: deb
-          URIs: https://snapshot.debian.org/archive/debian/20261105T143010Z
+          URIs: https://snapshot.debian.org/archive/debian/20261217T083433Z
           Suites: testing
           Components: main
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
@@ -87,7 +87,7 @@ jobs:
           echo 'Acquire::Check-Date "false";' >> /etc/apt/apt.conf.d/10-no-check-valid-until
           cat <<EOF > /etc/apt/sources.list.d/debian.sources
           Types: deb
-          URIs: http://snapshot.debian.org/archive/debian/20261105T143010Z
+          URIs: http://snapshot.debian.org/archive/debian/20261217T083433Z
           Suites: testing
           Components: main
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
@@ -100,7 +100,7 @@ jobs:
           echo 'Acquire::Check-Date "false";' >> /etc/apt/apt.conf.d/10-no-check-valid-until
           cat <<EOF > /etc/apt/sources.list.d/debian.sources
           Types: deb
-          URIs: https://snapshot.debian.org/archive/debian/20261105T143010Z
+          URIs: https://snapshot.debian.org/archive/debian/20261217T083433Z
           Suites: testing
           Components: main
           Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
