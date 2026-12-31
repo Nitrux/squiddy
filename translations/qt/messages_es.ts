@@ -54,7 +54,7 @@ TolkTolk records: [["05b4e6c80803669009b5b742a03b87329f8e68152cbacf36eb387574b91
             <source>Debug virtual disk (128 GiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["c1c189fab54ed05bbb906408b2457368c5a91a858ec7f25e8c078e3aa05d11fc", "contextual:282d4541fb6796df55f3ec54d695aa991a37198cdd55d3755efda9822cdfb400"]]</translatorcomment>
-            <translation>Disco virtual de depuración (128 GiB)}</translation>
+            <translation>Disco virtual de depuración (128 GiB)</translation>
         </message>
         <message>
             <source>Debug virtual disk (64 GiB, existing partitions)</source>
@@ -681,7 +681,7 @@ TolkTolk records: [["bf66ce150aa0e534901d48fc27a7e7103c35ba1fd201e9170c568fb9f57
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7", "contextual:a66e9a229ae7185dbc58bd6471d378c81ed61f5e9ba5d59a221d8a24f1c742c5"]]</translatorcomment>
-            <translation>MB</translation>
+            <translation>MiB</translation>
         </message>
         <message>
             <source>Content</source>
@@ -711,7 +711,7 @@ TolkTolk records: [["d20816dc0ca1616cf2a36228187043ec13d0201756d334f532151c65894
             <source>Start (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["7050882f24f9b50d54837a9c1c192f3a53ae2d9648121593c3c7db3196632b31", "contextual:46bacb093efe468dbc0855390067a20900799bfa6cea31e074913f912a6586fd"]]</translatorcomment>
-            <translation>Posición inicial (en MiB)</translation>
+            <translation>Inicio (MiB)</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Existing contents will be erased.</source>
@@ -783,7 +783,7 @@ TolkTolk records: [["06dd8e953c3785e280fc706e72a43d8274eff15eacf7054fe3e1f6308f1
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:8ee874f270fd47842edcf3ed2976ed55103b841b3ea5848e496cba1d2d6cac51"]]</translatorcomment>
-            <translation>Home (/home)</translation>
+            <translation>Carpeta personal (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["1b37af8c1ecaf11153d0432ee6dd2fb5d3a16c64e12b58698a4ee97252c
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Instalador de Nitrux</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>Activar la simulación segura de los pasos de instalación.</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>Un instalador de Nitrux desarrollado con MauiKit.</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 Creado por Nitrux | Desarrollado con MauiKit</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>Desarrollador</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["3ac47e4092b71f62c38ccb0efbb606272b4034a9f1a46ccd7846a5e784b
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["b03802d01d66f24006d651ac2b780bd16d21fe278e25e6944df31f7f84e538fc", "contextual:6ac6986fe4292fea0a5560041998c89d695d068b23a40ae174e9449877ee4ccd"]]</translatorcomment>
-            <translation>Objeto de montaje</translation>
+            <translation>Montando los sistemas de archivos de destino</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>

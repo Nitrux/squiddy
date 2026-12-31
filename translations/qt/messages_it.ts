@@ -48,13 +48,13 @@ TolkTolk records: [["4cc514e5c14f00fa79d410e66067527ed5f03fcf532f91dcdeae1c82555
             <source>Debug virtual disk (64 GiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1d04390fee0c0cd03fecccd7a84ed7c658c68446e1f36757dc6749b54db245eb", "contextual:fed70ba4f5afe3d59633f696dfa6cf9017136b062ac54ac91852e44e246b1001"]]</translatorcomment>
-            <translation>Disco virtuale di debug (64 GiB)}</translation>
+            <translation>Disco virtuale di debug (64 GiB)</translation>
         </message>
         <message>
             <source>Debug virtual disk (128 GiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["d9eece5a6bb0aae161d3b449e0bbd4119fadfb7f0409d8892c5d2a0825520d02", "contextual:fed70ba4f5afe3d59633f696dfa6cf9017136b062ac54ac91852e44e246b1001"]]</translatorcomment>
-            <translation>Disco virtuale di debug (128 GiB)}</translation>
+            <translation>Disco virtuale di debug (128 GiB)</translation>
         </message>
         <message>
             <source>Debug virtual disk (64 GiB, existing partitions)</source>
@@ -681,7 +681,7 @@ TolkTolk records: [["e728bf593d45528298b628392039e95f691ab203804da17319168b4a5db
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7", "contextual:0671bbcbec10bf7f577c4713ee6151f877af13ee6e3473b3d55626841623d54d"]]</translatorcomment>
-            <translation>MB</translation>
+            <translation>MiB</translation>
         </message>
         <message>
             <source>Content</source>
@@ -711,7 +711,7 @@ TolkTolk records: [["e77e8cbcc602034b78f00689d446e366f761277e742d11089aeccc5d6ac
             <source>Start (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["c3add5d84821406b32dab2d2f8ec6e0722fc76928f7719e15355fdab895ff19c", "contextual:3592da41d05e942f5b4fc2ca141979b710bf84800554cf8d7f4b0e20948b0203"]]</translatorcomment>
-            <translation>Partenza (MiB)</translation>
+            <translation>Inizio (MiB)</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Existing contents will be erased.</source>
@@ -777,13 +777,13 @@ TolkTolk records: [["2ec2b9d53aa51d7cdd1631acd63c5ca742a13cdef1de7d9c19a564274a8
             <source>Root (/)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["169657868d8ca245da613f2ef89cb81bd93b530f2eeb22546005ca20681910cd", "contextual:54a7c1d94e9f10694ff048ca2164504c7f92b1b8ecfbf2e32f981c6045ec6aa8"]]</translatorcomment>
-            <translation>Root (/)</translation>
+            <translation>Radice (/)</translation>
         </message>
         <message>
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:bf343b96fda6825330a79d475d5e8fd73dcfb2cbf864fe1a543a0489f0aab744"]]</translatorcomment>
-            <translation>Home (/home)</translation>
+            <translation>Cartella personale (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["46107f5131ba1cbc7f7e4f789ef68f381955e23525c522217f72a9f4d18
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Programma di installazione di Nitrux</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>Attiva la simulazione sicura delle fasi di installazione.</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>Un programma di installazione di Nitrux sviluppato con MauiKit.</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 Creato da Nitrux | Sviluppato con MauiKit</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>Sviluppatore</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["7d0072a573ea884bc231e5a96036e86c59b360537031fe8deba1fe48924
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["c902823b75492abe42b46ea7acfcf868617a75bb909f09e93072596d1f404683", "contextual:f659d0950895021896e11c86fd0cfbf91d5c750b338d9e83d94701cbf49d94eb"]]</translatorcomment>
-            <translation>Obiettivo di montaggio</translation>
+            <translation>Montaggio dei file system di destinazione</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>

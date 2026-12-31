@@ -5,7 +5,19 @@
 <policyconfig>
   <action id="org.nitrux.squiddy.install">
     <description>Install Nitrux</description>
+    <description xml:lang="de">Nitrux installieren</description>
+    <description xml:lang="es">Instalar Nitrux</description>
+    <description xml:lang="fr">Installer Nitrux</description>
+    <description xml:lang="it">Installa Nitrux</description>
+    <description xml:lang="pt_BR">Instalar o Nitrux</description>
+    <description xml:lang="zh_CN">安装 Nitrux</description>
     <message>Install Nitrux on the selected disk</message>
+    <message xml:lang="de">Nitrux auf dem ausgewählten Datenträger installieren</message>
+    <message xml:lang="es">Instalar Nitrux en el disco seleccionado</message>
+    <message xml:lang="fr">Installer Nitrux sur le disque sélectionné</message>
+    <message xml:lang="it">Installa Nitrux sul disco selezionato</message>
+    <message xml:lang="pt_BR">Instalar o Nitrux no disco selecionado</message>
+    <message xml:lang="zh_CN">在所选磁盘上安装 Nitrux</message>
     <defaults>
       <allow_any>no</allow_any>
       <allow_inactive>no</allow_inactive>

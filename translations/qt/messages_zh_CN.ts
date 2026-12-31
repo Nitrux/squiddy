@@ -483,7 +483,7 @@ TolkTolk records: [["8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdf
             <source>/home</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["26647334af9650bcd0b715d99886223ace4edc06f8213dc984df1a291dfae620", "contextual:f97475ba07f4cfdb59ac359211d7f95938a2d803f2780001233ca704468472da"]]</translatorcomment>
-            <translation>NX_HOME</translation>
+            <translation>/home</translation>
         </message>
         <message>
             <source>/var/lib</source>
@@ -681,7 +681,7 @@ TolkTolk records: [["cb728aeda9a1b00f19cd22efe6a18c0f058dae3bf3d360a66cf90218cfb
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7", "contextual:28d98581c48d47b14561d6f05d559441c1e663abc13b526b97929e31dc25ff3f"]]</translatorcomment>
-            <translation>MB</translation>
+            <translation>MiB</translation>
         </message>
         <message>
             <source>Content</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["d9499d2d0b1aae39b65dd5235530c0b39596d35b1d9c65822b2812b7094
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Nitrux 安装程序</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>启用安全的安装步骤模拟。</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>使用 MauiKit 开发的 Nitrux 安装程序。</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 由 Nitrux 制作 | 使用 MauiKit 构建</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>开发者</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["95ab9c92fce83e32b956fb09bb76fba37147750ec7fbac469c12ad6db9d
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["2a804c77d5297cba4bf20f03606b0e75334591855f008d033ddf58e64416d211", "contextual:3632f76fb179d64e2ebc00abd641c94f7a0fdcaf817ffd9d684fa45630700004"]]</translatorcomment>
-            <translation>挂载目标</translation>
+            <translation>正在挂载目标文件系统</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>

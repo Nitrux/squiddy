@@ -1,6 +1,18 @@
 [Desktop Entry]
 Name=Nitrux Installer
+Name[de]=Nitrux-Installationsprogramm
+Name[es]=Instalador de Nitrux
+Name[fr]=Installateur de Nitrux
+Name[it]=Programma di installazione di Nitrux
+Name[pt_BR]=Instalador do Nitrux
+Name[zh_CN]=Nitrux 安装程序
 Comment=Install Nitrux on this computer
+Comment[de]=Nitrux auf diesem Computer installieren
+Comment[es]=Instalar Nitrux en este equipo
+Comment[fr]=Installer Nitrux sur cet ordinateur
+Comment[it]=Installa Nitrux su questo computer
+Comment[pt_BR]=Instalar o Nitrux neste computador
+Comment[zh_CN]=在此计算机上安装 Nitrux
 Exec=squiddy
 Icon=live-installer
 Terminal=false

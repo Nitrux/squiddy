@@ -11,6 +11,7 @@
 #include <QObject>
 #include <QString>
 #include <QStringList>
+#include <QTranslator>
 #include <QVariantMap>
 
 class InstallerHelper final : public QObject, protected QDBusContext
@@ -47,6 +48,7 @@ private:
         QDBusUnixFileDescriptor userLog;
     };
 
+    QTranslator m_installerTranslator;
     QHash<QString, AuthorizationGrant> m_authorizationGrants;
     QDBusUnixFileDescriptor m_userLog;
     QStringList m_logSecrets;

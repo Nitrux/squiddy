@@ -681,7 +681,7 @@ TolkTolk records: [["20036ba2a2b01fa10a513d8df4d3481bf091237d45465a97bb77b7dd815
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["d23e867e38e89ebf17d684893be20aa36972233e45a845b4345a2147951aff93", "contextual:46ec601a5dfcc121d4bf6295421784b8cb4a9d73ebba9e33660b71adf7cc77cc"]]</translatorcomment>
-            <translation>Mo</translation>
+            <translation>MiB</translation>
         </message>
         <message>
             <source>Content</source>
@@ -711,7 +711,7 @@ TolkTolk records: [["ea62b266c4654dfc82bc2e664075a78554c08d5433b005962ff38fcdb50
             <source>Start (MiB)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["72736f24d2fb7af8b2b53107606653ea612de21fc78b411ef90d57a2269da88a", "contextual:5716503dcb12053e2d44fb1de458672dcb7642ec2a2d2a38f7fcef5deea87b70"]]</translatorcomment>
-            <translation>Débutez (MiB)</translation>
+            <translation>Début (MiB)</translation>
         </message>
         <message>
             <source>Position from the beginning of the disk. Existing contents will be erased.</source>
@@ -777,7 +777,7 @@ TolkTolk records: [["693b10d67e89496baf8f6260e3de38baffa8febdefdb9e38c69ff039a6e
             <source>Root (/)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["169657868d8ca245da613f2ef89cb81bd93b530f2eeb22546005ca20681910cd", "contextual:26996213594f0c906c89537df543be1557ad09512d101962157327a6d63fed67"]]</translatorcomment>
-            <translation>Root (/)</translation>
+            <translation>Racine (/)</translation>
         </message>
         <message>
             <source>Home (/home)</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["28b0978fa65ed2a543ba84db967734387ef1afb1f48ba086b60e022b322
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Installateur de Nitrux</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>Activer la simulation sans risque des étapes d’installation.</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>Un installateur de Nitrux conçu avec MauiKit.</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 Créé par Nitrux | Développé avec MauiKit</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>Développeur</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["6a6104717d67ac74f3e1e1f70773291c36c623f801ed7a1c79544183ca8
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["d28f1c01d177b9a4c43dc74edff68f0882c955c9730e85e5590e65c4bf7a6740", "contextual:b605fd513f021f0d779c497a00c3554617164acde26f0413f5f4175cbde3b5d6"]]</translatorcomment>
-            <translation>Cible de montage</translation>
+            <translation>Montage des systèmes de fichiers cibles</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>

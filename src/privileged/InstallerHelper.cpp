@@ -4,6 +4,7 @@
 #include "InstallerHelper.h"
 
 #include "../InstallationPlan.h"
+#include "../InstallerTranslations.h"
 #include "../SystemDiscovery.h"
 #include "../LvmStorage.h"
 #include "InstallationExecutor.h"
@@ -706,6 +707,7 @@ QString InstallerHelper::SubmitPlan(const QString& token, const QVariantMap& pay
     }
 
     const QVariantMap decodedPayload = decodePlanValue(payload).toMap();
+    setInstallerLanguage(m_installerTranslator, decodedPayload.value(QStringLiteral("language")).toString());
     m_logSecrets = {decodedPayload.value(QStringLiteral("userPassword")).toString(),
                     decodedPayload.value(QStringLiteral("encryptionPassphrase")).toString()};
     m_useUserLog = false;

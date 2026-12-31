@@ -681,7 +681,7 @@ TolkTolk records: [["426d0f87f052e4d9026f648345cf07ce9b6d063a25fa8abc45b70ee077c
             <source>MiB</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1d09f6fa23235881514da0e5f8f789767e6b28e721fa8b6a30ae7f19aa3ea6e7", "contextual:edb3f79d5134b9909a4bd6aed2031d3ff22602df50317cec83beabf79e05cac5"]]</translatorcomment>
-            <translation>MB</translation>
+            <translation>MiB</translation>
         </message>
         <message>
             <source>Content</source>
@@ -783,7 +783,7 @@ TolkTolk records: [["7650d7a89d81aa800e5a0ed6a61f2513bc663eb92b8bbab9fb4b0b0bd4f
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:94d04a88caadb7918892b235c4f889dbc30c3f7f5a0504bd19f8649fcbd00af9"]]</translatorcomment>
-            <translation>Home (/home)</translation>
+            <translation>Pasta pessoal (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["61d3ec3a195815c5242a21165295b03ebdc81666ec3682ca062245173b5
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Instalador do Nitrux</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>Ativar a simulação segura das etapas de instalação.</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>Um instalador do Nitrux desenvolvido com o MauiKit.</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 Criado pelo Nitrux | Desenvolvido com o MauiKit</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>Desenvolvedor</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["c7a241b83ff842acd1af4ffa0475ec120e735b0495a916139f6e8a3edb0
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1e5d26e8550b87241f7ef4ee88b0b4bbd865659f84011653f21dc15c9a8e740a", "contextual:680c7fad8083dc269c629a3d8163a713f6e541c1a478a75ae286a90963dabcac"]]</translatorcomment>
-            <translation>Alvo de montagem</translation>
+            <translation>Montando os sistemas de arquivos de destino</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>

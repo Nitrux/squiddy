@@ -6,7 +6,6 @@
 #include <QDate>
 #include <QFile>
 #include <QGuiApplication>
-#include <QHash>
 #include <QIcon>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -27,6 +26,7 @@
 #include <MauiKit4/Core/mauiapp.h>
 
 #include "InstallationPlan.h"
+#include "InstallerTranslations.h"
 #include "PrivilegedInstallerClient.h"
 #include "SystemDiscovery.h"
 #include "SystemStatus.h"
@@ -61,11 +61,11 @@ int main(int argc, char* argv[])
     QGuiApplication app(argc, argv);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Nitrux installer"));
+    parser.setApplicationDescription(QObject::tr("Nitrux installer"));
     parser.addHelpOption();
     const QCommandLineOption mockOption(
         QStringLiteral("mock"),
-        QStringLiteral("Enable safe simulated installation steps."));
+        QObject::tr("Enable safe simulated installation steps."));
     parser.addOption(mockOption);
     parser.process(app);
     app.setOrganizationName(QStringLiteral("Nitrux"));
@@ -79,14 +79,14 @@ int main(int argc, char* argv[])
     KAboutData about(QStringLiteral("squiddy"),
                      QStringLiteral("Squiddy"),
                      QStringLiteral("0.0.1"),
-                     QStringLiteral("A Nitrux installer built with MauiKit."),
+                     QObject::tr("A Nitrux installer built with MauiKit."),
                      KAboutLicense::BSD_3_Clause,
-                     QStringLiteral("© %1 Made by Nitrux | Built with MauiKit")
+                     QObject::tr("© %1 Made by Nitrux | Built with MauiKit")
                          .arg(QDate::currentDate().year()),
                      QString::fromUtf8(GIT_BRANCH) + QStringLiteral("/") + QString::fromUtf8(GIT_COMMIT_HASH));
 
     about.addAuthor(QStringLiteral("Uri Herrera"),
-                    QStringLiteral("Developer"),
+                    QObject::tr("Developer"),
                     QStringLiteral("uri_herrera@nxos.org"));
     about.setHomepage(QStringLiteral("https://nxos.org"));
     about.setProductName(QByteArrayLiteral("nitrux/squiddy"));
@@ -118,13 +118,6 @@ int main(int argc, char* argv[])
     }
     PrivilegedInstallerClient privilegedInstaller(&installationPlan);
     SystemStatus systemStatus;
-    // Replace only the installer catalog loaded at startup by TolkTolk.
-    const QString catalogPath = QStringLiteral(":/tolktolk/1c37b2e1779ee7bb/messages_");
-    for (auto *translator : app.findChildren<QTranslator*>(QString(), Qt::FindDirectChildrenOnly)) {
-        if (translator->filePath().startsWith(catalogPath))
-            app.removeTranslator(translator);
-    }
-
     QTranslator installerTranslator;
     QQmlApplicationEngine engine;
     QString uiLanguage;
@@ -133,18 +126,7 @@ int main(int argc, char* argv[])
         if (language == uiLanguage)
             return;
         uiLanguage = language;
-        static const QHash<QString, QString> catalogs {
-            {QStringLiteral("Spanish"), QStringLiteral("es")},
-            {QStringLiteral("German"), QStringLiteral("de")},
-            {QStringLiteral("French"), QStringLiteral("fr")},
-            {QStringLiteral("Italian"), QStringLiteral("it")},
-            {QStringLiteral("Portuguese"), QStringLiteral("pt_BR")},
-            {QStringLiteral("Chinese"), QStringLiteral("zh_CN")}
-        };
-        app.removeTranslator(&installerTranslator);
-        const QString catalog = catalogs.value(language.section(QStringLiteral(" ("), 0, 0));
-        if (!catalog.isEmpty() && installerTranslator.load(catalogPath + catalog + QStringLiteral(".qm")))
-            app.installTranslator(&installerTranslator);
+        setInstallerLanguage(installerTranslator, language);
         engine.retranslate();
     };
     QObject::connect(&installationPlan, &InstallationPlanController::planChanged, &engine, updateLanguage);

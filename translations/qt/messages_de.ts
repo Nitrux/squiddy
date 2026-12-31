@@ -777,13 +777,13 @@ TolkTolk records: [["982d7bf3197fde00b63bf13e9d01f2f4fde45aaf6ed9841c0c58fbe586f
             <source>Root (/)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["169657868d8ca245da613f2ef89cb81bd93b530f2eeb22546005ca20681910cd", "contextual:6ee5b0b4ea344d428083bea2dba4fa85aea2acbac775a2f957cfe64cac70cc82"]]</translatorcomment>
-            <translation>Root (/)</translation>
+            <translation>Wurzelverzeichnis (/)</translation>
         </message>
         <message>
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["0c7e876f068ab24b1c0c437f4e891ca4e065c23451af63d52960672b6456280a", "contextual:8f62f28942745b5121d046994afaec2f6af68b87c58b26d64ccfcd62b367acc3"]]</translatorcomment>
-            <translation>Heim (/home)</translation>
+            <translation>Persönlicher Ordner (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
@@ -1544,6 +1544,26 @@ TolkTolk records: [["89b04b9344e8a31c58bb3585e1a23b1e75a7780ccd604c182b5e81075f5
     </context>
     <context>
         <name>QObject</name>
+        <message>
+            <source>Nitrux installer</source>
+            <translation>Nitrux-Installationsprogramm</translation>
+        </message>
+        <message>
+            <source>Enable safe simulated installation steps.</source>
+            <translation>Sichere Simulation der Installationsschritte aktivieren.</translation>
+        </message>
+        <message>
+            <source>A Nitrux installer built with MauiKit.</source>
+            <translation>Ein mit MauiKit erstelltes Installationsprogramm für Nitrux.</translation>
+        </message>
+        <message>
+            <source>© %1 Made by Nitrux | Built with MauiKit</source>
+            <translation>© %1 Erstellt von Nitrux | Mit MauiKit entwickelt</translation>
+        </message>
+        <message>
+            <source>Developer</source>
+            <translation>Entwickler</translation>
+        </message>
         <message>
             <source>Password quality validation is unavailable.</source>
             <translatorcomment>Machine translated by TolkTolk.
@@ -2988,7 +3008,7 @@ TolkTolk records: [["4b21b0dc4238b68ded570170e7c50dcfc8a966a12ac834eb6c579ab9cd8
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["8ab228e386a9da2e6e8bd2d6d1c5b1d309b08529f63b06752a94addbcbf86b85", "contextual:5c6882b64ac71480bf6f720711bd4e4182e6544ad0e3c7a903d66706b4ebdc66"]]</translatorcomment>
-            <translation>Zielverzeichnis</translation>
+            <translation>Zieldateisysteme werden eingehängt</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>
