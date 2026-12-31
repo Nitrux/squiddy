@@ -397,7 +397,7 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
         || !hasType(payload, QStringLiteral("logicalBlockSize"), QMetaType::ULongLong))
         return QObject::tr("The submitted storage preflight result is malformed.");
 
-    const QVariantList submittedStorageLayout = payload.value(QStringLiteral("storageLayout")).toList();
+    QVariantList submittedStorageLayout = payload.value(QStringLiteral("storageLayout")).toList();
     const StoragePreflightResult storage = SystemDiscovery::preflightStorage(
         targetDevice, imagePath, imageFormat, swapChoice,
         root.value(QStringLiteral("encrypted")).toBool(),
@@ -408,6 +408,16 @@ QString validatePayload(const QVariantMap& payload, InstallationPlan* outputPlan
     if (!storage.valid)
         return QObject::tr("The privileged storage preflight failed: %1")
             .arg(storage.errors.join(QStringLiteral("\n")));
+    // The UI and helper can translate the display-only note in different languages.
+    const QString noteKey = QStringLiteral("note");
+    for (qsizetype i = 0; i < submittedStorageLayout.size() && i < storage.layout.size(); ++i) {
+        QVariantMap row = submittedStorageLayout.at(i).toMap();
+        const QVariantMap expected = storage.layout.at(i).toMap();
+        if (hasType(row, noteKey, QMetaType::QString) && hasType(expected, noteKey, QMetaType::QString)) {
+            row.insert(noteKey, expected.value(noteKey));
+            submittedStorageLayout[i] = row;
+        }
+    }
     if (submittedStorageLayout != storage.layout
         || payload.value(QStringLiteral("targetDiskBytes")).toULongLong() != storage.diskBytes
         || payload.value(QStringLiteral("logicalBlockSize")).toULongLong() != storage.logicalBlockSize)

@@ -771,7 +771,7 @@ TolkTolk records: [["fa73ed85e86a3ca991eb8a67d8c81f71b45fe83fcd2236ecc4416ffbfe9
             <source>EFI System Partition (/boot/efi)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["f51914808c5c3259c44a3bca4a01dcb55469f5c8a9e478155b4f2b7180804312", "contextual:fc9a4f87b374643bc34dd49d1bcdb3ee8861e74cb773c96b5f9d3b236fdaac29"]]</translatorcomment>
-            <translation>EFI系统分区(/boot/efi)}</translation>
+            <translation>EFI系统分区(/boot/efi)</translation>
         </message>
         <message>
             <source>Root (/)</source>

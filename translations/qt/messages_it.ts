@@ -771,7 +771,7 @@ TolkTolk records: [["12e99bf1f4d5f8b82b28dc9e228d2a9c3201ccad5148c371f583614e91c
             <source>EFI System Partition (/boot/efi)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["2ec2b9d53aa51d7cdd1631acd63c5ca742a13cdef1de7d9c19a564274a8cb94f", "contextual:5a5c9059c6865d23ad78a420875fe615e91c974642905904a7359343e7ca8775"]]</translatorcomment>
-            <translation>Partizione di sistema EFI (/boot/efi)}</translation>
+            <translation>Partizione di sistema EFI (/boot/efi)</translation>
         </message>
         <message>
             <source>Root (/)</source>
@@ -783,7 +783,7 @@ TolkTolk records: [["169657868d8ca245da613f2ef89cb81bd93b530f2eeb22546005ca20681
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:bf343b96fda6825330a79d475d5e8fd73dcfb2cbf864fe1a543a0489f0aab744"]]</translatorcomment>
-            <translation>Home (/home)}</translation>
+            <translation>Home (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>

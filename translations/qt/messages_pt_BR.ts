@@ -783,7 +783,7 @@ TolkTolk records: [["7650d7a89d81aa800e5a0ed6a61f2513bc663eb92b8bbab9fb4b0b0bd4f
             <source>Home (/home)</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["04079fb21fbabddb32c6f15d91b12e3346c41f9f2f8efc9c853a4a039d24f3fe", "contextual:94d04a88caadb7918892b235c4f889dbc30c3f7f5a0504bd19f8649fcbd00af9"]]</translatorcomment>
-            <translation>Home (/home)}</translation>
+            <translation>Home (/home)</translation>
         </message>
         <message>
             <source>System data (/var/lib)</source>
