@@ -243,37 +243,37 @@ TolkTolk records: [["18d2523eaa1e8cf2a0949265d90581d9289a1fd5dd4672c542e010647f0
             <source>Prepare storage</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["951180c43d27bdf103ca99c2b0a70d342a5c8176b59261ae729e5e6a2ac96d90", "contextual:c26c61e9a0189007490d8b9dd57e3f93c0f1da7c1d9da7bee5c9ee0f8f00a6f9"]]</translatorcomment>
-            <translation>Preparar el almacenamiento</translation>
+            <translation>Preparar almacenamiento</translation>
         </message>
         <message>
             <source>Install the base system</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["2393fcd720d723852112db5f76135baf9b2bf656d322e55db9e31f8e349e7370", "contextual:e5f001b0aaf10bb2f517e55bc9eee52fd54573b60b3f1a58727a45215daecc31"]]</translatorcomment>
-            <translation>Instalar el sistema base</translation>
+            <translation>Instalar sistema base</translation>
         </message>
         <message>
             <source>Configure locale, keyboard, and storage</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1156f20fd8d972b75512f3f7d6bc875166973850cc558865edfb4dfbe832ddef", "contextual:88db4083547b3a65c22f9340fb04993411d6f7ace75d0a0ad2f3cb8ad60f5b90"]]</translatorcomment>
-            <translation>Configurar la configuración regional, el teclado y el almacenamiento</translation>
+            <translation>Configurar configuración regional, teclado y almacenamiento</translation>
         </message>
         <message>
             <source>Configure the installed system</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["5c8df68231734a1f823c1bbd89173e7937edf1dfc71399876e90bb3327d228b3", "contextual:9b0b1aa28c8b7843c0bb9d296fe1f90c708be12d55581e0c5c489d8b4046f935"]]</translatorcomment>
-            <translation>Configurar el sistema instalado</translation>
+            <translation>Configurar sistema instalado</translation>
         </message>
         <message>
             <source>Configure the kernel and initramfs</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1f9638a13d092ed4e9f3d180d50aa1e41fa0e0a85174c088751ad82a9586a166", "contextual:5faa52fbd4013f056c35b4db7cfe11e987012cddbb42b391d68af70452cd7754"]]</translatorcomment>
-            <translation>Configurar el kernel y el initramfs</translation>
+            <translation>Configurar kernel y initramfs</translation>
         </message>
         <message>
             <source>Configure UEFI boot</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["52945a6d8d9b7c03c721ae24c1858c8c452b2e3b9db077dd17dbb9f9c4308bdc", "contextual:95e7982fe21cbd05e39e5331a86ca494d9543fbc99b0f8b7429ccd7973b2db40"]]</translatorcomment>
-            <translation>Configurar el arranque UEFI</translation>
+            <translation>Configurar arranque UEFI</translation>
         </message>
         <message>
             <source>Finalize</source>
@@ -285,7 +285,7 @@ TolkTolk records: [["80a5037a33b8020071d021d957ed053f25320fe4d3268ee5502f077d7b5
             <source>Finish and report success</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["a0552a9d16bf1b050168c44f9138fa3f9a705b943e699dd19049324a8a88f923", "contextual:57bab1585e08efce04e32cfb2383350be77144fdfab301c09dd5000b67878cec"]]</translatorcomment>
-            <translation>Finalizar y comunicar el éxito</translation>
+            <translation>Finalizar y comunicar éxito</translation>
         </message>
         <message>
             <source>Simulation stopped</source>
@@ -303,7 +303,7 @@ TolkTolk records: [["85f35a5ae140161b4db58d0b72bebdc17633d70ff546e4902502e01d97f
             <source>Preparing installation…</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["b26a837ed185bc607c78355af33dbaa42fcd0644f17accbff2115092e597cbcc", "contextual:7376283920b2e401dc59d5c79b70f8c21cba9331dfd2be8824ebfd79a6be0d26"]]</translatorcomment>
-            <translation>Preparando la instalación…</translation>
+            <translation>Preparando instalación…</translation>
         </message>
         <message>
             <source>Installation completed.</source>
@@ -2924,7 +2924,7 @@ TolkTolk records: [["5ecf465c715ec079fb14428936bdd29189f3b1e3d12269f969cda2dbcca
             <source>Preparing storage</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["2170fda78024fbf4af2e355394b653f93db37053f0c2b7f657ca0a60e41acb59", "contextual:d239509eedd95ceccbf678cda4d75ad0f97d2bd4a4bb3e1988f19447c5fe44fc"]]</translatorcomment>
-            <translation>Preparando el almacenamiento</translation>
+            <translation>Preparando almacenamiento</translation>
         </message>
         <message>
             <source>Applying the approved storage plan…</source>
@@ -2990,7 +2990,7 @@ TolkTolk records: [["81b7b5fdec502e25ae2baee51cd64830ea9e04e8751ce6271031c0f266b
             <source>Formatting filesystems</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["a72b9e145aa0b19404d485449831cdc21cfbe23f499e34c627fd31c75b9cbfe0", "contextual:001c616d990247e007a916dd59dc9c2d73cb0f16a154149acd7197239b9654d9"]]</translatorcomment>
-            <translation>Formateo de los sistemas de archivos</translation>
+            <translation>Formateo de sistemas de archivos</translation>
         </message>
         <message>
             <source>Creating the EFI and encrypted filesystems…</source>
@@ -3008,7 +3008,7 @@ TolkTolk records: [["3ac47e4092b71f62c38ccb0efbb606272b4034a9f1a46ccd7846a5e784b
             <source>Mounting target</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["b03802d01d66f24006d651ac2b780bd16d21fe278e25e6944df31f7f84e538fc", "contextual:6ac6986fe4292fea0a5560041998c89d695d068b23a40ae174e9449877ee4ccd"]]</translatorcomment>
-            <translation>Montando los sistemas de archivos de destino</translation>
+            <translation>Montando sistemas de archivos de destino</translation>
         </message>
         <message>
             <source>Mounting the new filesystems…</source>
@@ -3026,7 +3026,7 @@ TolkTolk records: [["f696f8d4681927371d417051fdd4d04528a83788f7ca9bcbf0fa5b31fa7
             <source>Installing base system</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["fdd3a1ba012cf7bbf1db88b33c94b29bf302032f83bf4a31c465adfc9afa5c0f", "contextual:a4855ee2661efc26f3b6731061534a40953b103350494d182ede913345658db1"]]</translatorcomment>
-            <translation>Instalando el sistema base</translation>
+            <translation>Instalando sistema base</translation>
         </message>
         <message>
             <source>Extracting the Nitrux image…</source>
@@ -3050,7 +3050,7 @@ TolkTolk records: [["be0c737ebac1326cbe562461e5a1a61df60b383e10ce71567872af84146
             <source>Configuring installed system</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["1f9ebd068104c227e0dc51be9eb32cb7c6446108b21d2644dc6f08df71959f6e", "contextual:e20d3e9ab868f5199d7038d89088347e9a0a44d804e71fe841ae3a9cade31cbc"]]</translatorcomment>
-            <translation>Configurando el sistema instalado</translation>
+            <translation>Configurando sistema instalado</translation>
         </message>
         <message>
             <source>Writing locale, keyboard, storage, and account settings…</source>
@@ -3074,7 +3074,7 @@ TolkTolk records: [["50dc51cda81f59cf1bb0bd4d237e493602cf257b995da451359c31b0291
             <source>Configuring UEFI boot</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["54fc99bfcde817b2ca789d4249d2c78231fc2a3214423c6aa120f5dde2756d6a", "contextual:98c79020ea2563a41ce3b6100c133d4c7a41330c94f4e34e0f22ed28b9086444"]]</translatorcomment>
-            <translation>Configurando el arranque UEFI</translation>
+            <translation>Configurando arranque UEFI</translation>
         </message>
         <message>
             <source>Installing Nitrux signed boot files…</source>

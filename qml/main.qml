@@ -198,12 +198,12 @@ Maui.ApplicationWindow {
 
             Maui.SectionHeader {
                 Layout.fillWidth: true
-                text1: qsTr("Installation")
+                text1: qsTranslate("main", "Installation")
                 label1.font.weight: Font.Normal
                 label1.font.pointSize: Maui.Style.fontSizes.enormous * 2
                 label1.wrapMode: Text.WordWrap
-                text2: installationPlan.debugMode ? qsTr("Preview the installation with simulated storage.")
-                    : qsTr("Follow the installation of Nitrux.")
+                text2: installationPlan.debugMode ? qsTranslate("main", "Preview the installation with simulated storage.")
+                    : qsTranslate("main", "Follow the installation of Nitrux.")
                 label2.wrapMode: Text.Wrap
             }
 
