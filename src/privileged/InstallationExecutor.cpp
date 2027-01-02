@@ -25,7 +25,9 @@
 #include <QVariantMap>
 
 #include <algorithm>
+#include <cerrno>
 #include <limits>
+#include <sys/stat.h>
 #include <unistd.h>
 
 namespace {
@@ -865,6 +867,46 @@ bool applyManualPartitionLayout(const InstallationPlan& plan, QString* error)
     if (!planManualPartitionMoves(preserved, &order)) {
         *error = QObject::tr("The kept partitions cannot be moved without overwriting other kept data.");
         return false;
+    }
+    if (!formatsRole(plan, QStringLiteral("/"))) {
+        const QString device = rowForRole(plan, QStringLiteral("/")).value(QStringLiteral("device")).toString();
+        QTemporaryDir probe(QStringLiteral("/run/squiddy-root-XXXXXX"));
+        if (!probe.isValid()) {
+            *error = QObject::tr("Could not create a temporary filesystem mount point.");
+            return false;
+        }
+        // Kept manual roots are XFS. Avoid journal replay during inspection.
+        if (!runPath(QStringLiteral("mount"), {QStringLiteral("-t"), QStringLiteral("xfs"),
+                QStringLiteral("-o"), QStringLiteral("ro,norecovery,nosuid,nodev,noexec,nosymfollow"),
+                device, probe.path()}, {}, nullptr, error))
+            return false;
+
+        bool installed = false;
+        bool inspected = true;
+        for (const char* marker : {"etc/os-release", "usr/lib/os-release", "etc/fstab"}) {
+            const QByteArray path = QFile::encodeName(probe.filePath(QString::fromLatin1(marker)));
+            struct stat info {};
+            if (::lstat(path.constData(), &info) == 0) {
+                installed = true;
+                break;
+            }
+            if (errno != ENOENT) {
+                inspected = false;
+                break;
+            }
+        }
+        if (!runPath(QStringLiteral("umount"), {probe.path()}, {}, nullptr, error)) {
+            probe.setAutoRemove(false);
+            return false;
+        }
+        if (!inspected) {
+            *error = QObject::tr("Could not inspect %1 for an existing operating system.").arg(device);
+            return false;
+        }
+        if (installed) {
+            *error = QObject::tr("An operating system was detected on %1. Select Format for the root partition (/) in the partition editor. Formatting erases all data on that partition.").arg(device);
+            return false;
+        }
     }
     for (const QVariant& value : plan.manualPartitionLayout) {
         const QVariantMap row = value.toMap();
